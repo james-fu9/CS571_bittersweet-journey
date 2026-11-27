@@ -29,4 +29,4 @@ npm run build
 
 Pushes to `main` automatically deploy to GitHub Pages.
 
-[Credits](ATTRIBUTION.md) · [React course alignment](docs/COURSE_ALIGNMENT.md) · [Testing](docs/VERIFICATION.md) · [AI disclosure](AI.txt)
+[Credits](ATTRIBUTION.md) · [React course alignment](docs/COURSE_ALIGNMENT.md) · [Testing](docs/VERIFICATION.md) · [AI disclosure](AI.txt) · [Final demo script](docs/FINAL_DEMO.md)

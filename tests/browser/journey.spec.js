@@ -2,9 +2,11 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const storageKey = 'bittersweet-journey:v1';
+const cancelledImages = new WeakMap();
 const ids = ['my-hometown', 'dujiangyan', 'taoist-tower', 'mogao-caves', 'secret-spring', 'yangguan', 'kashgar', 'mountain-resort', 'fish-tail-lodge'];
 
 function observeErrors(page, errors) {
+  if (!cancelledImages.has(errors)) cancelledImages.set(errors, new Set());
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
@@ -14,6 +16,13 @@ function observeErrors(page, errors) {
     // data is already cached (Mozilla ChannelMediaResource::CloseChannel).
     // Playback/decoding is asserted separately; genuine media failures still fail.
     const cachedMedia = request.resourceType() === 'media' && reason === 'NS_ERROR_PARSED_DATA_CACHED';
+    // Firefox cancels SVG image loads when a route removes their elements.
+    // Keep these URLs for explicit availability/decoding checks below instead
+    // of mistaking intentional navigation for a broken asset.
+    if (request.resourceType() === 'image' && reason === 'NS_BINDING_ABORTED') {
+      cancelledImages.get(errors).add(request.url());
+      return;
+    }
     if (!cachedMedia && reason !== 'net::ERR_ABORTED' && !reason?.includes('cancelled')) errors.push(reason);
   });
 }
@@ -21,16 +30,34 @@ test.beforeEach(async ({ page }) => {
   page.testErrors = [];
   observeErrors(page, page.testErrors);
 });
-test.afterEach(async ({ page }) => { expect(page.testErrors).toEqual([]); });
+test.afterEach(async ({ page, request, context }) => {
+  expect(page.testErrors).toEqual([]);
+  for (const url of cancelledImages.get(page.testErrors) || []) {
+    expect((await request.get(url)).ok(), `Cancelled image must still exist: ${url}`).toBe(true);
+    for (const openPage of context.pages()) {
+      await openPage.locator('img').evaluateAll((images, source) =>
+        Promise.all(images.filter(image => image.currentSrc === source || image.src === source).map(image => image.decode())), url);
+    }
+  }
+});
 
 // Finish loading the rendered view before deliberately replacing its document.
 // Firefox reports cancelled font/image downloads when a test reloads mid-load.
-async function reloadAfterAssets(page) {
+async function waitForAssets(page) {
+  await expect(page.locator('.site-header')).toBeVisible();
+  await expect(page.locator('.route-loading')).toHaveCount(0);
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map(image => image.decode()));
   });
+}
+
+async function reloadAfterAssets(page) {
+  await waitForAssets(page);
   await page.reload();
+  // A fresh document starts a new set of SVG requests. Wait before the next
+  // intentional navigation, otherwise Firefox reports cancelled images.
+  await waitForAssets(page);
 }
 
 async function visitAllSections(page) {
@@ -114,6 +141,9 @@ test('collecting a seal saves immediately even when leaving during the animation
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./#/read/my-hometown');
   await visitAllSections(page);
+  // Finish loading the reader's seal before testing an immediate exit from
+  // its celebration. The click-to-exit interval below remains unchanged.
+  await waitForAssets(page);
   await page.locator('.finish-chapter').click();
   await page.locator('.site-header').getByRole('link', { name: /My seals/ }).click();
   await expect(page.getByTestId('progress-count')).toHaveText('1 / 9');
