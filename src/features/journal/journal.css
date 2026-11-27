@@ -1,0 +1,17 @@
+.journal-editor { margin-top: 32px; padding: clamp(20px, 4vw, 36px); border: 1px solid #61533c45; background: #f8f1e3; }
+.journal-editor label, .journal-backup label { display: block; font-weight: 700; margin: 22px 0 10px; }
+.journal-editor label:first-child { margin-top: 0; }
+.journal-editor select, .journal-editor textarea { display: block; width: 100%; border: 1px solid #716047; border-radius: 3px; color: var(--ink); background: #fffaf0; font: inherit; font-size: 18px; padding: 12px; }
+.journal-editor textarea { min-height: 240px; line-height: 1.65; resize: vertical; }
+.journal-editor textarea:focus-visible, .journal-editor select:focus-visible, .journal-backup input:focus-visible { outline: 3px solid #b05c3f; outline-offset: 4px; }
+.journal-editor textarea::placeholder { color: #776b5c; }
+.journal-editor-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin: 10px 0 20px; color: #675e50; font-size: 14px; }
+.journal-editor-status p { margin: 0; }
+.journal-editor-status span { white-space: nowrap; }
+.journal-backup { margin-top: 44px; border-top: 1px solid #61533c45; padding-top: 24px; }
+.journal-backup h2 { font-size: 30px; }
+.journal-backup p { max-width: 680px; font-size: 18px; }
+.journal-backup input { max-width: 100%; min-height: 44px; font: inherit; }
+.journal-backup input::file-selector-button { padding: 10px 14px; margin-right: 12px; border: 1px solid var(--vermillion); border-radius: 3px; background: transparent; color: var(--vermillion); font: inherit; cursor: pointer; }
+.journal-feedback { min-height: 1.65em; color: var(--vermillion); }
+@media (max-width: 480px) { .journal-page { padding-inline: 18px; } .journal-editor { padding: 18px; } }

@@ -228,11 +228,14 @@ test('unavailable storage remains usable with an honest notice', async ({ page }
   await expect(page.locator('.reading-section')).toHaveCount(5);
 });
 
-test('mobile portrait guidance and landscape reading retain navigation', async ({ browser }) => {
+test('mobile atlas guidance and portrait-to-landscape reading retain navigation', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.goto(test.info().project.use.baseURL || process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4173/CS571_bittersweet-journey/');
+  const baseURL = test.info().project.use.baseURL || process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4173/CS571_bittersweet-journey/';
+  await page.goto(baseURL + '#/atlas');
   await expect(page.locator('.rotate-gate')).toBeVisible();
+  await page.goto(baseURL + '#/intro');
+  await expect(page.locator('.rotate-gate')).not.toBeVisible();
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(page.locator('.rotate-gate')).not.toBeVisible();
   await page.getByRole('button', { name: /Skip prologue/ }).click();
@@ -337,7 +340,9 @@ test.describe('Continue reading on a phone', () => {
     await expect(reopened.locator('.hometown-map')).toHaveAttribute('data-scene', 'borderlands');
 
     await reopened.setViewportSize({ width: 390, height: 844 });
-    await expect(reopened.locator('.rotate-gate')).toBeVisible();
+    await expect(reopened.locator('.rotate-gate')).not.toBeVisible();
+    await expect(activeSection).toHaveText('4');
+    await expect(reopened.locator('[data-section-heading="3"]')).toBeInViewport();
     await reloadAfterAssets(reopened);
     await expect(reopened.locator('.reading-section')).toHaveCount(5);
     await reopened.setViewportSize({ width: 844, height: 390 });

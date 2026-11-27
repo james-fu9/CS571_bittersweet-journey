@@ -311,3 +311,59 @@ test('bookmark updates preserve prior snapshots and reset creates independent em
     assert.notEqual(reset.chapterReading[id].visitedSections, next.chapterReading[id].visitedSections);
   }
 });
+
+// Journal and portable backups are additive to the existing v1 reading saves.
+test('reflections survive reading updates and storage without changing chapter progress', async () => {
+  const { withReflection, MAX_REFLECTION_LENGTH } = await import('../src/state/progress.js');
+  const original = withChapterSection(createDefaultProgress(), 'dujiangyan', 1);
+  const noted = withReflection(original, 'dujiangyan', 'Water carries a place’s memory. 水与记忆。');
+  assert.equal(original.reflections.dujiangyan, '');
+  assert.equal(noted.reflections.dujiangyan, 'Water carries a place’s memory. 水与记忆。');
+  assert.deepEqual(noted.chapterReading, original.chapterReading);
+  const finished = completeChapter(noted, 'dujiangyan');
+  assert.equal(withChapterSection(finished, 'kashgar', 0).reflections.dujiangyan, noted.reflections.dujiangyan);
+  const storage = memoryStorage();
+  saveProgress(storage, finished);
+  assert.equal(loadProgress(storage).reflections.dujiangyan, noted.reflections.dujiangyan);
+  assert.equal(withReflection(noted, 'dujiangyan', 'x'.repeat(MAX_REFLECTION_LENGTH + 1)).reflections.dujiangyan.length, MAX_REFLECTION_LENGTH);
+  assert.equal(withReflection(noted, '__proto__', 'bad'), noted);
+  assert.equal(withReflection(noted, 'dujiangyan', {}), noted);
+  assert.equal(sanitizeProgress({ ...noted, reflections: { dujiangyan: {}, unknown: 'bad' } }).reflections.dujiangyan, '');
+});
+
+test('portable backup round trip preserves bilingual notes, bookmarks, seals, and language', async () => {
+  const { withReflection } = await import('../src/state/progress.js');
+  const { createBackup, parseBackup } = await import('../src/features/journal/backup.js');
+  let progress = withChapterSection({ ...createDefaultProgress(), language: 'zh' }, 'chengde', 2);
+  progress = withReflection(completeChapter(progress, 'dujiangyan'), 'chengde', '<script>文字 is plain text</script>');
+  const serialized = createBackup(progress, new Date('2026-11-26T12:00:00Z'));
+  assert.deepEqual(parseBackup(serialized), progress);
+  const older = JSON.parse(serialized);
+  delete older.progress.reflections;
+  assert.deepEqual(parseBackup(JSON.stringify(older)).reflections, createDefaultProgress().reflections);
+});
+
+test('backup import rejects damaged or unrelated data instead of silently erasing progress', async () => {
+  const { createBackup, parseBackup, MAX_BACKUP_BYTES } = await import('../src/features/journal/backup.js');
+  const valid = JSON.parse(createBackup(createDefaultProgress()));
+  for (const text of ['{broken', 'null', '[]', '{}', JSON.stringify(createDefaultProgress()), 'x'.repeat(MAX_BACKUP_BYTES + 1)]) {
+    assert.throws(() => parseBackup(text));
+  }
+  for (const mutate of [
+    data => { data.version = 2; },
+    data => { data.format = 'other-app'; },
+    data => { data.progress.language = 'fr'; },
+    data => { delete data.progress.chapterReading.dujiangyan; },
+    data => { data.progress.chapterReading.dujiangyan.section = 20; },
+    data => { data.progress.chapterReading.dujiangyan.visitedSections = [0, 99]; },
+    data => { data.progress.completedChapterIds = ['unknown']; },
+    data => { data.progress.completedChapterIds = ['dujiangyan', 'dujiangyan']; },
+    data => { data.progress.onboardingComplete = true; },
+    data => { data.progress.reflections.dujiangyan = 'x'.repeat(4001); },
+    data => { data.progress.reflections.dujiangyan = {}; },
+  ]) {
+    const invalid = structuredClone(valid);
+    mutate(invalid);
+    assert.throws(() => parseBackup(JSON.stringify(invalid)), /invalid/);
+  }
+});

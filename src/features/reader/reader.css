@@ -39,6 +39,44 @@
 .hometown-reader .reader-celebration img { width: 130px; height: 130px; }
 @keyframes seal-arrive { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
 @media (max-width: 900px) { .hometown-reader .hometown-reading-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hometown-reader .reader-scroll { padding: 20px 22px 40px; } .hometown-reader .reader-footer > span { display: none; } .hometown-reader .rail-caption { display: none; } .hometown-reader .section-rail { justify-content: center; padding: 7px; } .hometown-reader .map-reading-hint { font-size: 10px; bottom: 4px; } }
-@media (max-width: 600px) and (orientation: portrait) { .hometown-reader .hometown-reading-grid { grid-template-columns: 1fr; grid-template-rows: 34% 66%; } .hometown-reader .reader-panel { border-left: 0; border-top: 1px solid #20251f22; } .hometown-experience .earth-scene { padding: 3px 24px; } .hometown-experience .earth-orb { max-width: 25vh; } .hometown-experience .earth-context { font-size: 10px; } .hometown-experience .earth-context h2 { font-size: 18px; } .hometown-reader .map-reading-hint { display: none; } }
 @media (max-height: 500px) { .hometown-reader .reader-scroll { padding: 16px 24px 35px; } .hometown-reader .reader-chapter-heading { margin-bottom: 22px; } .hometown-reader .reader-chapter-heading h1 { font-size: 27px; } .hometown-reader .reading-section-body > p, .hometown-reader[data-language='en'] .reading-section-body > p { font-size: 16px; } .hometown-reader .section-rail { flex-basis: 44px; height: 44px; } .hometown-reader .reader-footer { min-height: 30px; padding: 2px 16px; } .hometown-reader .map-reading-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hometown-experience *, .hometown-experience *::before, .hometown-experience *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* A phone keeps the map in view while leaving a full-width reading pane. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hometown-reader .hometown-reading-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(150px, 29%) minmax(0, 1fr);
+  }
+  .hometown-reader .reader-panel { border-left: 0; border-top: 1px solid #20251f22; }
+  .hometown-reader .map-reading-hint { display: none; }
+  .hometown-reader .reader-scroll { padding: 20px 24px 36px; }
+  .hometown-reader .section-rail { flex-basis: 58px; height: 58px; }
+  .hometown-reader .section-buttons { gap: 12px; }
+  .hometown-reader .section-button { min-width: 44px; min-height: 44px; }
+  .hometown-reader .reader-footer { min-height: 44px; padding: 0 18px; }
+  .hometown-reader .reader-footer button { min-height: 44px; }
+  .hometown-reader .earth-scene {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px;
+  }
+  .hometown-reader .earth-orb { flex: 0 1 48%; max-width: 165px; }
+  .hometown-reader .earth-context {
+    flex: 0 1 48%;
+    max-height: 100%;
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .hometown-reader .earth-context h2 { font-size: 18px; margin: 0 0 8px; }
+  .hometown-reader .earth-context h3 { margin: 8px 0 4px; }
+  .hometown-reader .earth-context p,
+  .hometown-reader .earth-context li { margin: 5px 0; }
+  .hometown-reader .earth-fractions { gap: 10px; }
+  .hometown-reader .earth-fractions b { font-size: 20px; }
+  .hometown-reader .earth-fractions span:last-child b { color: #6b4a2f; }
+  .hometown-reader .reader-map-tools { top: 8px; left: 10px; }
+  .hometown-reader .reader-map-tools button { min-width: 44px; min-height: 44px; }
+}

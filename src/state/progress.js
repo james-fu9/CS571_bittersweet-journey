@@ -1,6 +1,7 @@
 import { chapters } from '../data/chapters.js';
 
 export const STORAGE_KEY = 'bittersweet-journey:v1';
+export const MAX_REFLECTION_LENGTH = 4000;
 const knownIds = new Set(chapters.map(chapter => chapter.id));
 const implementedIds = new Set(chapters.filter(chapter => chapter.implemented).map(chapter => chapter.id));
 const sectionCounts = new Map(chapters.map(chapter => [chapter.id, chapter.sectionCount]));
@@ -34,6 +35,7 @@ export function createDefaultProgress() {
       section: null,
       visitedSections: [],
     }])),
+    reflections: Object.fromEntries(chapters.map(chapter => [chapter.id, ''])),
     hometownSection: null,
     hometownVisitedSections: [],
   };
@@ -62,6 +64,10 @@ export function sanitizeProgress(input) {
     onboardingComplete: input.onboardingComplete === true && completedChapterIds.includes('my-hometown'),
     lastVisitedLocation: knownIds.has(input.lastVisitedLocation) ? input.lastVisitedLocation : null,
     chapterReading,
+    reflections: Object.fromEntries(chapters.map(chapter => [chapter.id,
+      isObject(input.reflections) && typeof input.reflections[chapter.id] === 'string'
+        ? input.reflections[chapter.id].slice(0, MAX_REFLECTION_LENGTH) : '',
+    ])),
     hometownSection: hometown.section,
     hometownVisitedSections: [...hometown.visitedSections],
   };
@@ -115,4 +121,10 @@ export function saveProgress(storage, progress) {
 
 export function creditsUnlocked(progress) {
   return sanitizeProgress(progress).completedChapterIds.length === chapters.length;
+}
+
+export function withReflection(progress, id, text) {
+  if (!knownIds.has(id) || typeof text !== 'string') return progress;
+  const clean = sanitizeProgress(progress);
+  return { ...clean, reflections: { ...clean.reflections, [id]: text.slice(0, MAX_REFLECTION_LENGTH) } };
 }

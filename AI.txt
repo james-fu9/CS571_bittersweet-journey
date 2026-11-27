@@ -1,11 +1,12 @@
 AI use in Bittersweet Journey
 
-Project authors: Yanbing Chen and Ganrong(James) Fu.
+Project authors: Yanbing Chen and Ganrong(James) Fu (Group 5).
+Tool: OpenAI Codex.
 
-Ganrong(James) Fu mainly handled AI-assisted programming and website development. He defined requirements and used Codex to help build the React pages, connect the reading flow, implement saved progress, debug issues and publish the website on GitHub Pages. Since the Publish milestone, he has spent approximately 4.5 hours on this work.
+Codex helped write and revise React components, routing, shared state, saved reading progress, chapter seals, the ending, chapter search and filters, per-chapter journal notes, and JSON backup/restore. It helped adapt layouts for phones, write and run tests, diagnose problems, configure GitHub Pages deployment, and prepare documentation and demo scripts. Codex also drafted eight original bilingual guides from the cited background sources and helped integrate the credited map code. My Hometown uses its authorized literary text and translation.
 
-Yanbing Chen mainly handled the content. She worked on chapter topics, descriptions and reading prompts, focusing on clear and organized content for the bilingual reading experience. Since the Publish milestone, she has spent approximately 4.5 hours on this work.
+Our group's rough estimate is that approximately 80% of the application code was generated or reworked with AI assistance. This is a group estimate, not a measured line count. Literary text, artwork, geographic datasets, and dependencies are outside this code estimate.
 
-OpenAI Codex drafted most of the new React interface and progress logic, including section bookmarks, chapter seals and the ending. It also drafted eight original bilingual project guides using the cited background sources, helped integrate the credited map code, wrote and ran tests, troubleshot browser issues, configured deployment and edited documentation.
+Ganrong(James) Fu mainly handled AI-assisted programming and website development: defining requirements, guiding Codex, reviewing results, connecting the reading experience, debugging, and publishing updates. Yanbing Chen mainly handled content: chapter topics, descriptions, reading prompts, and the organization of the bilingual experience. Both contributed to prototyping, user experience, UI design, and debugging.
 
-Our group's rough estimate is that approximately 80% of the application code was generated with AI assistance, including AI-drafted and AI-reworked code. This is the group's overall assessment of AI use during development. Literary text, artwork, datasets and dependencies are outside this code estimate.
+Time reported by the team: approximately 4.5 hours per person between Publish and Check-In, plus an additional 4–5 hours per person after Check-In for prototyping, UX/UI design, and debugging. These are separate periods and are the team's estimates, not automated time tracking.

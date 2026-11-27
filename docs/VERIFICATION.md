@@ -16,14 +16,14 @@ To test the published site:
 PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm run test:e2e
 ```
 
-## Recorded results — November 13, 2026
+## Final-release checks — November 26, 2026
 
-- Lint, 21 unit tests and the production build passed.
-- 36 production-build browser tests passed across Chromium, Firefox and WebKit.
-- The same 36 browser tests passed against the published GitHub Pages site. Refresh checks wait for fonts and image decoding before deliberately replacing the page.
-- Coverage includes all nine readers, bilingual guide content, per-chapter bookmarks, the 9/9 ending unlock and all five ending scenes.
-- A regression check confirms Collect seal saves completion before the animation, even if the reader leaves immediately.
-- Other checks cover onboarding, map controls, reset, storage failures, mobile layouts, audio, WebGL fallback and accessibility.
+- Lint, 24 unit tests and the production build passed.
+- The production-build suite passed all 63 browser tests across Chromium, Firefox and WebKit.
+- After centralizing reader visits so the journal opens the current chapter, the chapter-directory regression suite was rerun against a fresh production build.
+- Coverage includes all nine readers, bilingual bookmarks, immediate unique seal saving, all five ending scenes, search/filter combinations, empty results, journal persistence, backup validation and cancel/confirm restoration.
+- Portrait reading at 390×844, landscape reading, keyboard controls, browser storage failures, audio and WebGL fallback are covered. Accessibility scans and visual inspections cover the new directory, journal and portrait readers.
+- Existing v1 saves retain bookmarks and seals; missing journal fields become empty notes.
 
 ## Current limits
 
