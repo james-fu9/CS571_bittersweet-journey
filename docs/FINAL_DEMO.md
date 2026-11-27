@@ -1,109 +1,111 @@
 # Group 5 · Final Website Demo
 
-目标：约 6–7 分钟；英文台词约 690 词，加上点击和等待。只有英文需要读出来。James 操作同一个 Chrome 窗口并共享屏幕，两个人轮流说话；无需换电脑。网站：[GitHub Pages](https://james-fu9.github.io/CS571_bittersweet-journey/)。
+约 6 分钟，James 前半段、Yanbing 后半段。两人英文词数接近，各约 3 分钟，时间包含点击和等待。只念英文，中文是操作提示。James 全程操作同一个浏览器并共享屏幕，Yanbing 接着讲，不切换电脑。
 
 ## 录制前准备（不念）
 
-- 用同一个浏览器提前读完并收藏除 Dujiangyan 以外的八章，确认 My seals 是 8/9。用正常阅读流程准备，不修改浏览器数据。Dujiangyan 保留未完成。
-- 在 Journal 点击 Download backup 保存这份 8/9 状态；重录时可以恢复。准备空白的 Dujiangyan 手记。
-- 打开 Atlas，语言选 EN，声音关闭。另开 GitHub 的 AI.txt 标签页。准备在 Chrome 的手机设备工具中选择 390×844；先练习一次开关。
-- 预计时长包括操作；先练一次，控制在 5–8 分钟。结尾工时是你们确认的 check-in 后每人新增 4–5 小时，不包括之前的 4.5 小时。
+- 提前通过正常阅读流程收藏除 Dujiangyan 以外的八章，确认 My seals 为 8/9；Dujiangyan 尚未完成。
+- 用 Journal → Download backup 保存这份状态，方便重录时恢复。准备空白的 Dujiangyan 手记。
+- 网站打开 Atlas，切到 EN，关闭背景音。另开 GitHub AI.txt 标签页；练习打开 Chrome 手机设备预览并设为 390×844。
+- 先完整练习一次；操作时可短暂停顿。目标约 6 分钟，提交范围为 5–8 分钟。
 
-## 0:00–0:45 · James · Introduction and progress
+## 0:00–0:40 · James · Introduction
 
-【点击提示：展示已部署的 Atlas，地址栏保持可见。轻轻移动鼠标，让地图灯光跟随；短暂拖动地图。】
+【操作：展示线上 Atlas，保持网址可见。移动鼠标展示灯光，轻轻拖动地图。】
 
-Hi, we’re Group Five. I’m James, and I’m presenting with Yanbing. Our project is Bittersweet Journey, a bilingual reading website inspired by Yu Qiuyu’s writing.
+Hi everyone. We’re Group Five. I’m James, and this is Yanbing.
 
-This is our live website on GitHub Pages. Readers explore places on a map, read in English or Chinese, and collect chapter seals.
+Our website is called Bittersweet Journey. It connects reading with places on a map. You can read in English or Chinese and collect chapter seals.
 
-Since the check-in, we added a searchable chapter directory, a reading journal, and backup and restore. We also improved portrait reading on phones. Today, we’ll show how these features work together.
+This is the live site on GitHub Pages. Since our check-in, we’ve added chapter search, a reading journal, and backups. We’ve also made reading on a phone easier.
 
-## 0:45–1:30 · Yanbing · Content and reading experience
+## 0:40–1:40 · James · Search and continue reading
 
-【点击提示：James 打开 Atlas 的 All locations，选 My Hometown，再点击进入按钮。点击底部 Section 3，切换 中文，再切回 EN。】
+【操作：点 Chapters，搜索“都江堰”，打开唯一的卡片。先点 Section 1，再点 Section 2。】
 
-I’m Yanbing. I mainly focused on the content and the reading experience.
+Here’s the new Chapters page. I can search in Chinese, even though the page is in English.
 
-The website has nine chapters. My Hometown contains the authorized literary text and its English translation. The other eight chapters are original project guides with background information, reading prompts, and source links.
+The cards show my reading progress. This makes it easier to find a chapter without searching around the map. I can also see what I’ve finished.
 
-Here, the map changes with the section we’re reading. We can also switch languages without losing our section. We wanted the landscape and the text to feel connected, while keeping the reading controls easy to understand.
+I’ll open Dujiangyan and go to section two.
 
-## 1:30–2:50 · James · Search, filters, and continue reading
+【操作：点 Chapters，Reading status 选 In progress，再点 Continue reading · Section 2。按 Command+R 刷新。】
 
-【点击提示：点 Chapters，在 Search chapters 输入“都江堰”。点击唯一卡片的 Start reading；如果已访问过，点 Continue reading。先点 Section 1，再点 Section 2。】
+Now I’ll leave and choose “In progress.” Here’s the chapter I was reading.
 
-The new Chapters page gives readers another way to explore. I can search using a Chinese title even when the interface is in English.
+The button says “Continue reading, section two.” When I click it, I’m back where I stopped.
 
-Each card shows whether a chapter is new, in progress, or collected. It also shows how many sections I’ve visited.
+I can refresh the page, and the section stays the same. Each chapter saves its own place. So I can leave, explore another chapter, and come back later.
 
-I’ll open Dujiangyan and move to section two.
+## 1:40–3:00 · James · Journal, backup, and my role
 
-【点击提示：点 Chapters；Reading status 选择 In progress；点击都江堰卡片的 Continue reading · Section 2。按 Command+R 刷新，等页面加载完。】
+【操作：点 Journal，选择 Dujiangyan。在 My reflection 输入 “Water connects people and places.”，刷新并确认文字保留。】
 
-Now I’ll leave the chapter and filter for reading in progress. The button tells me exactly where I stopped.
+The journal lets readers save a thought for each chapter. I’ll add a short note.
 
-When I return, section two is selected. Refreshing the page keeps that position too. Each chapter has its own bookmark, so moving between chapters doesn’t overwrite another chapter’s place.
+After a refresh, it’s still here. Notes stay in this browser. They aren’t sent to a server.
 
-## 2:50–3:40 · Yanbing · Completion and ending
+【操作：点 Download backup。把手记改成 “Temporary edit.”。在 Restore a backup (JSON) 选择刚刚下载、包含演示手记的文件（不要选录制前的 8/9 备份），展示确认框，再点 Replace and restore。回到手记展示原句。】
 
-【点击提示：点 Section 3，在右侧正文区域滚到底，展示 Explore further 来源链接；点击 Complete guide · Collect seal。等自动回到地图，再点 My seals → Open the ending → Continue 两次。】
+I can also download a backup. It saves my notes, bookmarks, seals, and language choice.
 
-The guide connects the place with questions for reflection. Readers can follow the source links if they want to learn more.
+I’ll change the note, then restore the file. The site asks before replacing my current progress. Now my original note is back.
 
-We completed eight chapters before recording so we can show the ending without going through every guide today. Dujiangyan is the last one.
+I mainly worked on AI-assisted coding and building the site. I set the requirements, reviewed changes, helped debug problems, and published the updates.
 
-The collect button becomes available after visiting all sections and reaching the end. Now we have nine seals, and the ending is unlocked. It brings together ideas about water, travel, and how we see a place. Revisiting a completed chapter doesn’t create duplicate seals.
+I’ll hand over to Yanbing now.
 
-## 3:40–5:05 · James · Journal and backup
+## 3:00–3:45 · Yanbing · Content and language
 
-【点击提示：点 Journal；Choose a chapter 选 Dujiangyan Irrigation System；输入 “Water shapes both the landscape and daily life.”；刷新，再次选择都江堰，展示文字保留。】
+【操作：James 点手记下方 Read Dujiangyan Irrigation System。切换 中文，展示仍在第 2 节，再切回 EN。】
 
-The journal is another addition since our check-in. Readers can keep a separate reflection for each chapter.
+Thanks, James. I’m Yanbing. I mainly worked on the content and how it fits the reading experience.
 
-I’ll write a short note here. After refreshing, the note is still there. These notes save in this browser and are not sent to a server.
+We have nine chapters. My Hometown includes the authorized text and English translation. The other eight are our project guides, with background, reading questions, and source links.
 
-【点击提示：向下滚动点 Download backup。回到文本框，把句末改成 “Temporary edit.”；向下到 Restore a backup (JSON)，选择刚下载的文件。展示确认框，点 Replace and restore；回到都江堰手记，展示原句恢复。】
+The guides give readers a starting point. They can follow the links or use the questions to explore the place further.
 
-The backup includes notes, reading positions, seals, and the language setting. I’ll download it, change my note, and restore the file.
+Here’s Dujiangyan. I can switch languages and stay in the same section. The map also changes as I move through the guide.
 
-The website asks for confirmation before replacing the current journey. After I confirm, the original note returns.
+## 3:45–4:30 · Yanbing · Seals and ending
 
-This also lets a reader move their journey to another device by transferring the file. It’s a manual backup, so it doesn’t require an account or cloud sync.
+【操作：点 Section 3，正文区域滚到底，展示来源链接；点 Complete guide · Collect seal。等待回到地图，再点 My seals → Open the ending → Continue。】
 
-## 5:05–5:40 · Yanbing · Phone layout and usability
+We finished eight chapters before recording. That lets us show the ending today. Dujiangyan is our last one.
 
-【点击提示：点 Chapters，打开 My Hometown 的 Read again。打开 Chrome 开发者工具的设备工具栏，设为 390×844 竖屏，点 Section 2；之后关闭开发者工具。】
+After visiting every section and reaching the bottom, we can collect the seal.
 
-This is the responsive mobile preview. We improved the phone layout. The map now sits above the text, and the section buttons are easier to tap.
+Now we have all nine. The ending is unlocked. It brings together ideas about water, travel, and how we see a place.
 
-Readers can use the chapter directory, read, and write notes in portrait mode. The full atlas still uses landscape on a phone, with a link to keep reading through the directory.
+Reading a chapter again won’t give us a duplicate seal.
 
-We checked the reading flow in both languages and tested it across Chromium, Firefox, and WebKit.
+## 4:30–5:00 · Yanbing · Phone layout
 
-## 5:40–6:45 · James and Yanbing · AI and contributions
+【操作：点 Chapters，打开 My Hometown 的 Read again。开启 Chrome 手机设备预览，设为 390×844，点 Section 2。展示后关闭设备预览。】
 
-【点击提示：切换到 GitHub 的 AI.txt 标签页，缓慢滚动展示 AI 用途、约 80% 和两人分工。】
+Here’s the phone preview. The map sits above the text, and the section buttons are easier to tap.
 
-James:
+We can read and write notes in portrait mode. The full atlas still uses landscape on a phone.
 
-We used OpenAI Codex throughout development. It helped generate and revise React code, write tests, debug issues, and prepare the deployment. It also helped draft the eight guides and our documentation.
+We tested the reading flow in both languages across Chromium, Firefox, and WebKit.
 
-Our estimate is that about eighty percent of the application code was generated or reworked with AI assistance. This is a rough estimate. It doesn’t include the literary text, artwork, or geographic datasets.
+## 5:00–6:00 · Yanbing · AI and team contributions
 
-I mainly handled AI-assisted programming and website development. I defined requirements, guided the changes, reviewed the results, and worked on debugging and publishing.
+【操作：切换到 GitHub 的 AI.txt，展示 AI 用途、约 80% 和两人分工、工时。】
 
-Yanbing:
+We used OpenAI Codex to help write code, test features, fix problems, and publish the site. It also helped draft the guides and documentation.
 
-I mainly worked on chapter topics, descriptions, reading prompts, and content organization. We both contributed to prototyping, user experience, UI design, and debugging.
+We estimate that about eighty percent of the application code was generated or revised with AI. That’s a rough estimate. It doesn’t include the book text, artwork, or map data.
 
-Since the check-in, we each spent about four to five additional hours on the project. Those hours are separate from our earlier check-in work.
+My work focused on chapter topics, descriptions, reading prompts, and content organization.
 
-Together, we turned the reading flow into a fuller experience with better navigation, personal notes, portable progress, and phone support. Thank you for watching.
+We both worked on prototyping, user experience, UI design, and debugging. Since the check-in, we each spent about four to five additional hours on the project.
+
+Thank you for watching!
 
 ## 提交（不念）
 
-录制后将视频命名为 `Group5_CS571_Bittersweet_Journey_Final.mp4`。本次要新录 final 视频，不使用旧的 4:03 check-in 视频。Canvas 用媒体上传提交一份小组视频，Comments 放网站、GitHub 和 AI.txt 链接。每个人还要独立提交 peer evaluation（占 0.5 分）。
+视频命名：`Group5_CS571_Bittersweet_Journey_Final.mp4`。小组提交一份 final 视频；每个人独立完成 peer evaluation。工时为 check-in 后新增 4–5 小时，不重复计算之前的 4.5 小时。
 
 - Website: https://james-fu9.github.io/CS571_bittersweet-journey/
 - Repository: https://github.com/james-fu9/CS571_bittersweet-journey
