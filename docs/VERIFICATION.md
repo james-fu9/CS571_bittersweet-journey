@@ -16,16 +16,20 @@ To test the published site:
 PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm run test:e2e
 ```
 
-## Final-release checks — November 26, 2026
+## Final-release checks — November 29, 2026
 
 - Lint, 24 unit tests and the production build passed.
-- The production-build suite passed all 63 browser tests across Chromium, Firefox and WebKit.
-- After centralizing reader visits so the journal opens the current chapter, all 9 chapter-directory regression tests passed against a fresh production build.
-- All 63 browser tests also passed against the deployed GitHub Pages website; its entry bundle matched the local production build.
+- All 87 browser tests passed against both the local production build and the deployed GitHub Pages website across Chromium, Firefox and WebKit.
+- Fixed cross-tab bookmark restores/resets and stale storage-event echoes; 18 regression tests cover both reader types, English/Chinese, restored notes, reloads, and ordinary scrolling without position jumps.
+- Fixed clipped book covers at 320×568; 6 regression tests check both editions' bounds and touch selection across all three engines.
+- The deployed HTML and all 18 generated JavaScript/CSS files matched the local production build by SHA-256.
+- The application release tested was `25780bb`; its GitHub Actions build and Pages deployment succeeded. The public `AI.txt` blob also matched the local file.
+- `npm audit --omit=dev` reported no known production dependency vulnerabilities.
 - Live Firefox tests wait for images around deliberate reloads. A cancelled SVG request during immediate route exit is checked for successful HTTP retrieval and decoding of any still-rendered image; HTTP, console and page errors still fail the suite.
 - Coverage includes all nine readers, bilingual bookmarks, immediate unique seal saving, all five ending scenes, search/filter combinations, empty results, journal persistence, backup validation and cancel/confirm restoration.
-- Portrait reading at 390×844, landscape reading, keyboard controls, browser storage failures, audio and WebGL fallback are covered. Accessibility scans and visual inspections cover the new directory, journal and portrait readers.
+- Portrait reading at 390×844, landscape reading, keyboard controls, browser storage failures, audio and WebGL fallback are covered. Accessibility scans and visual inspections cover the directory, journal and portrait readers; narrow-phone checks also cover 320×568.
 - Existing v1 saves retain bookmarks and seals; missing journal fields become empty notes.
+- Nine bilingual chapters, the final demo script, credits and `AI.txt` were checked for consistency. The team's AI estimate, roles and separate pre/post-check-in hours remain documented in `AI.txt`.
 
 ## Current limits
 
