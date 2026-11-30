@@ -3,7 +3,7 @@ AI use in Bittersweet Journey
 Project authors: Yanbing Chen and Ganrong(James) Fu (Group 5).
 Tool: OpenAI Codex.
 
-Codex helped write and revise React components, routing, shared state, saved reading progress, chapter seals, the ending, chapter search and filters, per-chapter journal notes, and JSON backup/restore. It helped adapt layouts for phones, write and run tests, diagnose problems, configure GitHub Pages deployment, and prepare documentation and demo scripts. Codex also drafted eight original bilingual guides from the cited background sources and helped integrate the credited map code. My Hometown uses its authorized literary text and translation.
+Codex helped write and revise React components, routing, shared state, saved reading progress, chapter seals, the ending, chapter search and filters, per-chapter journal notes, and JSON backup/restore. It helped adapt layouts for phones, write and run tests, diagnose problems including bookmark synchronization across browser tabs, configure GitHub Pages deployment, and prepare documentation and demo scripts. Codex also drafted eight original bilingual guides from the cited background sources and helped integrate the credited map code. My Hometown uses its authorized literary text and translation.
 
 Our group's rough estimate is that approximately 80% of the application code was generated or reworked with AI assistance. This is a group estimate, not a measured line count. Literary text, artwork, geographic datasets, and dependencies are outside this code estimate.
 

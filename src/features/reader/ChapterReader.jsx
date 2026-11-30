@@ -41,6 +41,21 @@ export default function ChapterReader({ language, completed, savedSection, visit
   const visitCount = visitedSections.length;
   const totalSections = data.sections.length;
 
+  // Storage updates can arrive from a reset or backup restore in another tab.
+  // Local scroll/click handlers update currentSection before saving, so only
+  // externally changed bookmarks need to move this already-mounted reader.
+  useLayoutEffect(() => {
+    function syncExternalSection() {
+      const index = savedSection ?? 0;
+      if (index === currentSection.current) return;
+      currentSection.current = index;
+      alignedHeading.current = alignToSection(scroll.current, index);
+      setActive(index);
+      setScene(paragraphScene(index, 0, data.sections[index].paragraphs.length));
+    }
+    syncExternalSection();
+  }, [savedSection, data]);
+
   useLayoutEffect(() => {
     if (paused) return;
     const root = scroll.current;

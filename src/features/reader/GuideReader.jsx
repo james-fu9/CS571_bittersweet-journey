@@ -36,6 +36,19 @@ export default function GuideReader({
   const visitCount = visitedSections.length;
   const seal = `${import.meta.env.BASE_URL}${chapter.sealPath}`;
 
+  // Sync external restores/resets before a language change runs positioning.
+  // Own scrolling has already updated the ref and must not snap to a heading.
+  useLayoutEffect(() => {
+    function syncExternalSection() {
+      const index = validSavedSection ? savedSection : 0;
+      if (index === currentSection.current) return;
+      currentSection.current = index;
+      aligned.current = alignHeading(pane.current, index);
+      setActive(index);
+    }
+    syncExternalSection();
+  }, [savedSection, validSavedSection]);
+
   useLayoutEffect(() => {
     if (paused) return;
     const root = pane.current;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { JourneyContext } from './context.js';
 import { completeChapter, createDefaultProgress, creditsUnlocked, loadProgress, sanitizeProgress, saveProgress, STORAGE_KEY, withChapterSection, withReflection } from './progress.js';
 
@@ -9,8 +9,14 @@ function getStorage() {
 export function JourneyProvider({ children }) {
   const [progress, setProgress] = useState(() => loadProgress(getStorage()));
   const [storageAvailable, setStorageAvailable] = useState(() => getStorage() !== null);
+  const persistedSnapshot = useRef(null);
   useEffect(() => {
+    const snapshot = JSON.stringify(progress);
+    // A storage event already represents a persisted snapshot. Echoing it back
+    // can overwrite a newer local update while two tabs finish rendering.
+    if (snapshot === persistedSnapshot.current) return;
     const saved = saveProgress(getStorage(), progress);
+    if (saved) persistedSnapshot.current = snapshot;
     // Report an actual failed write (private modes can expose storage but reject writes).
     queueMicrotask(() => setStorageAvailable(saved));
   }, [progress]);
@@ -18,7 +24,9 @@ export function JourneyProvider({ children }) {
     function receive(event) {
       if (event.key !== STORAGE_KEY && event.key !== null) return;
       const fresh = loadProgress(getStorage());
-      setProgress(previous => JSON.stringify(previous) === JSON.stringify(fresh) ? previous : fresh);
+      const snapshot = JSON.stringify(fresh);
+      persistedSnapshot.current = snapshot;
+      setProgress(previous => JSON.stringify(previous) === snapshot ? previous : fresh);
     }
     window.addEventListener('storage', receive);
     return () => window.removeEventListener('storage', receive);
