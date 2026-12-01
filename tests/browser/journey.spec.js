@@ -199,6 +199,7 @@ test('guide mobile resume, language, map controls, immediate completion and acce
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto('./#/read/dujiangyan');
   await page.getByRole('button', { name: 'Section 2', exact: true }).click();
+  await waitForAssets(page);
   await page.locator('.site-header').getByRole('link', { name: 'Atlas', exact: true }).click();
   await page.locator('[data-story="dujiangyan"]').press('Enter');
   await page.getByRole('button', { name: /Continue reading.*Section 2/ }).click();
