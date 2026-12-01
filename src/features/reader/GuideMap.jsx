@@ -25,6 +25,11 @@ export default function GuideMap({ chapter, language, section, readingAnchor, on
   useEffect(() => {
     function receive(event) {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow || event.data?.channel !== channel) return;
+      if (event.data.type === 'loading') {
+        // Native GPU recovery reloads this iframe without remounting React.
+        // Re-arm the same timeout and retry path used for its initial load.
+        setReady(false); setFailed(false);
+      }
       if (event.data.type === 'ready') {
         setReady(true); setFailed(false);
         setZoom({ section, factor: 1 });

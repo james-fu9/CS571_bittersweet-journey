@@ -7,7 +7,7 @@ Codex helped write and revise React components, routing, shared state, saved rea
 
 Our group's rough estimate is that approximately 80% of our React application code was generated or reworked with AI assistance. This is a group estimate, not a measured line count. The credited original visual-engine source, literary text, artwork, geographic datasets, and dependencies are outside this code estimate.
 
-Codex also helped correct map zoom limits, keep controls visible and terrain labels aligned, synchronize Kashgar's native camera with reading, and make repeated Dujiangyan map clicks return to their passage. It helped add loading guards, version embedded map scripts and styles together, and write regression tests for these interactions.
+Codex also helped correct map zoom limits, keep controls visible and terrain labels aligned, synchronize Kashgar's native camera with reading, and make repeated Dujiangyan map clicks return to their passage. It helped add loading guards, keep map retry controls accessible on small screens, restore loading and retry handling after graphics recovery, version embedded map scripts and styles together, and write regression tests for these interactions.
 
 Ganrong(James) Fu mainly handled AI-assisted programming and website development: defining requirements, guiding Codex, reviewing results, connecting the reading experience, debugging, and publishing updates. Yanbing Chen mainly handled content: chapter topics, descriptions, reading prompts, and the organization of the bilingual experience. Both contributed to prototyping, user experience, UI design, and debugging.
 

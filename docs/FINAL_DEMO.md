@@ -6,7 +6,7 @@
 
 - 提前通过正常阅读流程收藏除 Dujiangyan 以外的八章，确认 My seals 为 8/9；Dujiangyan 尚未完成。
 - 先在 Journal 清空 Dujiangyan 手记，再点 Download backup 保存这份 8/9 状态，方便重录时恢复。每次重录前先恢复这份备份，并确认 Dujiangyan 尚未收藏。
-- 先用 Command+Shift+R 刷新线上站，再打开 Atlas，切到 EN，关闭背景音。另开 GitHub AI.txt 标签页；练习打开 Chrome 手机设备预览并设为 390×844。
+- 先用 Command+Shift+R 刷新线上站，再打开 Atlas，切到 EN，关闭背景音。另开 GitHub AI.txt 标签页；练习打开所用录制浏览器的手机尺寸预览并设为 390×844，保留同一浏览器的进度。
 - 先完整练习一次；操作时可短暂停顿。目标约 6 分钟，提交范围为 5–8 分钟。
 
 ## 0:00–0:40 · Yanbing · Introduction
@@ -55,7 +55,7 @@ James mainly worked on AI-assisted coding and building the site. He set requirem
 
 ## 3:00–3:45 · Yanbing · Content and language
 
-【操作：James 点手记下方 Read Dujiangyan Irrigation System。切换 中文，展示仍在第 2 节，再切回 EN。把鼠标放在正文内，用滚轮向下读一两屏，展示地图随阅读变化。】
+【操作：James 点手记下方 Read Dujiangyan Irrigation System。切换 中文，展示仍在第 2 节，再切回 EN。把鼠标放在正文内，用滚轮向下读一两屏，展示自然滚动；然后点 Section 3，并停留 1–2 秒，清楚展示地图随小节变化。】
 
 I mainly worked on the content and how it fits the reading experience.
 
@@ -79,7 +79,7 @@ Reading a chapter again won’t give us a duplicate seal.
 
 ## 4:45–5:20 · Yanbing · Phone layout
 
-【操作：点 Chapters，打开 My Hometown 的 Read again。开启 Chrome 手机设备预览，设为 390×844，点 Section 2。展示后关闭设备预览。】
+【操作：点 Chapters，打开 My Hometown 的 Read again。开启当前录制浏览器的手机尺寸预览，设为 390×844，点 Section 2。展示后关闭尺寸预览，回到桌面大小。】
 
 Here’s the phone preview. The map sits above the text, and the section buttons are easier to tap.
 

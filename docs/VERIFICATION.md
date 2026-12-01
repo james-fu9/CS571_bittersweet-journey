@@ -16,6 +16,15 @@ To test the published site:
 PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm run test:e2e
 ```
 
+## Final recording check — December 1, 2026
+
+- A real failed iframe request exposed clipping of the retry button at 320×568: only 85.4% was visible. The error overlay now has safe centering, scroll containment, compact portrait spacing and a 44px retry target. New checks cover four viewport sizes in both languages, continued reading during failure and retry without losing the passage.
+- An embedded map's graphics-recovery reload could leave the parent marked ready if the reload stalled. The viewer now announces loading before self-reload, which rearms the parent's timeout and retry state. A new regression exercises normal recovery, an interrupted recovery request, the real 15-second watchdog and successful retry while preserving the Chinese passage and reading position. The shared viewer version is `2026-12-01-map-recovery-2`.
+- The recording script now explicitly changes Dujiangyan sections to demonstrate a visible map update, and uses a general 390×844 browser-preview cue. The AI disclosure includes these recovery fixes; the code estimate, roles and reported hours are unchanged.
+- The clean production candidate passed lint, all 37 unit tests and the complete browser suite: 178 passed, two intentionally skipped non-Chromium touch injections, zero failures (6.7 minutes). All six new failure/recovery cases passed across the three engines, alongside bilingual reading, real input, backup/restore, accessibility, nine seals and all five ending scenes.
+- The deployed site's Chinese search, section-two resume/reload, journal save/reload and language changes were manually rehearsed in the in-app browser. The test note was restored to its original value. Independent source checks confirmed 43 sections and 553 paragraphs per language match the pinned source manifest. GitHub reports `esstherc` has write access.
+- Published-file and post-deployment checks are pending for this revision.
+
 ## Reading-map corrections — December 1, 2026
 
 - Viewer zoom is limited to 1–1.8× and scales geographic artwork while keeping map controls, captions and source drawers in the viewport. Section changes and Reset view restore the reading view; controls wait for a ready frame.

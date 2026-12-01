@@ -218,7 +218,10 @@
     document.querySelectorAll('canvas').forEach(canvas => {
       canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); showFallback(); });
       // Reload creates fresh GPU resources and receives current React state.
-      canvas.addEventListener('webglcontextrestored', () => location.reload());
+      canvas.addEventListener('webglcontextrestored', () => {
+        send('loading');
+        location.reload();
+      });
     });
     document.fonts?.ready.then(schedule);
   });
