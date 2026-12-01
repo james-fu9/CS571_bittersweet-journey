@@ -97,7 +97,9 @@ export default function ChapterReader({ language, completed, savedSection, visit
       }
       setActive(section);
       setScene(paragraphScene(section, index, data.sections[section].paragraphs.length));
-      setAtEnd(root.scrollTop + root.clientHeight >= root.scrollHeight - 18);
+      // Finishing depends on reaching the text, not the blank space beneath
+      // the seal. Focusing the visible button may scroll that padding away.
+      setAtEnd(root.querySelector('.reading-copy').getBoundingClientRect().bottom <= root.getBoundingClientRect().bottom + 18);
     };
     // Measure only after the stored section is in view. This also protects the
     // bookmark when a phone opens the reader behind the portrait overlay.

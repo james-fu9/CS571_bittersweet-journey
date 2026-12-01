@@ -93,7 +93,9 @@ export default function GuideReader({
       }
       const nextAnchor = { section: index, paragraph, progress: Math.round(progress * 100) / 100 };
       setReadingAnchor(previous => previous.section === nextAnchor.section && previous.paragraph === nextAnchor.paragraph && previous.progress === nextAnchor.progress ? previous : nextAnchor);
-      setAtEnd(root.scrollTop + root.clientHeight >= root.scrollHeight - 18);
+      // Decorative end padding must not disable a visible completion button
+      // after the full chapter text has been reached.
+      setAtEnd(root.querySelector('.guide-copy').getBoundingClientRect().bottom <= root.getBoundingClientRect().bottom + 18);
     }
     function position() {
       if (!root.clientHeight) return;
