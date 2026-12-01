@@ -28,8 +28,8 @@ export default function LibraryPage() {
   return <section className="page-sheet chapter-library" aria-labelledby="library-title">
     <p className="eyebrow">{zh ? '从一处风景，走入一个故事' : 'Find a place. Follow a story.'}</p>
     <h1 id="library-title">{zh ? '章节目录' : 'Chapters'}</h1>
-    <p>{zh ? '九处地点，九段旅程。寻找下一篇导读，或回到上次停下的地方。' : 'Nine places, nine journeys. Find your next read or pick up where you left off.'}</p>
-    <p className="fine-print">{zh ? '《我的山河》收录获准使用的中英文正文；其余八章为项目原创导读。' : 'My Hometown includes the authorized bilingual literary text. The other eight chapters are original project guides.'}</p>
+    <p>{zh ? '九处地点，九段旅程。寻找下一篇文章，或回到上次停下的地方。' : 'Nine places, nine journeys. Find your next read or pick up where you left off.'}</p>
+    <p className="fine-print">{zh ? '九章均收录获准使用的中英文正文，配以原项目的章节图像与互动地图。' : 'All nine chapters include authorized bilingual literary text, with chapter artwork and interactive maps from the original project.'}</p>
     <div className="library-controls" role="search" aria-label={zh ? '查找章节' : 'Find chapters'}>
       <div className="library-search">
         <label htmlFor="chapter-search">{zh ? '搜索章节' : 'Search chapters'}</label>
@@ -57,7 +57,7 @@ export default function LibraryPage() {
           : (zh ? '开始阅读' : 'Start reading');
       return <li className={`library-card library-card--${status}`} key={chapter.id}>
         <div className="library-card-top"><img src={`${import.meta.env.BASE_URL}${chapter.sealPath}`} width="52" height="52" alt="" /><span className="library-status">{labels[status]}</span></div>
-        <p className="library-kind">{chapter.id === 'my-hometown' ? (zh ? '文学正文 · 5 节' : 'Literary text · 5 sections') : (zh ? '原创导读 · 3 节' : 'Original guide · 3 sections')}</p>
+        <p className="library-kind">{zh ? `文学正文 · ${chapter.sectionCount} 节` : `Literary text · ${chapter.sectionCount} sections`}</p>
         <h2>{title}</h2>
         <p className="library-other-title" lang={zh ? 'en' : 'zh-Hans'}>{otherTitle}</p>
         <div className="library-reading-progress">

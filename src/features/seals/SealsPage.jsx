@@ -20,7 +20,7 @@ export default function SealsPage() {
         <img src={`${import.meta.env.BASE_URL}${chapter.sealPath}`} alt="" width="88" height="88" />
         <h2>{chapter.title[language]}</h2>
         <p>{earned ? (zh ? '已收藏' : 'Collected') : (zh ? '尚未完成' : 'Not yet collected')}</p>
-        <Link to={`/read/${chapter.folder}`}>{chapter.id === 'my-hometown' ? (zh ? '阅读章节' : 'Read chapter') : (zh ? '阅读导读' : 'Read guide')}</Link>
+        <Link to={`/read/${chapter.folder}`}>{zh ? '阅读章节' : 'Read chapter'}</Link>
       </li>;
     })}</ul>
     <div className="ending-note" data-testid={creditsUnlocked ? 'ending-unlocked' : 'ending-locked'}>

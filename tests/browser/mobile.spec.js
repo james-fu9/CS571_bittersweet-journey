@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { getChapter } from '../../src/data/chapters.js';
 
 test.describe('Portrait reading', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
@@ -36,7 +37,7 @@ test.describe('Portrait reading', () => {
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(result.violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) }))).toEqual([]);
       await page.locator('.site-header').getByRole('button', { name: 'EN', exact: true }).tap();
-      const sectionCount = chapter === 'my-hometown' ? 5 : 3;
+      const sectionCount = getChapter(chapter).sectionCount;
       for (let i = 1; i <= sectionCount; i++) await page.getByRole('button', { name: `Section ${i}`, exact: true }).tap();
       await page.locator('.reader-scroll').evaluate(element => { element.scrollTop = element.scrollHeight; });
       await expect(page.locator('.finish-chapter')).toBeEnabled();

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import GuideMap from './GuideMap';
+import guides from '../../data/guides.js';
 import './original.css';
 import './reader.css';
 import './guide.css';
@@ -17,14 +18,19 @@ function alignHeading(pane, index) {
   return { index, top };
 }
 
-/** A chapter-specific guide with a location map and saved reading state. */
+/** Authorized chapter text in React, synchronized with the original visual engine. */
 export default function GuideReader({
-  chapter, guide, language, completed, savedSection, visitedSections,
+  chapter, language, completed, savedSection, visitedSections,
   onSectionChange, onComplete, onBack, paused,
 }) {
+  const guide = guides[chapter.id];
   const totalSections = guide.sections.length;
   const validSavedSection = Number.isInteger(savedSection) && savedSection >= 0 && savedSection < totalSections;
   const [active, setActive] = useState(validSavedSection ? savedSection : 0);
+  const [readingAnchor, setReadingAnchor] = useState(() => ({ section: active, paragraph: 0, progress: 0 }));
+  const [mapTerms, setMapTerms] = useState({ language: null, terms: [] });
+  const [pointerPlace, setPointerPlace] = useState(null);
+  const [keyboardPlace, setKeyboardPlace] = useState(null);
   const [atEnd, setAtEnd] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const pane = useRef(null);
@@ -45,6 +51,7 @@ export default function GuideReader({
       currentSection.current = index;
       aligned.current = alignHeading(pane.current, index);
       setActive(index);
+      setReadingAnchor({ section: index, paragraph: 0, progress: 0 });
     }
     syncExternalSection();
   }, [savedSection, validSavedSection]);
@@ -75,6 +82,17 @@ export default function GuideReader({
         onSectionChange(index);
       }
       setActive(index);
+      const paragraphs = root.querySelectorAll(`[data-section-index="${index}"] [data-paragraph-index]`);
+      let paragraph = 0;
+      let progress = 0;
+      for (const node of paragraphs) {
+        const bounds = node.getBoundingClientRect();
+        if (bounds.top > anchor) break;
+        paragraph = Number(node.dataset.paragraphIndex);
+        progress = Math.max(0, Math.min(1, (anchor - bounds.top) / Math.max(1, bounds.height)));
+      }
+      const nextAnchor = { section: index, paragraph, progress: Math.round(progress * 100) / 100 };
+      setReadingAnchor(previous => previous.section === nextAnchor.section && previous.paragraph === nextAnchor.paragraph && previous.progress === nextAnchor.progress ? previous : nextAnchor);
       setAtEnd(root.scrollTop + root.clientHeight >= root.scrollHeight - 18);
     }
     function position() {
@@ -113,8 +131,50 @@ export default function GuideReader({
     currentSection.current = index;
     onSectionChange(index);
     setActive(index);
+    setReadingAnchor({ section: index, paragraph: 0, progress: 0 });
     aligned.current = alignHeading(pane.current, index);
     pane.current.focus({ preventScroll: true });
+  }
+
+  function navigateFromMap({ section: index, paragraph }) {
+    if (!Number.isInteger(index) || index < 0 || index >= totalSections) return;
+    selectSection(index);
+    if (Number.isInteger(paragraph) && paragraph >= 0) {
+      const target = pane.current.querySelector(`[data-section-index="${index}"] [data-paragraph-index="${paragraph}"]`);
+      if (target) {
+        aligned.current = null;
+        pane.current.scrollTop += target.getBoundingClientRect().top - pane.current.getBoundingClientRect().top - 28;
+        setReadingAnchor({ section: index, paragraph, progress: 0 });
+      }
+    }
+  }
+
+  function receiveMapTerms(next) {
+    if (!Array.isArray(next?.terms) || !['en', 'zh'].includes(next.language)) return;
+    setMapTerms(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+  }
+
+  function renderParagraph(text, sectionIndex, paragraphIndex) {
+    const terms = mapTerms.language === language
+      ? mapTerms.terms.find(entry => entry.section === sectionIndex && entry.paragraph === paragraphIndex)?.terms
+      : null;
+    if (!terms?.length) return text;
+    const nodes = [];
+    let offset = 0;
+    for (const [index, term] of terms.entries()) {
+      if (typeof term.text !== 'string' || !term.text || typeof term.key !== 'string') continue;
+      const start = text.indexOf(term.text, offset);
+      if (start < 0) continue;
+      nodes.push(text.slice(offset, start));
+      nodes.push(<button type="button" className="chapter-place-link" key={`${start}-${index}`}
+        onPointerEnter={() => setPointerPlace(term.key)} onPointerLeave={() => setPointerPlace(null)}
+        onFocus={() => setKeyboardPlace(term.key)} onBlur={() => setKeyboardPlace(null)}
+        onClick={() => setKeyboardPlace(term.key)}
+        aria-label={chinese ? `在地图上查看${term.text}` : `Show ${term.text} on the map`}>{term.text}</button>);
+      offset = start + term.text.length;
+    }
+    nodes.push(text.slice(offset));
+    return nodes;
   }
 
   function collectSeal() {
@@ -132,25 +192,27 @@ export default function GuideReader({
   return <section className="hometown-experience guide-reader" data-language={language} aria-label={chapter.title[language]}>
     <div className="guide-grid">
       <figure className="guide-geography">
-        <GuideMap chapter={chapter} language={language} section={active} />
+        <GuideMap chapter={chapter} language={language} section={active} readingAnchor={readingAnchor} onNavigate={navigateFromMap} onMapTerms={receiveMapTerms} focusedPlace={pointerPlace ?? keyboardPlace} />
         <figcaption>{section.title[language]}</figcaption>
       </figure>
       <article className="guide-panel">
-        <div className="guide-scroll reader-scroll" ref={pane} tabIndex={0} aria-label={chinese ? '章节导读，滚动阅读' : 'Chapter guide, scroll to read'}>
+        <div className="guide-scroll reader-scroll" ref={pane} tabIndex={0} aria-label={chinese ? '章节正文，滚动阅读' : 'Chapter text, scroll to read'}>
           <header className="guide-heading">
-            <p className="guide-kind">{chinese ? '项目原创导读' : 'Original project guide'}</p>
+            <p className="guide-kind">{chinese ? '文学正文 · 余秋雨' : 'Literary text · Yu Qiuyu'}</p>
             <h1>{chapter.title[language]}</h1>
-            {guide.intro?.[language] && <p>{guide.intro[language]}</p>}
-            <p className="guide-attribution">{chinese ? '本导读由项目团队撰写，结合地点背景与阅读提示，陪伴你探索余秋雨《文化苦旅》。' : 'Written by the project team, this guide connects place, context and reading prompts for exploring Yu Qiuyu’s A Bittersweet Journey Through Culture.'}</p>
+            <p className="guide-attribution">{chinese ? '《文化苦旅》· 余秋雨著；英文译文：CN Times Books 团队。正文与章节图像沿用获准使用的原项目版本。' : 'A Bittersweet Journey Through Culture by Yu Qiuyu. English translation: CN Times Books team. Text and chapter artwork follow the authorized source edition.'}</p>
+            {guide.openingImage && <figure className="guide-opening"><img className="guide-opening-image" src={`${import.meta.env.BASE_URL}${guide.openingImage}`} style={{ objectPosition: guide.openingImagePosition }} width="1440" height="900" alt={chinese ? `${chapter.title.zh}：原版章节封面` : `${chapter.title.en}: original chapter artwork`} /><figcaption>{chinese ? '原版章节图像' : 'Original chapter artwork'}</figcaption></figure>}
+            {guide.textSource.editionNote && <p className="guide-attribution">{guide.textSource.editionNote[language]}</p>}
+            {guide.intro?.[language]?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </header>
           <div className="guide-copy reading-copy">
-            {guide.sections.map((entry, index) => <section className="guide-section reading-section" key={entry.id} aria-labelledby={`${chapter.id}-section-${entry.id}`}>
+            {guide.sections.map((entry, index) => <section className="guide-section reading-section" data-section-index={index} key={entry.id} aria-labelledby={`${chapter.id}-section-${entry.id}`}>
               <h2 data-section-heading={index} id={`${chapter.id}-section-${entry.id}`}>{entry.title[language]}</h2>
-              {entry.body[language].map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
+              {entry.body[language].map((paragraph, paragraphIndex) => <p data-paragraph-index={paragraphIndex} key={paragraphIndex}>{renderParagraph(paragraph, index, paragraphIndex)}</p>)}
             </section>)}
           </div>
           <section className="guide-sources" aria-labelledby={`${chapter.id}-sources`}>
-            <h2 id={`${chapter.id}-sources`}>{chinese ? '进一步探索' : 'Explore further'}</h2>
+            <h2 id={`${chapter.id}-sources`}>{chinese ? '正文与视觉来源' : 'Text and visual sources'}</h2>
             <ul>{guide.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{typeof source.title === 'string' ? source.title : source.title[language]} <span aria-hidden="true">↗</span></a></li>)}</ul>
           </section>
           <div className="guide-end">
@@ -161,13 +223,13 @@ export default function GuideReader({
               disabled={celebrating || (!completed && (visitCount < totalSections || !atEnd))}
               onClick={collectSeal}
             >
-              {completed ? (chinese ? '图章已收藏 · 返回地图' : 'Seal collected · Return to atlas') : (chinese ? '完成导读 · 收藏图章' : 'Complete guide · Collect seal')}
+              {completed ? (chinese ? '图章已收藏 · 返回地图' : 'Seal collected · Return to atlas') : (chinese ? '完成章节 · 收藏图章' : 'Complete chapter · Collect seal')}
               <span aria-hidden="true">→</span>
             </button>
             {!completed && visitCount < totalSections && <p className="guide-completion-hint">{chinese ? `已浏览 ${visitCount}/${totalSections} 节，请阅读其余部分后收藏图章。` : `${visitCount}/${totalSections} sections visited. Read the remaining sections to collect this seal.`}</p>}
           </div>
         </div>
-        <nav className="guide-section-controls section-rail" aria-label={chinese ? '导读节次' : 'Guide sections'}>
+        <nav className="guide-section-controls section-rail" aria-label={chinese ? '章节节次' : 'Chapter sections'}>
           <span>{chinese ? '节次' : 'Sections'}</span>
           <div className="section-buttons">{guide.sections.map((entry, index) => <button
             type="button"
@@ -183,7 +245,7 @@ export default function GuideReader({
     </div>
     <footer className="guide-footer">
       <button type="button" onClick={onBack}>← {chinese ? '返回地图' : 'Back to atlas'}</button>
-      <span>{chinese ? '项目原创导读' : 'Original project guide'}</span>
+      <span>{chinese ? '原文与原版章节地图' : 'Original text and chapter maps'}</span>
     </footer>
     {celebrating && <div className="guide-celebration" role="status" aria-live="polite">
       <img src={seal} width="130" height="130" alt="" />

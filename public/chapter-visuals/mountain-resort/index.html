@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="《文化苦旅》双语阅读地图：山庄背影。以承德避暑山庄和外八庙的真实地理关系，阅读一个王朝的背影。"
+    />
+    <title>山河显影 · 山庄背影</title>
+
+
+
+    <link rel="stylesheet" href="../_shared/chapter-shell.css?v=bca618d4d0db" />
+    <link rel="stylesheet" href="./styles.css?v=47da9e6277f5" />
+
+
+
+
+
+
+
+
+
+
+    <meta name="chapter-landscape" data-position="65%" content="./assets/opening-landscape.jpg">
+
+
+
+
+<link rel="stylesheet" href="../_shared/visual.css">
+<script src="../_shared/visual-bridge.js"></script>
+</head>
+  <body data-language="zh" data-reading-level="1">
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <header class="masthead site-masthead">
+      <a class="wordmark site-wordmark" href="../../index.html" aria-label="山河显影，返回中国总地图">
+        <span data-site-title>山河显影</span>
+      </a>
+      <a class="site-progress" href="../../index.html?stamps=1" aria-label="查看已显影的图章">
+        <span data-site-progress-label>已显影</span>
+        <b><i data-site-progress-count>00</i> / <span data-site-progress-total>8</span></b>
+      </a>
+      <div class="language-switch site-language" role="group" aria-label="Language">
+        <button type="button" data-language="zh" aria-pressed="true">中文</button>
+        <span aria-hidden="true">／</span>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main class="chapter-frame">
+      <section class="map-stage has-timeline" inert data-aria="map-aria" aria-label="承德避暑山庄与外八庙地理图">
+        <h1 class="sr-only" data-copy="chapter-title">山庄背影</h1>
+
+        <!-- Sections 1 and 5: one flat map in the standard map's projection (flat-map.js). -->
+        <svg class="flat-map" role="img" aria-labelledby="regional-title regional-desc">
+          <title id="regional-title" data-copy="regional-svg-title">北京、古北口、承德与木兰围场区域关系</title>
+          <desc id="regional-desc" data-copy="regional-svg-desc">以真实地理锚点呈现清帝北巡空间，路线和长城线为历史地理示意。</desc>
+        </svg>
+
+        <!-- Sections 2-4: the resort on Copernicus DEM terrain (terrain-3d.js). -->
+        <div class="terrain-viewport" role="img" aria-labelledby="map-title">
+          <span class="sr-only" id="map-title" data-copy="resort-svg-title">承德避暑山庄与外八庙</span>
+          <canvas class="terrain-canvas"></canvas>
+        </div>
+
+        <!-- Labels and lines drawn on real positions every frame, on either map (app.js). -->
+        <svg class="terrain-marks" aria-hidden="true"></svg>
+
+        <!-- North arrow and scale bar follow the camera (app.js). -->
+        <svg class="compass" viewBox="-24 -24 48 48" role="img" aria-label="指北针">
+          <circle r="21" />
+          <g class="compass-needle">
+            <path class="north" d="M0-17L5 0H-5Z" />
+            <path class="south" d="M0 17L5 0H-5Z" />
+            <text x="0" y="-25" text-anchor="middle">北</text>
+          </g>
+        </svg>
+        <svg class="scale-bar" aria-hidden="true">
+          <path class="scale-line" />
+          <text class="scale-zero" x="0" y="26">0</text>
+          <text class="scale-label" y="26"></text>
+        </svg>
+
+        <div class="map-status" aria-live="polite">
+          <span class="status-number">清代</span>
+          <span class="status-label"></span>
+        </div>
+
+        <div class="timeline" role="group" data-aria="timeline-aria" aria-label="历史时间线">
+          <span class="timeline-caption" data-copy="timeline-caption">时间线</span>
+          <div class="timeline-track"></div>
+        </div>
+      </section>
+
+      <article class="reader-panel" inert data-aria="reader-aria" aria-label="章节正文">
+        <div class="reader-scroll">
+          <p class="reader-note" data-copy="reader-note">园林没有移动。移动的是看它的时代。</p>
+          <div class="reading-copy"></div>
+
+          <div class="reader-end">
+            <span class="seal seal-m seal-image" aria-hidden="true"><img src="./assets/seal-mountain-resort.svg?v=0cc4b2079257" alt="" /></span>
+            <button class="finish-chapter" type="button">
+              <span data-copy="finish">完成本章 · 返回总图</span>
+              <svg viewBox="0 0 44 14" aria-hidden="true">
+                <path d="M1 7H39M34 2L40 7L34 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="section-rail" data-aria="rail-aria" aria-label="章节段落">
+          <span class="rail-caption" data-copy="rail-caption">原文章节</span>
+          <div class="section-buttons"></div>
+          <span class="rail-line" aria-hidden="true"><i></i></span>
+        </nav>
+      </article>
+
+      <div class="opening-curtain" role="dialog" aria-modal="false" aria-labelledby="curtain-title">
+        <p class="curtain-kicker" data-copy="curtain-kicker">第 10 章</p>
+        <p class="curtain-teaser" data-copy="map-teaser">王朝退场</p>
+        <h1 class="curtain-title" id="curtain-title" data-copy="chapter-title">山庄背影</h1>
+        <p class="curtain-thesis" data-copy="thesis">在椅背之外，先看见山。</p>
+        <button class="open-book" type="button">
+          <span data-copy="open">绕到山庄背后</span>
+          <svg viewBox="0 0 56 18" aria-hidden="true">
+            <path d="M1 9H51M44 2L52 9L44 16" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bar-left">
+        <span class="credit" data-copy="source">文本：余秋雨《文化苦旅》</span>
+        <button class="notes-button" type="button" aria-expanded="false" aria-controls="notes-drawer">
+          <span aria-hidden="true">ⓘ</span>
+          <span data-copy="notes-button">地图说明与数据来源</span>
+        </button>
+      </div>
+      <a class="back-atlas" href="../../index.html" data-atlas-link>
+        <span aria-hidden="true">←</span>
+        <span data-copy="back-atlas">总地图</span>
+      </a>
+    </footer>
+
+    <aside class="notes-drawer" id="notes-drawer" aria-hidden="true" aria-labelledby="notes-title">
+      <button class="close-notes" type="button" data-aria="close-aria" aria-label="关闭">×</button>
+      <h2 id="notes-title" data-copy="notes-title">地图说明与数据来源</h2>
+
+      <section>
+        <h3 data-copy="notes-map-title">如何阅读这幅地图</h3>
+        <p><b data-copy="data-zones-label">分区</b><span data-copy="data-zones"></span></p>
+        <p><b data-copy="data-story-label">叙事</b><span data-copy="data-story"></span></p>
+        <p><b data-copy="data-regional-label">区域轴线</b><span data-copy="data-regional"></span></p>
+        <div class="map-legend" role="group" aria-labelledby="legend-title">
+          <p class="legend-title" id="legend-title" data-copy="legend-title">图面语法</p>
+          <span><i class="legend-point"></i><em data-copy="legend-point">坐标地点</em></span>
+          <span><i class="legend-area"></i><em data-copy="legend-area">区域或简化分区</em></span>
+          <span><i class="legend-route"></i><em data-copy="legend-route">历史空间关系</em></span>
+          <span><i class="legend-literary"></i><em data-copy="legend-literary">文学意象</em></span>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-data-title">数据与投影</h3>
+        <p class="notes-datum">WGS 84 · 2026.07.28</p>
+        <p><b data-copy="data-property-label">遗产地</b><span data-copy="data-property"></span></p>
+        <p><b data-copy="data-points-label">地点</b><span data-copy="data-points"></span></p>
+        <p><b data-copy="data-memory-label">跨城记忆</b><span data-copy="data-memory"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-sources-title">数据来源</h3>
+        <ul>
+          <li><a href="https://whc.unesco.org/en/list/703/" target="_blank" rel="noreferrer">UNESCO</a></li>
+          <li><a href="https://wwj.chengde.gov.cn/art/2018/11/8/art_962_753975.html" target="_blank" rel="noreferrer" data-copy="chengde-source">承德市文物局</a></li>
+          <li><a href="https://whc.unesco.org/en/list/880/maps/" target="_blank" rel="noreferrer" data-copy="summer-source">颐和园坐标</a></li>
+          <li><a href="https://shj.chengde.gov.cn/art/2013/7/10/art_820_108214.html" target="_blank" rel="noreferrer" data-copy="mulan-source">木兰区域</a></li>
+          <li><a href="https://www.openstreetmap.org/relation/8008566" target="_blank" rel="noreferrer">OpenStreetMap</a> © contributors, ODbL</li>
+          <li><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noreferrer">Copernicus DEM</a> GLO-30 / GLO-90 © DLR, Airbus</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-disclaimer-title">声明</h3>
+        <p data-copy="data-disclaimer">文学阅读地图，不替代测绘、导航或遗产地管理信息。</p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-keyboard-title">键盘</h3>
+        <p data-copy="notes-keyboard"></p>
+      </section>
+    </aside>
+
+    <div class="chapter-complete-overlay" role="status" aria-live="polite" aria-hidden="true">
+      <span class="complete-ripple"></span>
+      <span class="seal seal-l seal-image" aria-hidden="true"><img src="./assets/seal-mountain-resort.svg?v=0cc4b2079257" alt="" /></span>
+      <p data-copy="complete-kicker">一处山河已经显影</p>
+      <strong data-copy="complete-line">王朝变更，山水依旧。</strong>
+    </div>
+
+    <script src="./chapter-data.js?v=1707dbb7a298"></script>
+    <script src="./geography-data.js?v=a4442d6dc555"></script>
+    <script src="../_shared/chapter-shell.js?v=39ca22117c19"></script>
+    <script src="./terrain-data.js?v=4d1475ac1553"></script>
+    <script src="./features-data.js?v=84ea5c2542d7"></script>
+    <script src="./flat-map-data.js?v=fb497a99dc92"></script>
+    <script src="./flat-map.js?v=f1ac48c38453"></script>
+    <script src="./terrain-3d.js?v=71449e41c03e"></script>
+    <script src="./app.js?v=90158a40cd21"></script>
+  </body>
+</html>

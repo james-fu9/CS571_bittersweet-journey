@@ -9,7 +9,6 @@ import { usePortraitGate } from '../components/usePortraitGate.js';
 import SealsPage from '../features/seals/SealsPage.jsx';
 import UnavailableChapter from '../features/reader/UnavailableChapter.jsx';
 import EndingPage from '../features/seals/EndingPage.jsx';
-import guides from '../data/guides.js';
 
 const Onboarding = lazy(() => import('../features/onboarding/Onboarding.jsx'));
 const ChapterReader = lazy(() => import('../features/reader/ChapterReader.jsx'));
@@ -51,7 +50,7 @@ function ReaderRoute({ paused }) {
   };
   return chapter.id === 'my-hometown'
     ? <ChapterReader {...props} />
-    : <GuideReader key={chapter.id} {...props} chapter={chapter} guide={guides[chapter.id]} />;
+    : <GuideReader key={chapter.id} {...props} chapter={chapter} />;
 }
 
 function NotFound() {
@@ -124,7 +123,7 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
     </main>
-    <footer className="site-footer"><span>{zh ? '《我的山河》原著：余秋雨 · 英译：CN Times Books 团队' : 'My Hometown text: Yu Qiuyu · Translation: CN Times Books team'}</span><a href="https://github.com/james-fu9/CS571_bittersweet-journey/blob/main/ATTRIBUTION.md" target="_blank" rel="noreferrer">{zh ? '项目作者：Yanbing Chen and Ganrong(James) Fu' : 'Project authors: Yanbing Chen and Ganrong(James) Fu'}</a><a href="https://github.com/james-fu9/CS571_bittersweet-journey" target="_blank" rel="noreferrer">CS571 · {zh ? '源代码' : 'Source'}</a></footer>
+    <footer className="site-footer"><span>{zh ? '原著：余秋雨 · 英译：CN Times Books 团队' : 'Text: Yu Qiuyu · Translation: CN Times Books team'}</span><a href="https://github.com/james-fu9/CS571_bittersweet-journey/blob/main/ATTRIBUTION.md" target="_blank" rel="noreferrer">{zh ? '项目作者：Yanbing Chen and Ganrong(James) Fu' : 'Project authors: Yanbing Chen and Ganrong(James) Fu'}</a><a href="https://github.com/james-fu9/CS571_bittersweet-journey" target="_blank" rel="noreferrer">CS571 · {zh ? '源代码' : 'Source'}</a></footer>
     </div>
     {portrait && <div className="rotate-gate" role="note" aria-label={zh ? '请横屏浏览' : 'Please rotate your device'}><span className="rotate-icon" aria-hidden="true">↻</span><h2 id="rotate-heading" tabIndex="-1">{zh ? '让山河展开' : 'Give the landscape room.'}</h2><p>{zh ? '横屏可以探索地图，也可以直接前往章节目录继续阅读。' : 'Turn your device sideways to explore the atlas, or keep reading in Chapters.'}</p><LanguageToggle language={journey.language} onChange={journey.setLanguage} /><Link className="primary-button" to="/chapters">{zh ? '打开章节目录' : 'Browse chapters'}</Link></div>}
   </>;

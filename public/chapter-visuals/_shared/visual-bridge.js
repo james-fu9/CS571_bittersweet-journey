@@ -1,0 +1,195 @@
+/* The original map renderers run in their own document. React owns the reader. */
+(() => {
+  'use strict';
+  const channel = 'bittersweet:visual';
+  const origin = location.origin;
+  const memory = new Map();
+  // Original renderers must never write their legacy keys into the React app's
+  // real storage, including in browsers where persistent storage is blocked.
+  const storage = { getItem: key => memory.get(String(key)) ?? null,
+    setItem: (key, value) => memory.set(String(key), String(value)),
+    removeItem: key => memory.delete(String(key)), clear: () => memory.clear(),
+    key: index => [...memory.keys()][index] ?? null, get length() { return memory.size; } };
+  Object.defineProperty(window, 'localStorage', { configurable: true, value: storage });
+  Object.defineProperty(window, 'sessionStorage', { configurable: true, value: storage });
+
+  let shell = null;
+  let kashgar = null;
+  let updateNarrative = null;
+  let focusPlace = null;
+  let termsLanguage = null;
+  let fallback = false;
+  let applying = false;
+  let ready = false;
+  let frame = 0;
+  let zoom = 1;
+  let state = { language: 'en', section: 0, paragraph: 0, progress: 0 };
+  const send = (type, detail = {}) => parent.postMessage({ channel, type, ...detail }, origin);
+  const hideSourceReader = () => {
+    const reader = document.querySelector('.reader-panel');
+    reader?.setAttribute('aria-hidden', 'true');
+    reader?.setAttribute('inert', '');
+    document.querySelector('.map-stage')?.removeAttribute('inert');
+  };
+  // The opening leaf belongs to React; this shim opens Kashgar's native map.
+  window.CHAPTER_OPENING = { mount: config => config.enter() };
+
+  function alignReader() {
+    const pane = document.querySelector('.reader-scroll');
+    const section = pane?.querySelectorAll('.reading-section')[state.section];
+    const paragraphs = section?.querySelectorAll('.reading-section-body p') || [];
+    const paragraph = paragraphs[Math.min(state.paragraph, paragraphs.length - 1)];
+    if (!pane || !paragraph) return;
+    // Fish Tail's civilization passages use a different native reading line.
+    const fishTailFocus = location.pathname.includes('/fish-tail-lodge/') && (state.section === 1 || state.section === 2);
+    const line = fishTailFocus ? Math.min(pane.clientHeight * .34, 210) : pane.clientHeight * .4;
+    const rect = paragraph.getBoundingClientRect();
+    pane.scrollTop += rect.top - pane.getBoundingClientRect().top - line + Math.min(rect.height - 1, rect.height * state.progress);
+    pane.dispatchEvent(new Event('scroll'));
+  }
+
+  function applyState() {
+    frame = 0;
+    if (!ready) return;
+    applying = true;
+    if (shell) {
+      shell.state.previewLock = true;
+      if (shell.state.language !== state.language) shell.changeLanguage(state.language);
+      if (shell.state.active !== state.section) shell.goToSection(state.section, { instant: true });
+      alignReader();
+      updateNarrative?.();
+    } else kashgar?.applyAnchor(state);
+    hideSourceReader();
+    document.documentElement.lang = state.language === 'zh' ? 'zh-Hans' : 'en';
+    document.documentElement.dataset.visualSection = String(state.section);
+    document.documentElement.dataset.visualParagraph = String(state.paragraph);
+    const sourceButton = document.querySelector('.visual-data-source');
+    if (sourceButton) sourceButton.textContent = state.language === 'zh' ? '地图数据来源' : 'Map sources';
+    publishTerms();
+    if (fallback) showFallback();
+    requestAnimationFrame(() => { applying = false; });
+  }
+
+  const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(applyState); };
+  function publishTerms() {
+    if (!focusPlace || termsLanguage === state.language) return;
+    termsLanguage = state.language;
+    const terms = [...document.querySelectorAll('.reader-scroll .reading-section')].flatMap((section, sectionIndex) =>
+      [...section.querySelectorAll('.reading-section-body p')].map((paragraph, paragraphIndex) => ({
+        section: sectionIndex, paragraph: paragraphIndex,
+        terms: [...paragraph.querySelectorAll('.map-place-link')].map(button => ({ text: button.textContent, key: button.dataset.mapFocus })),
+      })).filter(entry => entry.terms.length));
+    send('terms', { language: state.language, terms });
+  }
+
+  function showFallback() {
+    fallback = true;
+    const stage = document.querySelector('.map-stage');
+    if (!stage) return;
+    let panel = stage.querySelector('.visual-fallback');
+    if (!panel) {
+      panel = document.createElement('div'); panel.className = 'visual-fallback';
+      const image = document.createElement('img'); image.className = 'visual-fallback-image';
+      const notice = document.createElement('p'); notice.className = 'visual-fallback-notice';
+      panel.append(image, notice); stage.append(panel);
+      [...stage.children].filter(child => child !== panel && !child.classList.contains('visual-data-source')).forEach(child => child.setAttribute('inert', ''));
+    }
+    const slug = location.pathname.split('/').at(-2);
+    const image = panel.querySelector('img');
+    const src = `../_fallback/${slug}-${state.section + 1}-${state.language}.png`;
+    if (image.getAttribute('src') !== src) image.src = src;
+    image.alt = state.language === 'zh' ? '本节原版地图的静态视图' : 'Static view of this section’s original map';
+    panel.querySelector('p').textContent = state.language === 'zh' ? '静态地图 · 此浏览器暂不能显示三维地形' : 'Static map · 3D terrain is unavailable in this browser';
+    document.documentElement.dataset.visualFallback = 'true';
+  }
+  function setZoom(value) {
+    zoom = Math.min(1.8, Math.max(1, value));
+    const stage = document.querySelector('.map-stage');
+    if (stage) stage.style.setProperty('--visual-zoom', String(zoom));
+    document.documentElement.dataset.visualZoom = String(zoom);
+  }
+
+  window.CHAPTER_VISUAL_BRIDGE = {
+    connectShell(api) { shell = api; api.openBook({ immediate: true }); api.state.previewLock = true; hideSourceReader(); },
+    connectKashgar(api) { kashgar = api; hideSourceReader(); },
+    connectUpdate(update) { updateNarrative = update; },
+    connectFocus(focus) { focusPlace = focus; },
+    navigate(anchor) {
+      if (!applying && Number.isInteger(anchor.section)) send('navigate', { anchor: { section: anchor.section, paragraph: anchor.paragraph ?? 0 } });
+    },
+    getState: () => ({ ...state, ready, zoom, fallback }),
+  };
+
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== origin || event.data?.channel !== channel) return;
+    const message = event.data;
+    if (message.type === 'state') {
+      const next = message.anchor || {};
+      if (!['en', 'zh'].includes(message.language) || !Number.isInteger(next.section) || next.section < 0) return;
+      if (next.section !== state.section) setZoom(1);
+      state = { language: message.language, section: next.section,
+        paragraph: Number.isInteger(next.paragraph) && next.paragraph >= 0 ? next.paragraph : 0,
+        progress: Math.max(0, Math.min(.999, Number(next.progress) || 0)) };
+      schedule();
+    } else if (message.type === 'zoom') {
+      if (kashgar) kashgar.zoom(message.direction === 'in' ? 1.35 : 1 / 1.35);
+      else setZoom(zoom * (message.direction === 'in' ? 1.2 : 1 / 1.2));
+    } else if (message.type === 'reset') { setZoom(1); kashgar?.reset(); schedule(); }
+    else if (message.type === 'focus') { focusPlace?.(typeof message.key === 'string' ? message.key : null); }
+  });
+
+  window.addEventListener('load', () => {
+    ready = Boolean(shell || kashgar);
+    if (!ready) { send('error'); return; }
+    hideSourceReader();
+    // Original Dujiangyan points already map to reading sections; make them
+    // keyboard-operable without changing their artwork or click callbacks.
+    document.querySelectorAll('[data-section-target]').forEach(point => {
+      point.closest('svg')?.setAttribute('role', 'group');
+      point.setAttribute('role', 'button'); point.setAttribute('tabindex', '0');
+      point.setAttribute('aria-label', point.textContent.trim().replace(/\s+/g, ' '));
+      point.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); point.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+      });
+    });
+    const drawer = document.querySelector('.notes-drawer');
+    if (drawer) {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'visual-data-source';
+      button.textContent = 'Map sources'; button.setAttribute('aria-expanded', 'false');
+      const close = () => { document.body.classList.remove('notes-open'); drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('inert', ''); button.setAttribute('aria-expanded', 'false'); };
+      drawer.setAttribute('inert', '');
+      button.addEventListener('click', () => {
+        const open = !document.body.classList.contains('notes-open');
+        if (!open) { close(); return; }
+        document.body.classList.add('notes-open'); drawer.setAttribute('aria-hidden', 'false'); drawer.removeAttribute('inert'); button.setAttribute('aria-expanded', 'true');
+        drawer.querySelector('button')?.focus();
+      });
+      drawer.querySelector('.close-notes')?.addEventListener('click', () => { close(); button.focus(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+      document.querySelector('.map-stage').append(button);
+    }
+    document.documentElement.dataset.visualReady = 'true';
+    applyState(); send('ready');
+    if (document.body.classList.contains('webgl-fallback')) showFallback();
+    document.querySelectorAll('canvas').forEach(canvas => {
+      canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); showFallback(); });
+      // Reload creates fresh GPU resources and receives current React state.
+      canvas.addEventListener('webglcontextrestored', () => location.reload());
+    });
+    document.fonts?.ready.then(schedule);
+  });
+  window.addEventListener('resize', schedule);
+  // Preserve the original L shortcut while keeping the React language setting
+  // authoritative; the source shell must not change only the hidden reader.
+  document.addEventListener('keydown', event => {
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && event.key.toLowerCase() === 'l' && !event.target.closest?.('input, textarea, select, [contenteditable]')) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      send('language', { language: state.language === 'zh' ? 'en' : 'zh' });
+    }
+  }, true);
+  // Cross-chapter/atlas links must stay in the React application.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a');
+    if (link && !/^https?:\/\//.test(link.getAttribute('href') || '')) event.preventDefault();
+  }, true);
+})();

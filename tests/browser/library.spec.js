@@ -41,7 +41,7 @@ test('directory reflects saved section, resumes after reload and identifies coll
   await expect(page.locator('.section-button[aria-current="step"]')).toHaveText('2');
   await page.reload();
   await expect(page.locator('.section-button[aria-current="step"]')).toHaveText('2');
-  for (let index = 1; index <= 3; index++) await page.getByRole('button', { name: `Section ${index}`, exact: true }).click();
+  for (let index = 1; index <= 4; index++) await page.getByRole('button', { name: `Section ${index}`, exact: true }).click();
   await page.locator('.reader-scroll').evaluate(pane => { pane.scrollTop = pane.scrollHeight; });
   await page.locator('.finish-chapter').click();
   await expect(page).toHaveURL(/#\/atlas$/);

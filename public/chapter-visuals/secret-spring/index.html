@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="《文化苦旅》双语阅读地图：沙原隐泉。沿真实的鸣沙山地形，读到月牙泉显影。"
+    />
+    <title>山河显影 · 沙原隐泉</title>
+
+
+
+    <link rel="stylesheet" href="../_shared/chapter-shell.css?v=bca618d4d0db" />
+    <link rel="stylesheet" href="./styles.css?v=b30cf5966c50" />
+
+
+
+
+
+
+
+
+
+
+    <meta name="chapter-landscape" data-position="60%" content="./assets/opening-landscape.jpg">
+
+
+
+
+<link rel="stylesheet" href="../_shared/visual.css">
+<script src="../_shared/visual-bridge.js"></script>
+</head>
+  <body data-language="zh" data-reading-level="1">
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <header class="masthead site-masthead">
+      <a class="wordmark site-wordmark" href="../../index.html" aria-label="山河显影，返回中国总地图">
+        <span data-site-title>山河显影</span>
+      </a>
+      <a class="site-progress" href="../../index.html?stamps=1" aria-label="查看已显影的图章">
+        <span data-site-progress-label>已显影</span>
+        <b><i data-site-progress-count>00</i> / <span data-site-progress-total>8</span></b>
+      </a>
+      <div class="language-switch site-language" role="group" aria-label="Language">
+        <button type="button" data-language="zh" aria-pressed="true">中文</button>
+        <span aria-hidden="true">／</span>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main class="chapter-frame">
+      <section class="map-stage" inert data-aria="map-aria" aria-label="鸣沙山与月牙泉三维地形图">
+        <h1 class="sr-only" data-copy="chapter-title">沙原隐泉</h1>
+
+        <div class="terrain-viewport" aria-hidden="true">
+          <canvas class="terrain-canvas"></canvas>
+          <div class="terrain-atmosphere"></div>
+        </div>
+
+        <!-- Labels drawn on real terrain positions every frame (app.js), in the current language only. -->
+        <svg class="terrain-marks" aria-hidden="true"></svg>
+
+        <!-- North arrow and scale bar follow the 3D camera (app.js). -->
+        <svg class="compass" viewBox="-24 -24 48 48" role="img" aria-label="指北针">
+          <circle r="21" />
+          <g class="compass-needle">
+            <path class="north" d="M0-17L5 0H-5Z" />
+            <path class="south" d="M0 17L5 0H-5Z" />
+            <text x="0" y="-25" text-anchor="middle">北</text>
+          </g>
+        </svg>
+        <svg class="scale-bar" aria-hidden="true">
+          <path class="scale-line" />
+          <text class="scale-zero" x="0" y="26">0</text>
+          <text class="scale-label" y="26"></text>
+        </svg>
+      </section>
+
+      <article class="reader-panel" inert data-aria="reader-aria" aria-label="章节正文">
+        <div class="reader-scroll">
+          <div class="reading-copy"></div>
+
+          <div class="reader-end">
+            <span class="seal seal-m seal-image" aria-hidden="true"><img src="./assets/seal-secret-spring.svg?v=3ce3b913eaf8" alt="" /></span>
+            <button class="finish-chapter" type="button">
+              <span data-copy="finish">完成本章 · 返回总图</span>
+              <svg viewBox="0 0 44 14" aria-hidden="true">
+                <path d="M1 7H39M34 2L40 7L34 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="section-rail" data-aria="rail-aria" aria-label="阅读路标">
+          <span class="rail-caption" data-copy="rail-caption">阅读路标</span>
+          <div class="section-buttons"></div>
+          <span class="rail-line" aria-hidden="true"><i></i></span>
+        </nav>
+      </article>
+
+      <div class="opening-curtain" role="dialog" aria-modal="false" aria-labelledby="curtain-title">
+        <p class="curtain-kicker" data-copy="curtain-kicker">第 07 章</p>
+        <p class="curtain-teaser" data-copy="map-teaser">沙山后的一弯泉</p>
+        <h1 class="curtain-title" id="curtain-title" data-copy="chapter-title">沙原隐泉</h1>
+        <p class="curtain-thesis" data-copy="thesis">先有脚印，然后才有泉。</p>
+        <button class="open-book" type="button">
+          <span data-copy="open">开始攀登</span>
+          <svg viewBox="0 0 56 18" aria-hidden="true">
+            <path d="M1 9H51M44 2L52 9L44 16" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bar-left">
+        <span class="credit" data-copy="source">文本：余秋雨《文化苦旅》</span>
+        <button class="notes-button" type="button" aria-expanded="false" aria-controls="notes-drawer">
+          <span aria-hidden="true">ⓘ</span>
+          <span data-copy="notes-button">地图说明与数据来源</span>
+        </button>
+      </div>
+      <a class="back-atlas" href="../../index.html" data-atlas-link>
+        <span aria-hidden="true">←</span>
+        <span data-copy="back-atlas">总地图</span>
+      </a>
+    </footer>
+
+    <aside class="notes-drawer" id="notes-drawer" aria-hidden="true" aria-labelledby="notes-title">
+      <button class="close-notes" type="button" data-aria="close-aria" aria-label="关闭">×</button>
+      <h2 id="notes-title" data-copy="notes-title">地图说明与数据来源</h2>
+
+      <section>
+        <h3 data-copy="notes-map-title">如何阅读这幅地图</h3>
+        <p><b data-copy="data-3d-label">三维</b><span data-copy="data-3d"></span></p>
+        <p><b data-copy="data-route-label">脚印</b><span data-copy="data-route"></span></p>
+        <p><b data-copy="data-region-label">区域</b><span data-copy="data-region"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-data-title">数据与投影</h3>
+        <p class="notes-datum">WGS 84 / UTM 46N · 2026.07.24</p>
+        <p><b data-copy="data-projection-label">投影</b><span data-copy="data-projection"></span></p>
+        <p><b data-copy="data-terrain-label">地形</b><span data-copy="data-terrain"></span></p>
+        <p><b data-copy="data-features-label">地物</b><span data-copy="data-features"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-sources-title">数据来源</h3>
+        <ul>
+          <li data-copy="notes-source-1"></li>
+          <li data-copy="notes-source-2"></li>
+          <li data-copy="notes-source-3"></li>
+          <li data-copy="notes-source-4"></li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-disclaimer-title">声明</h3>
+        <p data-copy="data-disclaimer"></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-keyboard-title">键盘</h3>
+        <p data-copy="notes-keyboard"></p>
+      </section>
+    </aside>
+
+    <div class="chapter-complete-overlay" role="status" aria-live="polite" aria-hidden="true">
+      <span class="complete-ripple"></span>
+      <span class="seal seal-l seal-image" aria-hidden="true"><img src="./assets/seal-secret-spring.svg?v=3ce3b913eaf8" alt="" /></span>
+      <p data-copy="complete-kicker">一处山河已经显影</p>
+      <strong data-copy="complete-line">鸣沙山深处，一弯清泉永驻于大漠版图。</strong>
+    </div>
+
+    <script src="./geography-data.js?v=f9f79988a4fb"></script>
+    <script src="./terrain-data.js?v=67a440358e99"></script>
+    <script src="./chapter-data.js?v=869e55bc3208"></script>
+    <script src="./terrain-3d.js?v=92bdfbf42839"></script>
+    <script src="../_shared/chapter-shell.js?v=39ca22117c19"></script>
+    <script src="./app.js?v=cdcf20fe0be7"></script>
+  </body>
+</html>

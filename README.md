@@ -6,7 +6,7 @@ A bilingual interactive literary atlas built with React for CS571: Building User
 
 [Website](https://james-fu9.github.io/CS571_bittersweet-journey/) · [Repository](https://github.com/james-fu9/CS571_bittersweet-journey)
 
-Explore nine places in English or Chinese. Read **My Hometown / 我的山河** and eight original project guides with location maps and source links. Each chapter saves your reading place. Collect nine seals to open the five-scene ending. Search and filter chapters, keep private reading notes, and download or restore your journey backup. Readers work in portrait and landscape; the interactive atlas uses landscape on phones.
+Explore nine places in English or Chinese. Read nine authorized bilingual chapters with their original artwork and chapter-specific story maps. Each chapter saves your reading place. Follow river engineering, desert terrain, cave history, travel routes and Himalayan landscapes as you read. Collect nine seals to open the five-scene ending. Search and filter chapters, keep private reading notes, and download or restore your journey backup. Readers work in portrait and landscape; the interactive atlas uses landscape on phones.
 
 ## Run locally
 

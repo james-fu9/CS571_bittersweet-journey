@@ -14,7 +14,7 @@ export default function AtlasPage({ language, completedChapterIds, chapterReadin
   const panelRef = useRef(null);
   const zh = language === 'zh';
   const active = chapters.find(chapter => chapter.id === selected);
-  let enterLabel = zh ? '阅读导读' : 'Read guide';
+  let enterLabel = zh ? '阅读章节' : 'Read chapter';
   if (active?.id === 'my-hometown') enterLabel = zh ? '沿三条线进入' : 'Follow the three lines';
   const savedSection = chapterReading[active?.id]?.section;
   if (savedSection != null) enterLabel = zh ? `继续阅读 · 第 ${savedSection + 1} 节` : `Continue reading · Section ${savedSection + 1}`;
@@ -62,7 +62,7 @@ export default function AtlasPage({ language, completedChapterIds, chapterReadin
         <button className="atlas-panel-close" type="button" onClick={() => setSelected(null)} aria-label={zh ? '关闭地点详情' : 'Close location details'}>×</button>
         <p className="atlas-location-number">{zh ? '第' : 'CHAPTER '}{String(active.number).padStart(2, '0')}{zh ? '章' : ''}</p>
         <h2 id="location-title">{active.title[language]}</h2>
-        <p>{active.id === 'my-hometown' ? (zh ? '沿黄河、长江与雨的痕迹，重新认识这片土地。' : 'Follow the Yellow River, the Yangtze, and the traces of rain to see this land anew.') : (zh ? '阅读三节中英文原创导读，探索地点背景、地图与思考问题。' : 'Explore this place through three bilingual guide sections, a location map and questions for reflection.')}</p>
+        <p>{active.id === 'my-hometown' ? (zh ? '沿黄河、长江与雨的痕迹，重新认识这片土地。' : 'Follow the Yellow River, the Yangtze, and the traces of rain to see this land anew.') : (zh ? `阅读 ${active.sectionCount} 节中英文原文，让原版章节地图随文字展开。` : `Read ${active.sectionCount} sections of the original bilingual text as its chapter map unfolds.`)}</p>
         {completedChapterIds.includes(active.id) && <p className="atlas-completed-note">{zh ? '印章已收藏' : 'Seal collected'}</p>}
         <button type="button" className="atlas-enter" onClick={enterChapter} disabled={traveling}>{enterLabel} <span aria-hidden="true">↗</span></button>
       </aside>}

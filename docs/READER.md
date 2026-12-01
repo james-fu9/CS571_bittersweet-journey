@@ -1,13 +1,13 @@
 # Readers and saved progress
 
-All nine locations are open. My Hometown contains the five-section bilingual chapter. The other eight locations each have three sections of original bilingual project writing, a location map, reading prompts and cited background sources.
+All nine locations are open. My Hometown contains the five-section bilingual chapter. The other eight locations reproduce the authorized source chapters, retaining their original 4–6 sections and independent English/Chinese paragraph arrays. Original opening artwork and chapter maps accompany the text.
 
 ## Components
 
 - `Onboarding` presents the opening scenes and a Continue reading entry.
 - `ChapterReader` displays My Hometown and its paragraph-driven geography.
-- `GuideReader` renders the other eight guides with `GuideMap`.
-- `GuideMap` uses Natural Earth land outlines and the chapter's geographic anchor. Section changes move between overview and closer scales. Its controls allow zoom and reset.
+- `GuideReader` renders the other eight literary chapters as React text, section controls, credits and completion actions.
+- `GuideMap` synchronizes a local isolated original visual engine with the React reader’s section, paragraph and language. Original SVG maps, terrain renderers and place interactions retain their chapter-specific behavior; removing the frame releases its document and animation resources.
 - `LibraryPage` searches English and Chinese titles, filters reading status, and links to each saved section.
 - `JournalPage` saves one reflection per chapter and exports or restores a validated JSON journey backup after confirmation.
 - `EndingPage` presents five original concluding scenes after nine seals are collected.
@@ -22,4 +22,4 @@ A seal requires visiting every section, reaching the end and choosing Collect se
 
 Reset clears all bookmarks, journal notes and seals while retaining language. Backup restore replaces the current journey, including its language choice. Blocked storage keeps the interface usable for the current visit. My seals links to the ending after nine unique completions.
 
-The eight project guides are original contextual writing. Their linked sources support the historical and geographic background. Credits are in [ATTRIBUTION.md](../ATTRIBUTION.md).
+Chapter text and visual assets follow the pinned source repository. Original source labels and edition differences are retained; English and Chinese paragraph counts need not match. Earlier valid bookmarks, reflections and earned seals remain; unfinished chapters require visiting every section in their expanded structure. Credits are in [ATTRIBUTION.md](../ATTRIBUTION.md).

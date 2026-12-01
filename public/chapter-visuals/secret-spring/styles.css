@@ -1,0 +1,202 @@
+/*
+  沙原隐泉 - chapter-specific styling only: accent, the two DEM terrains, the labels and symbols drawn on
+  them, the north arrow and the scale bar. Map type sizes follow docs/map-guidance.md §4 (T table).
+  Frame, title bar, curtain, reader, rails, bottom bar, notes drawer and completion screen live in
+  ../_shared/chapter-shell.css.
+*/
+
+:root {
+  --sand: #b7955f;
+  --sand-dark: #80613b;
+  --spring: #2f6870;
+  --spring-light: #78a4a2;
+  --river: #3f5d6c;
+  --accent: var(--spring);
+}
+
+/* ---------- map panel (chapter tint, guideline K-3) ---------- */
+
+.map-stage {
+  background:
+    radial-gradient(ellipse at 50% 78%, rgba(183, 149, 95, 0.16), transparent 52%),
+    linear-gradient(145deg, #e4d9c1, #eee8da 56%, #e0d5bd);
+}
+
+/* ---------- 3D terrain below, labels above ---------- */
+
+.terrain-viewport,
+.terrain-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.terrain-viewport {
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+/* the canvas is never scaled by CSS: labels are projected onto it and must stay in register */
+.terrain-canvas { display: block; width: 100%; height: 100%; }
+body.webgl-ready.is-open .terrain-viewport { opacity: 1; }
+
+.terrain-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 52% 74%, transparent 0 30%, rgba(236, 231, 219, 0.06) 55%, rgba(236, 231, 219, 0.5) 95%),
+    linear-gradient(112deg, rgba(255, 250, 237, 0.2), transparent 37%, rgba(116, 88, 51, 0.06) 73%, transparent);
+  background-size: 100% 100%, 180% 100%;
+  animation: desert-light 16s ease-in-out infinite alternate;
+}
+
+@keyframes desert-light {
+  to { background-position: 0 0, 100% 0; }
+}
+
+.terrain-marks {
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  font-family: var(--sans);
+}
+
+/* each layer belongs to one terrain */
+.terrain-marks > g { display: none; }
+.terrain-marks[data-terrain="local"] .marks-local,
+.terrain-marks[data-terrain="regional"] .marks-regional { display: inline; }
+
+/* Halos: a paper-coloured stroke behind the letters, with round joins and caps so corners stay smooth. */
+.terrain-marks text {
+  paint-order: stroke fill;
+  stroke: rgba(242, 237, 226, 0.94);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  text-rendering: geometricPrecision;
+}
+
+/* ---------- places (T1 focus, T2 places, T5 notes) ---------- */
+
+.place .symbol {
+  fill: rgba(242, 237, 226, 0.95);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.place.is-town .symbol { fill: var(--ink-soft); stroke: rgba(242, 237, 226, 0.95); stroke-width: 1.6; }
+.place.is-cave .symbol { fill: rgba(242, 237, 226, 0.95); stroke: var(--sand-dark); fill-rule: evenodd; }
+.place.is-peak .symbol { fill: #c8a670; stroke: var(--sand-dark); }
+.place.is-spring .symbol { fill: var(--spring-light); stroke: var(--spring); }
+.place.is-origin .symbol { stroke-width: 1.8; }
+.place .backdrop { fill: rgba(242, 237, 226, 0.88); stroke: rgba(128, 97, 59, 0.35); stroke-width: 1; }
+.place.is-town .backdrop { display: none; }
+.place .symbol { vector-effect: non-scaling-stroke; }
+.place .leader { fill: none; stroke: var(--spring); stroke-width: 1; stroke-linecap: round; }
+
+.place .name {
+  fill: var(--ink);
+  font-family: var(--serif-cn);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+}
+body[data-language="en"] .place .name { font-family: var(--serif-en); font-size: 22px; letter-spacing: 0.01em; }
+.place.is-spring .name { fill: var(--spring); }
+.place.is-origin .name { font-weight: 600; }
+.place.is-peak .name { fill: var(--sand-dark); }
+.place .note { fill: var(--ink-soft); font-size: 17px; letter-spacing: 0.06em; }
+
+/* ---------- lines and areas ---------- */
+
+.mingsha-boundary {
+  fill: rgba(183, 149, 95, 0.08);
+  stroke: rgba(128, 97, 59, 0.6);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  stroke-linejoin: round;
+}
+.river { fill: none; stroke: var(--river); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.river-label { fill: var(--river); font-family: var(--serif-cn); font-size: 18px; letter-spacing: 0.12em; }
+body[data-language="en"] .river-label { font-family: var(--serif-en); font-style: italic; letter-spacing: 0.02em; }
+
+.spring-lake { fill: rgba(47, 104, 112, 0.7); stroke: var(--spring); stroke-width: 1.2; stroke-linejoin: round; transition: fill 1.2s ease; }
+.spring-lake.is-still { fill: rgba(47, 104, 112, 0.85); }
+
+.oasis-ring { fill: none; stroke: rgba(47, 104, 112, 0.5); stroke-width: 1.4; }
+.oasis-ring.is-outer { stroke-dasharray: 3 6; stroke: rgba(47, 104, 112, 0.35); }
+
+/* the literary climb: footprints, as in 阳关雪 */
+.route-trace { fill: none; stroke: rgba(157, 61, 49, 0.28); stroke-width: 1.2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.footprint { fill: rgba(157, 61, 49, 0.75); }
+.ridge-quote { fill: var(--sand-dark); font-family: var(--serif-cn); font-size: 18px; letter-spacing: 0.2em; }
+body[data-language="en"] .ridge-quote { font-family: var(--serif-en); font-style: italic; letter-spacing: 0.02em; }
+
+/* regional view */
+.link { fill: none; stroke: var(--seal); stroke-width: 1.4; stroke-dasharray: 2 7; stroke-linecap: round; }
+.link-label { fill: var(--seal); font-size: 17px; letter-spacing: 0.04em; }
+
+/* ---------- north arrow and scale bar: follow the 3D camera (app.js) ---------- */
+
+.compass {
+  position: absolute;
+  z-index: 7;
+  top: 34px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.is-open .compass { opacity: 1; }
+.compass circle { fill: rgba(242, 237, 226, 0.85); stroke: rgba(32, 37, 31, 0.35); stroke-width: 1; }
+.compass-needle { transform: rotate(var(--north, 0deg)); }
+.compass .north { fill: var(--seal); }
+.compass .south { fill: rgba(32, 37, 31, 0.35); }
+.compass text { fill: var(--seal); font: 600 18px var(--sans); }
+
+.scale-bar {
+  position: absolute;
+  z-index: 7;
+  left: var(--ctx-pad-x);
+  bottom: 22px;
+  height: 34px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.is-open .scale-bar { opacity: 1; }
+.scale-line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.scale-bar text {
+  fill: var(--ink);
+  font: 14px var(--sans);
+  letter-spacing: 0.04em;
+  paint-order: stroke fill;
+  stroke: rgba(242, 237, 226, 0.94);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .scale-bar { left: 20px; bottom: 14px; }
+}
+
+@media (max-width: 540px) {
+  .place .name { font-size: 20px; }
+  body[data-language="en"] .place .name { font-size: 18px; }
+  .place .note, .link-label, .ridge-quote, .river-label { font-size: 15px; }
+  .compass { top: 26px; right: 10px; width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terrain-atmosphere { animation: none; }
+}

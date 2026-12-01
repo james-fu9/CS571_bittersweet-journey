@@ -95,6 +95,11 @@
   line-height: 1.65;
 }
 
+.guide-reader .guide-opening { margin: 24px 0 0; }
+.guide-reader .guide-opening-image { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid #88745833; }
+.guide-reader .guide-opening figcaption { margin-top: 8px; color: #625a4c; font: 13px/1.5 var(--sans); }
+.guide-reader .section-buttons { flex-wrap: nowrap; min-width: 0; }
+
 .guide-reader .guide-section {
   margin: 0 0 48px;
   opacity: 1;
@@ -113,6 +118,9 @@
   font-size: 18px;
   line-height: 1.85;
 }
+
+.guide-reader .chapter-place-link { display: inline; padding: 0; border: 0; border-bottom: 1px dotted currentColor; background: transparent; color: #7c3c2e; font: inherit; line-height: inherit; cursor: pointer; text-align: inherit; }
+.guide-reader .chapter-place-link:hover, .guide-reader .chapter-place-link:focus-visible { background: #9d3d3114; border-bottom-style: solid; }
 
 .guide-reader .guide-sources {
   padding: 24px 0;
@@ -295,7 +303,10 @@
   .guide-reader .guide-scroll { padding: 20px 24px 36px; }
   .guide-reader .guide-geography figcaption { padding: 6px 14px; font-size: 13px; }
   .guide-reader .guide-section-controls { flex-basis: 58px; height: 58px; }
-  .guide-reader .section-button { min-width: 44px; min-height: 44px; }
+  .guide-reader .guide-section-controls { justify-content: center; padding: 7px 8px; gap: 4px; }
+  .guide-reader .guide-section-controls > span { display: none; }
+  .guide-reader .section-buttons { gap: 4px; }
+  .guide-reader .guide-section-controls .section-button { min-width: 44px; min-height: 44px; }
   .guide-reader .guide-footer { min-height: 44px; padding: 0 18px; }
   .guide-reader .guide-footer button { min-height: 44px; }
   .guide-reader .guide-footer > span { font-size: 11px; }

@@ -36,7 +36,7 @@ test('all nine readers have explicit section counts and original chapter identit
   assert.deepEqual(chapters.map(chapter => chapter.id), chapterIds);
   assert.ok(chapters.every(chapter => chapter.implemented));
   assert.equal(chapters[0].sectionCount, 5);
-  assert.ok(chapters.slice(1).every(chapter => chapter.sectionCount === 3));
+  assert.deepEqual(chapters.slice(1).map(chapter => chapter.sectionCount), [4, 5, 4, 4, 5, 5, 5, 6]);
   assert.equal(chapters.find(chapter => chapter.id === 'chengde').folder, 'mountain-resort');
 });
 
@@ -255,7 +255,7 @@ test('unknown chapter bookmarks are dropped and invalid section updates are igno
   for (const id of ['unknown', 'mountain-resort', '', null, '__proto__']) {
     assert.equal(withChapterSection(progress, id, 0), progress);
   }
-  for (const index of [null, undefined, -1, 3, 4, 1.5, '2', true, [], {}, NaN, Infinity]) {
+  for (const index of [null, undefined, -1, 4, 5, 1.5, '2', true, [], {}, NaN, Infinity]) {
     assert.equal(withChapterSection(progress, 'dujiangyan', index), progress);
   }
   assert.equal(withHometownSection(progress, 5), progress);
@@ -274,7 +274,7 @@ test('malformed per-chapter records sanitize with each chapter’s section count
       'my-hometown': { section: 4, visitedSections: [0, 2, 3, 4, 5] },
     },
   });
-  assert.deepEqual(progress.chapterReading.dujiangyan, { section: null, visitedSections: [0, 1, 2] });
+  assert.deepEqual(progress.chapterReading.dujiangyan, { section: null, visitedSections: [0, 1, 2, 3] });
   assert.deepEqual(progress.chapterReading['my-hometown'], { section: 4, visitedSections: [0, 2, 3, 4] });
   assert.deepEqual(progress.hometownVisitedSections, [0, 2, 3, 4]);
 });
@@ -289,7 +289,28 @@ test('separate reading sessions keep visited sections without awarding completio
   second = withChapterSection(second, 'kashgar', 2);
   assert.deepEqual(second.chapterReading.kashgar.visitedSections, [0, 1, 2]);
   assert.deepEqual(second.completedChapterIds, []);
+  assert.ok(second.chapterReading.kashgar.visitedSections.length < chapters.find(chapter => chapter.id === 'kashgar').sectionCount);
+  second = withChapterSection(second, 'kashgar', 3);
+  second = withChapterSection(second, 'kashgar', 4);
   assert.deepEqual(completeChapter(second, 'kashgar').completedChapterIds, ['kashgar']);
+});
+
+test('upgrading three-part guides keeps existing bookmarks and earned seals without completing new sections', () => {
+  const oldGuideProgress = {
+    ...createDefaultProgress(),
+    completedChapterIds: ['my-hometown', 'dujiangyan'],
+    onboardingComplete: true,
+    chapterReading: Object.fromEntries(chapters.slice(1).map(chapter => [chapter.id, {
+      section: 2, visitedSections: [0, 1, 2],
+    }])),
+  };
+  const restored = loadProgress(memoryStorage(JSON.stringify(oldGuideProgress)));
+  assert.deepEqual(restored.completedChapterIds, ['my-hometown', 'dujiangyan']);
+  for (const chapter of chapters.slice(1)) {
+    assert.deepEqual(restored.chapterReading[chapter.id], { section: 2, visitedSections: [0, 1, 2] });
+    assert.ok(restored.chapterReading[chapter.id].visitedSections.length < chapter.sectionCount);
+  }
+  assert.equal(creditsUnlocked(restored), false);
 });
 
 test('bookmark updates preserve prior snapshots and reset creates independent empty records', () => {

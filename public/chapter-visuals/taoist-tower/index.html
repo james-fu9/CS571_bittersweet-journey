@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="《文化苦旅》双语阅读地图：道士塔。从莫高窟藏经洞出发，追踪经卷、木箱与三座墓。"
+    />
+    <title>山河显影 · 道士塔</title>
+
+
+
+    <link rel="stylesheet" href="../_shared/chapter-shell.css?v=bca618d4d0db" />
+    <link rel="stylesheet" href="./styles.css?v=22453b089da4" />
+
+
+
+
+
+
+
+
+
+
+    <meta name="chapter-landscape" data-position="72%" content="./assets/opening-landscape.jpg">
+
+
+
+
+<link rel="stylesheet" href="../_shared/visual.css">
+<script src="../_shared/visual-bridge.js"></script>
+</head>
+  <body data-language="zh" data-reading-level="1">
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <header class="masthead site-masthead">
+      <a class="wordmark site-wordmark" href="../../index.html" aria-label="山河显影，返回中国总地图">
+        <span data-site-title>山河显影</span>
+      </a>
+      <a class="site-progress" href="../../index.html?stamps=1" aria-label="查看已显影的图章">
+        <span data-site-progress-label>已显影</span>
+        <b><i data-site-progress-count>00</i> / <span data-site-progress-total>8</span></b>
+      </a>
+      <div class="language-switch site-language" role="group" aria-label="Language">
+        <button type="button" data-language="zh" aria-pressed="true">中文</button>
+        <span aria-hidden="true">／</span>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main class="chapter-frame">
+      <section class="map-stage" inert data-aria="map-aria" aria-label="藏经洞与文物流散文学地图">
+        <h1 class="sr-only" data-copy="chapter-title">道士塔</h1>
+
+        <svg class="story-map" viewBox="0 0 1000 760" role="img" aria-labelledby="map-svg-title">
+          <title id="map-svg-title" data-copy="map-aria">藏经洞与文物流散文学地图</title>
+          <defs>
+          </defs>
+
+          <!-- One map in one projection (Albers, CM 110°E): app.js moves this camera to each section's region. -->
+          <g class="atlas-camera">
+            <g class="atlas-base" aria-hidden="true">
+              <path class="world-land" id="atlas-land" />
+              <path class="china-outline" id="china-outline" />
+              <path class="china-provinces" id="china-provinces" />
+            </g>
+
+            <g class="level geo-level geo-level-one" data-level="1" aria-hidden="true">
+              <path class="province-highlight hubei" id="china-hubei" />
+              <path class="province-highlight gansu" id="china-gansu" />
+              <path class="biography-route" id="route-macheng-jiuquan" />
+              <path class="biography-route" id="route-jiuquan-dunhuang" />
+
+              <g class="geo-node origin-node" id="node-macheng">
+                <circle class="node-halo" r="17" />
+                <circle class="node-dot" r="4" />
+                <text x="13" y="-12" class="geo-place label-cn">湖北麻城</text>
+                <text x="13" y="-12" class="geo-place label-en">Macheng, Hubei</text>
+                <text x="13" y="8" class="geo-note label-cn">王圆箓籍贯</text>
+                <text x="13" y="8" class="geo-note label-en">Wang Yuanlu’s recorded origin</text>
+              </g>
+              <g class="geo-node" id="node-jiuquan">
+                <circle class="node-halo" r="17" />
+                <circle class="node-dot" r="4" />
+                <text x="14" y="-25" class="geo-place label-cn">肃州 · 今酒泉</text>
+                <text x="14" y="-25" class="geo-place label-en">Suzhou · present-day Jiuquan</text>
+                <text x="14" y="-6" class="geo-note label-cn">曾在甘肃当兵</text>
+                <text x="14" y="-6" class="geo-note label-en">Served as a soldier in Gansu</text>
+              </g>
+              <g class="geo-node destination-node" id="node-dunhuang-biography">
+                <circle class="node-halo" r="21" />
+                <circle class="node-dot" r="5" />
+                <text x="-15" y="31" text-anchor="end" class="geo-place label-cn">敦煌 · 莫高窟</text>
+                <text x="-15" y="31" text-anchor="end" class="geo-place label-en">Dunhuang · Mogao Caves</text>
+                <text x="-15" y="50" text-anchor="end" class="geo-note label-cn">成为守窟道士</text>
+                <text x="-15" y="50" text-anchor="end" class="geo-note label-en">Became the caves’ Taoist keeper</text>
+              </g>
+
+              <text id="label-hubei" class="province-label label-cn">湖北</text>
+              <text id="label-hubei-en" class="province-label label-en">Hubei</text>
+              <text id="label-gansu" class="province-label label-cn">甘肃</text>
+              <text id="label-gansu-en" class="province-label label-en">Gansu</text>
+            </g>
+
+            <g class="level geo-level geo-level-two" data-level="2" aria-hidden="true">
+              <path class="country-highlight china" id="eurasia-china-two" />
+              <path class="country-highlight britain" id="eurasia-britain-two" />
+              <path class="country-highlight france" id="eurasia-france-two" />
+              <path class="country-highlight russia" id="eurasia-russia-two" />
+              <path class="northwest-link" id="route-kashgar-dunhuang-two" />
+
+              <g class="geo-node" id="node-kashgar-two">
+                <circle class="node-dot" r="4" />
+                <text x="-12" y="-12" text-anchor="end" class="geo-place label-cn">新疆 · 喀什</text>
+                <text x="-12" y="-12" text-anchor="end" class="geo-place label-en">Kashgar · Xinjiang</text>
+              </g>
+              <g class="geo-node destination-node" id="node-dunhuang-two">
+                <circle class="node-halo" r="18" />
+                <circle class="node-dot" r="5" />
+                <text x="13" y="-13" class="geo-place label-cn">甘肃 · 敦煌</text>
+                <text x="13" y="-13" class="geo-place label-en">Dunhuang · Gansu</text>
+              </g>
+              <g class="geo-node" id="node-beijing-two">
+                <circle class="node-dot" r="4" />
+                <text x="12" y="17" class="geo-place label-cn">北京</text>
+                <text x="12" y="17" class="geo-place label-en">Beijing</text>
+              </g>
+              <g class="geo-node power-node" id="node-london-two">
+                <circle class="power-dot" r="4" />
+                <text x="-9" y="-11" text-anchor="end" class="geo-place label-cn">英国</text>
+                <text x="-9" y="-11" text-anchor="end" class="geo-place label-en">Britain</text>
+              </g>
+              <g class="geo-node power-node" id="node-paris-two">
+                <circle class="power-dot" r="4" />
+                <text x="-10" y="19" text-anchor="end" class="geo-place label-cn">法国</text>
+                <text x="-10" y="19" text-anchor="end" class="geo-place label-en">France</text>
+              </g>
+              <g class="geo-node power-node" id="node-petersburg-two">
+                <circle class="power-dot" r="4" />
+                <text x="10" y="-11" class="geo-place label-cn">俄国</text>
+                <text x="10" y="-11" class="geo-place label-en">Russia</text>
+              </g>
+            </g>
+
+            <g class="level geo-level geo-level-three" data-level="3" aria-hidden="true">
+              <path class="country-highlight china" id="eurasia-china-three" />
+              <path class="northwest-link active" id="route-kashgar-dunhuang-three" />
+
+              <g class="geo-node" id="node-kashgar-three">
+                <circle class="node-halo" r="16" />
+                <circle class="node-dot" r="4" />
+                <text x="-13" y="-14" text-anchor="end" class="geo-place label-cn">喀什 · 起点</text>
+                <text x="-13" y="-14" text-anchor="end" class="geo-place label-en">Kashgar · Departure</text>
+              </g>
+              <g class="meeting-at-mogao" id="meeting-at-mogao">
+                <circle class="meeting-halo" r="30" />
+                <circle class="meeting-orbit wang" cx="-12" cy="6" r="6" />
+                <circle class="meeting-orbit stein" cx="9" cy="-10" r="6" />
+                <circle class="meeting-orbit jiang" cx="13" cy="11" r="6" />
+                <path class="meeting-links" d="M-12 6L9-10L13 11Z" />
+                <text x="-12" y="27" text-anchor="middle" class="person-mini label-cn">王圆箓</text>
+                <text x="-12" y="27" text-anchor="middle" class="person-mini label-en">Wang</text>
+                <text x="18" y="-14" class="person-mini label-cn">斯坦因</text>
+                <text x="18" y="-14" class="person-mini label-en">Stein</text>
+                <text x="22" y="22" class="person-mini label-cn">蒋孝琬</text>
+                <text x="22" y="22" class="person-mini label-en">Jiang</text>
+                <text x="0" y="56" text-anchor="middle" class="geo-place label-cn">甘肃 · 莫高窟</text>
+                <text x="0" y="56" text-anchor="middle" class="geo-place label-en">Mogao Caves · Gansu</text>
+              </g>
+            </g>
+
+            <g class="level geo-level geo-level-four" data-level="4" aria-hidden="true">
+              <path class="country-highlight china" id="world-china-four" />
+              <path class="country-highlight britain" id="world-britain-four" />
+              <path class="departure-route verified" id="route-dunhuang-london-four" />
+              <path class="northwest-link" id="route-kashgar-dunhuang-four" />
+
+              <g class="geo-node" id="node-kashgar-four">
+                <circle class="node-dot" r="3.5" />
+                <text x="-10" y="-11" text-anchor="end" class="geo-place label-cn">喀什</text>
+                <text x="-10" y="-11" text-anchor="end" class="geo-place label-en">Kashgar</text>
+              </g>
+              <g class="geo-node destination-node" id="node-dunhuang-four">
+                <circle class="node-halo" r="18" />
+                <circle class="node-dot" r="5" />
+                <text x="12" y="20" class="geo-place label-cn">敦煌</text>
+                <text x="12" y="20" class="geo-place label-en">Dunhuang</text>
+                <g class="mini-crates" transform="translate(-18 -38)">
+                  <rect x="0" y="0" width="10" height="8" />
+                  <rect x="12" y="0" width="10" height="8" />
+                  <rect x="24" y="0" width="10" height="8" />
+                  <rect x="6" y="-10" width="10" height="8" />
+                  <rect x="18" y="-10" width="10" height="8" />
+                </g>
+              </g>
+              <g class="geo-node power-node" id="node-london-four">
+                <circle class="node-halo" r="16" />
+                <circle class="power-dot" r="5" />
+                <text x="-11" y="-13" text-anchor="end" class="geo-place label-cn">伦敦 · 原文目的地</text>
+                <text x="-11" y="-13" text-anchor="end" class="geo-place label-en">London · Destination in the essay</text>
+              </g>
+            </g>
+
+            <g class="level geo-level geo-level-five" data-level="5" aria-hidden="true">
+              <path class="country-highlight china" id="world-china-five" />
+              <path class="country-highlight afghanistan" id="world-afghanistan-five" />
+              <path class="grave-connection" id="route-dunhuang-kabul-five" />
+
+              <g class="grave-node geographic" id="grave-dunhuang-five">
+                <circle class="grave-halo" r="27" />
+                <path d="M-17 22H17M-11 22V-2C-11-19 11-19 11-2V22" />
+                <text x="35" y="-31" class="grave-name label-cn">敦煌 · 王圆箓塔</text>
+                <text x="35" y="-31" class="grave-name label-en">Dunhuang · Wang’s stupa</text>
+              </g>
+              <g class="grave-node geographic" id="grave-kabul-five">
+                <circle class="grave-halo" r="27" />
+                <path d="M0-16V17M-12-4H12M-17 22H17" />
+                <text x="-34" y="47" text-anchor="end" class="grave-name label-cn">喀布尔 · 斯坦因墓</text>
+                <text x="-34" y="47" text-anchor="end" class="grave-name label-en">Kabul · Stein’s grave</text>
+              </g>
+            </g>
+          </g>
+
+          <g class="level map-overlay overlay-four" aria-hidden="true">
+            <g class="crate-manifest" aria-label="二十九只大木箱，装有九千余经卷与五百余幅绘画">
+              <rect class="crate-manifest-sheet" x="70" y="398" width="316" height="226" rx="4" />
+              <text x="88" y="425" class="manifest-kicker label-cn">装箱记录 · 七日</text>
+              <text x="88" y="425" class="manifest-kicker label-en">Packing record · Seven days</text>
+              <g class="crate-stack geo-crate-stack" transform="translate(223 493)"></g>
+              <text x="88" y="585" class="crate-count">29</text>
+              <text x="142" y="583" class="crate-label label-cn">只大木箱</text>
+              <text x="142" y="583" class="crate-label label-en">large wooden crates</text>
+              <text x="88" y="616" class="archive-count label-cn">九千余经卷 · 五百余幅绘画</text>
+              <text x="88" y="616" class="archive-count label-en">9,000+ scrolls · 500+ paintings</text>
+            </g>
+          </g>
+          <g class="level map-overlay overlay-five" aria-hidden="true">
+            <g class="grave-node unknown-coordinate" transform="translate(825 560)">
+              <circle class="unknown-ring" r="28" />
+              <text x="0" y="8" text-anchor="middle" class="unknown-mark">?</text>
+              <text x="0" y="51" text-anchor="middle" class="grave-name label-cn">蒋孝琬 · 无可核验坐标</text>
+              <text x="0" y="51" text-anchor="middle" class="grave-name label-en">Jiang Xiaowan · No verifiable coordinates</text>
+            </g>
+          </g>
+
+        </svg>
+      </section>
+
+      <article class="reader-panel" inert data-aria="reader-aria" aria-label="章节正文">
+        <div class="reader-scroll">
+          <div class="reading-copy"></div>
+
+          <div class="reader-end">
+            <span class="seal seal-m seal-image" aria-hidden="true"><img src="./assets/seal-taoist-tower.svg?v=c63c6a0345d0" alt="" /></span>
+            <button class="finish-chapter" type="button">
+              <span data-copy="finish">完成本章 · 返回总图</span>
+              <svg viewBox="0 0 44 14" aria-hidden="true">
+                <path d="M1 7H39M34 2L40 7L34 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="section-rail" data-aria="rail-aria" aria-label="阅读档案">
+          <span class="rail-caption" data-copy="rail-caption">阅读档案</span>
+          <div class="section-buttons"></div>
+          <span class="rail-line" aria-hidden="true"><i></i></span>
+        </nav>
+      </article>
+
+      <div class="opening-curtain" role="dialog" aria-modal="false" aria-labelledby="curtain-title">
+        <p class="curtain-kicker" data-copy="curtain-kicker">第 05 章</p>
+        <p class="curtain-teaser" data-copy="map-teaser">洞门开，经卷散</p>
+        <h1 class="curtain-title" id="curtain-title" data-copy="chapter-title">道士塔</h1>
+        <p class="curtain-thesis" data-copy="thesis">洞门打开，经卷离开敦煌，流散世界。</p>
+        <button class="open-book" type="button">
+          <span data-copy="open">打开档案</span>
+          <svg viewBox="0 0 56 18" aria-hidden="true">
+            <path d="M1 9H51M44 2L52 9L44 16" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bar-left">
+        <span class="credit" data-copy="source">文本：余秋雨《文化苦旅》</span>
+        <button class="notes-button" type="button" aria-expanded="false" aria-controls="notes-drawer">
+          <span aria-hidden="true">ⓘ</span>
+          <span data-copy="notes-button">地图说明与数据来源</span>
+        </button>
+      </div>
+      <a class="back-atlas" href="../../index.html" data-atlas-link>
+        <span aria-hidden="true">←</span>
+        <span data-copy="back-atlas">总地图</span>
+      </a>
+    </footer>
+
+    <aside class="notes-drawer" id="notes-drawer" aria-hidden="true" aria-labelledby="notes-title">
+      <button class="close-notes" type="button" data-aria="close-aria" aria-label="关闭">×</button>
+      <h2 id="notes-title" data-copy="notes-title">地图说明与数据来源</h2>
+
+      <section>
+        <h3 data-copy="notes-map-title">如何阅读这幅地图</h3>
+        <p><b data-copy="data-solid-label">实线</b><span data-copy="data-solid"></span></p>
+        <p><b data-copy="data-unknown-label">空白</b><span data-copy="data-unknown"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-data-title">数据与投影</h3>
+        <p class="notes-datum">Albers 25°N / 47°N · 110°E</p>
+        <p><b data-copy="data-china-label">投影</b><span data-copy="data-china"></span></p>
+        <p><b data-copy="data-world-label">中国以外</b><span data-copy="data-world"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-sources-title">数据来源</h3>
+        <ul>
+          <li data-copy="notes-source-1"></li>
+          <li data-copy="notes-source-2"></li>
+          <li data-copy="notes-source-3"></li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-disclaimer-title">声明</h3>
+        <p data-copy="data-disclaimer"></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-keyboard-title">键盘</h3>
+        <p data-copy="notes-keyboard"></p>
+      </section>
+    </aside>
+
+    <div class="chapter-complete-overlay" role="status" aria-live="polite" aria-hidden="true">
+      <span class="complete-ripple"></span>
+      <span class="seal seal-l seal-image" aria-hidden="true"><img src="./assets/seal-taoist-tower.svg?v=c63c6a0345d0" alt="" /></span>
+      <p data-copy="complete-kicker">一处山河已经显影</p>
+      <strong data-copy="complete-line">洞窟仍在敦煌，经卷散落世界。</strong>
+    </div>
+
+    <script src="./geography-data.js?v=08521a31f2fe"></script>
+    <script src="./chapter-data.js?v=2fbffe7e7f42"></script>
+    <script src="../_shared/chapter-shell.js?v=39ca22117c19"></script>
+    <script src="./app.js?v=86d38f26da01"></script>
+  </body>
+</html>

@@ -15,3 +15,5 @@ The project uses the client-side React patterns taught in CS571, Fall 2026.
 | Vite production build | Static deployment through GitHub Actions | Week 8, `lec14-ai-assisted-dev.pdf`, pp. 4–5, 12 |
 
 The interface uses semantic HTML and CSS. No backend is required. Lecture slides are referenced, not redistributed.
+
+Authorized chapter prose is rendered as JSX. The eight chapter-specific legacy visual engines run in local isolated frames, synchronized through an explicit message bridge; React owns the visible reading controls, language, saved progress, notes and completion. Source code and artwork reuse are credited in ATTRIBUTION.md.

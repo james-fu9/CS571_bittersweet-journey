@@ -16,21 +16,20 @@ To test the published site:
 PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm run test:e2e
 ```
 
-## Final-release checks — November 29, 2026
+## Original-chapter release — November 30, 2026
 
-- Lint, 24 unit tests and the production build passed.
-- All 87 browser tests passed against both the local production build and the deployed GitHub Pages website across Chromium, Firefox and WebKit.
-- Fixed cross-tab bookmark restores/resets and stale storage-event echoes; 18 regression tests cover both reader types, English/Chinese, restored notes, reloads, and ordinary scrolling without position jumps.
-- Fixed clipped book covers at 320×568; 6 regression tests check both editions' bounds and touch selection across all three engines.
-- The deployed HTML and all 18 generated JavaScript/CSS files matched the local production build by SHA-256.
-- The application release tested was `25780bb`; its GitHub Actions build and Pages deployment succeeded. The public `AI.txt` blob also matched the local file.
-- `npm audit --omit=dev` reported no known production dependency vulnerabilities.
-- Live Firefox tests wait for images around deliberate reloads. A cancelled SVG request during immediate route exit is checked for successful HTTP retrieval and decoding of any still-rendered image; HTTP, console and page errors still fail the suite.
-- Coverage includes all nine readers, bilingual bookmarks, immediate unique seal saving, all five ending scenes, search/filter combinations, empty results, journal persistence, backup validation and cancel/confirm restoration.
-- Portrait reading at 390×844, landscape reading, keyboard controls, browser storage failures, audio and WebGL fallback are covered. Accessibility scans and visual inspections cover the directory, journal and portrait readers; narrow-phone checks also cover 320×568.
-- Existing v1 saves retain bookmarks and seals; missing journal fields become empty notes.
-- Nine bilingual chapters, the final demo script, credits and `AI.txt` were checked for consistency. The team's AI estimate, roles and separate pre/post-check-in hours remain documented in `AI.txt`.
+- Lint, 37 unit tests and the production build passed.
+- All 102 browser tests passed against the local production build across Chromium, Firefox and WebKit.
+- Every English/Chinese paragraph in the nine selected chapters matches source commit `5e54637a490e28b41151c587d6752add62f445ea`; independent source hashes cover native section headings and paragraph arrays. Mogao edition differences remain intact.
+- The eight additional chapters retain their original 4–6 sections, opening artwork, SVG maps, terrain, paragraph scenes and geographic source notes. Tests check actual rendered geometry/pixels and native map state, including Mogao dynasty changes, Kashgar map-to-text navigation and Fish Tail place highlighting.
+- All 48 bilingual static fallback views were rendered from the original maps. Tests disable WebGL and verify real map images, section/language changes and continued reading.
+- Portrait layouts at 320×568 and 390×844 retain all six section controls without overflow. Production CSS keeps phone targets at least 44×44 pixels. Landscape reading, keyboard controls, audio, accessibility scans, blocked storage and corrupt-save recovery are covered.
+- Kashgar caches viewport geometry once per draw to avoid repeated SVG layout in Safari. Headless WebKit tests run one worker at a time; Chromium and Firefox retain parallel workers.
+- Deliberate reload tests wait for the embedded map document, fonts and images. HTTP, console, page and request errors still fail the suite; cancelled images are individually retrieved/decoded.
+- Existing bookmarks, notes and earned seals survive the expanded chapter structure. Unfinished chapters require every native section before a new seal can be collected. Cross-tab reset/restore tests still pass.
+- Search/filter combinations, private notes, backup validation, confirm/cancel restoration, nine unique seals and all five bilingual ending scenes remain covered.
+- `npm audit --omit=dev` reported no known production dependency vulnerabilities. The demo, AI disclosure, source attribution and chapter labels were updated together.
 
 ## Current limits
 
-My Hometown includes its authorized chapter text. Eight other chapters contain original project guides with source links and location maps. Vite reports a nonblocking size advisory for the shared geography dataset (about 2.21 MB, or 0.83 MB gzip). Results cover the tested scenarios and browser versions.
+All nine selected web chapters now contain authorized original text and translation. The eight additional chapters retain the source project’s 4–6 sections and chapter-specific visual engines. English/Chinese edition differences are retained. Browsers without WebGL receive bilingual static views rendered from those same original maps; terrain interaction requires WebGL. Vite reports a nonblocking size advisory for the shared geography dataset (about 2.21 MB, or 0.83 MB gzip). Results cover the tested scenarios and browser versions.

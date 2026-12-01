@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/esstherc/bittersweet-journey",
+  "commit": "5e54637a490e28b41151c587d6752add62f445ea",
+  "chapters": [
+    "dujiangyan",
+    "taoist-tower",
+    "mogao-caves",
+    "secret-spring",
+    "yangguan",
+    "kashgar",
+    "mountain-resort",
+    "fish-tail-lodge"
+  ],
+  "adaptation": "Original map HTML, CSS, geography, terrain and narrative renderer code. Source reader is an offscreen geometry driver; React renders the visible original text. Local bridge synchronizes language, section and paragraph. External Google Fonts, optional Mapbox, analytics, audio, page transitions and site navigation are excluded. Fonts are local. Frame storage is memory-only."
+}

@@ -1,0 +1,209 @@
+{
+  "repository": "esstherc/bittersweet-journey",
+  "commit": "5e54637a490e28b41151c587d6752add62f445ea",
+  "normalization": "SHA-256 of UTF-8 JSON.stringify(parsed chapter payload); property order preserved from upstream.",
+  "chapters": {
+    "dujiangyan": {
+      "sourcePath": "site/chapters/dujiangyan/chapter-data.js",
+      "sourceFileSha256": "461161b247ed07eb3f5bce19c8cd5ea599abb5fe0bfc8e3eecd5e781caa01bd7",
+      "payloadSha256": "5fa5c092876c07cd0457e9df9a8dabceae1c83f31d514594aa357cb692706248",
+      "presentationSha256": "3a94eddfffc2a7a2f60e35bef42151beb75ecd93e3101ad0b49ce7cd0c5a04a1",
+      "sections": 4,
+      "paragraphCounts": {
+        "en": [
+          9,
+          9,
+          16,
+          13
+        ],
+        "zh": [
+          9,
+          9,
+          18,
+          13
+        ]
+      }
+    },
+    "taoist-tower": {
+      "sourcePath": "site/chapters/taoist-tower/chapter-data.js",
+      "sourceFileSha256": "2fbffe7e7f42cadc8096568595ebd5363697c928a75ad5beef2199112d777d5e",
+      "payloadSha256": "c36561024d9cabc7cd8fa3fad2dc3ebcef581556c47a562bb0d6258efc84af6b",
+      "presentationSha256": "ba40827da1f034d9763bcfcf1bb74d4602115e12f5a47a0d787515d8a75f4513",
+      "sections": 5,
+      "paragraphCounts": {
+        "en": [
+          8,
+          11,
+          17,
+          28,
+          18
+        ],
+        "zh": [
+          8,
+          11,
+          20,
+          26,
+          19
+        ]
+      }
+    },
+    "mogao-caves": {
+      "sourcePath": "site/chapters/mogao-caves/chapter-data.js",
+      "sourceFileSha256": "bba5b40a2af89d222d2fc90425101fbdecd201eb129ce4fe0ffbaecca58ef6a1",
+      "payloadSha256": "92472f655d6d8f42129767d7bd023def9f22197e4f7eca128df3072f0be16b40",
+      "presentationSha256": "dec46d13be686486e06e29c6307250b4e5f6499db00654bcabef755b4848ced2",
+      "sections": 4,
+      "paragraphCounts": {
+        "en": [
+          15,
+          11,
+          18,
+          21
+        ],
+        "zh": [
+          5,
+          11,
+          18,
+          16
+        ]
+      }
+    },
+    "secret-spring": {
+      "sourcePath": "site/chapters/secret-spring/chapter-data.js",
+      "sourceFileSha256": "869e55bc32086db3bfcd4017deb8533adf07dedd68e8d8686e87a1abedeaa63c",
+      "payloadSha256": "dbbaffbdc6d49ac88f422e3b210f650e298150d7cb05f4f94078a6346a63be71",
+      "presentationSha256": "84e3d26d17e91856c157726139c6465d4fccad5e54c98c1220a157a7efda5878",
+      "sections": 4,
+      "paragraphCounts": {
+        "en": [
+          14,
+          5,
+          12,
+          8
+        ],
+        "zh": [
+          15,
+          5,
+          12,
+          9
+        ]
+      }
+    },
+    "yangguan": {
+      "sourcePath": "site/chapters/yangguan/chapter-data.js",
+      "sourceFileSha256": "fd82bd694912fe0a78c4cdf09b0a9d4a638e6e21a3bcd6c2ed013968e1fa3465",
+      "payloadSha256": "eae69df6839fa131735ddf7bc17871bf35eb461a36f25e85d31944c0940d1c31",
+      "presentationSha256": "1b6152ffcf805bf98b39e0b6afe438ab1422ab95bb5ca3a9f182ac532e451548",
+      "sections": 5,
+      "paragraphCounts": {
+        "en": [
+          5,
+          6,
+          5,
+          5,
+          9
+        ],
+        "zh": [
+          6,
+          6,
+          5,
+          5,
+          9
+        ]
+      }
+    },
+    "kashgar": {
+      "sourcePath": "site/chapters/kashgar/chapter-data.js",
+      "sourceFileSha256": "8998723049418ba415a90e2614793aa67c7592fc05739ac2c22ca3db1ecf4b42",
+      "payloadSha256": "50f07c7289525f9c9d7d4259e2893289426e3600113ba7947055633445bc2d20",
+      "presentationSha256": "15c46794698d77a5efe16a81e095f334bdad8fae6d7410dd8d5d94bd4e692609",
+      "sections": 5,
+      "paragraphCounts": {
+        "en": [
+          6,
+          12,
+          13,
+          10,
+          14
+        ],
+        "zh": [
+          6,
+          12,
+          13,
+          11,
+          15
+        ]
+      }
+    },
+    "chengde": {
+      "sourcePath": "site/chapters/mountain-resort/chapter-data.js",
+      "sourceFileSha256": "1707dbb7a298d29edbf0c7c4c4e800664313dc566e39fc9a52baa6c68ecf3310",
+      "payloadSha256": "bfa2b1be11c721a10fca7e51b06db13f729592440632e0bd0cdb34106f3aa08a",
+      "presentationSha256": "cdea33e13e08245732c40e396fab263540eb1185282f04e4f8efac2748a9b377",
+      "sections": 5,
+      "paragraphCounts": {
+        "en": [
+          5,
+          27,
+          26,
+          11,
+          13
+        ],
+        "zh": [
+          5,
+          27,
+          26,
+          11,
+          14
+        ]
+      }
+    },
+    "fish-tail-lodge": {
+      "sourcePath": "site/chapters/fish-tail-lodge/chapter-data.js",
+      "sourceFileSha256": "5d8a9164c3d40ca27c768eb761a402932e169ab6b85727d9cf882d9429da3e0f",
+      "payloadSha256": "cd31f78b68c6a744360edd445515abc82c3be074dba1fdfde687f2e37bd45da5",
+      "presentationSha256": "6844f4da99067a60c84a5108db09a0c16abab43ddd05a43a754f3cd3479c344c",
+      "sections": 6,
+      "paragraphCounts": {
+        "en": [
+          7,
+          13,
+          16,
+          30,
+          21,
+          12
+        ],
+        "zh": [
+          8,
+          13,
+          16,
+          30,
+          24,
+          12
+        ]
+      }
+    }
+  },
+  "existingIntroductoryChapter": {
+    "sourcePath": "site/chapters/my-hometown/chapter-data.js",
+    "sourceFileSha256": "2ea1134b801d2e28233dfec589aa98eb368c4abfb4bb026ea2e81b9027fe4866",
+    "payloadSha256": "ae960ba0c0fc075a4777aafd44113314129cebfcbe343926d7c65ad02c464583",
+    "sections": 5,
+    "paragraphCounts": {
+      "en": [
+        16,
+        9,
+        7,
+        10,
+        12
+      ],
+      "zh": [
+        16,
+        10,
+        7,
+        10,
+        12
+      ]
+    }
+  }
+}

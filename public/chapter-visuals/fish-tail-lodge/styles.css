@@ -1,0 +1,204 @@
+/*
+  鱼尾山屋 - chapter-specific styling only: accent, the 3D terrains (parts 1, 5-6), the flat wide map
+  (parts 2-4), the labels placed on them, the lamp at night, the road to the border and the image seal.
+  Map type sizes follow 沙原隐泉 (docs/map-guidance.md §4).
+  Frame, title bar, curtain, reader, preface, rails, bottom bar, notes drawer and completion screen live in
+  ../_shared/chapter-shell.css.
+*/
+
+:root {
+  --glacier: #4a6878;
+  --river: #3f5d6c;
+  --lamp: #e9a64b;
+  --accent: var(--glacier);
+}
+
+/* ---------- map panel: a pale mountain sky ---------- */
+
+.map-stage {
+  background: linear-gradient(180deg, #d8dee3 0%, #e6e8e6 45%, #ece7db 100%);
+  transition: background 1.2s ease;
+}
+
+.terrain-viewport,
+.mapbox-context,
+.wide-map,
+.terrain-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mapbox-context { z-index: 1; opacity: 0; pointer-events: none; }
+.mapbox-context > .mapbox-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.mapbox-canvas .mapboxgl-canvas { outline: none; }
+.mapbox-context .mapboxgl-ctrl-bottom-right { z-index: 2; }
+.mapbox-context.mapbox-error { display: none; }
+
+.terrain-viewport { z-index: 2; opacity: var(--fish-tail-terrain-opacity, 1); transition: opacity 0.6s ease; }
+
+/* parts 2-4: one flat map in one projection (wide-map.js), as in 道士塔 */
+.wide-map {
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+  background: #dfe6e7;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+body.flat-wide .wide-map { opacity: 1; }
+body.flat-wide .terrain-viewport { opacity: 0; }
+.wide-coast { fill: none; stroke: rgba(63, 93, 108, 0.55); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wide-lakes { fill: #dfe6e7; stroke: rgba(63, 93, 108, 0.45); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+.terrain-canvas { display: block; width: 100%; height: 100%; }
+body.webgl-ready .terrain-viewport { opacity: var(--fish-tail-terrain-opacity, 1); }
+
+body.mapbox-overview .terrain-marks { opacity: var(--fish-tail-terrain-opacity, 0); transition: opacity 0.45s ease; }
+
+.terrain-marks {
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  font-family: var(--sans);
+}
+
+/* each layer belongs to one terrain */
+.terrain-marks > g { display: none; }
+.terrain-marks[data-terrain="pokhara"] .marks-pokhara,
+.terrain-marks[data-terrain="wide"] .marks-wide,
+.terrain-marks[data-terrain="border"] .marks-border { display: inline; }
+
+/* Halos: a paper-coloured stroke behind the letters, with round joins and caps so corners stay smooth. */
+.terrain-marks text {
+  paint-order: stroke fill;
+  stroke: rgba(240, 240, 238, 0.94);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  text-rendering: geometricPrecision;
+}
+
+.dot-halo { fill: none; stroke: var(--seal); stroke-width: 1.2; opacity: 0; pointer-events: none; }
+.dot { fill: rgba(240, 240, 238, 0.95); stroke: var(--ink); stroke-width: 1.4; }
+.dot.is-origin { fill: var(--seal); stroke: rgba(240, 240, 238, 0.95); stroke-width: 2; }
+.dot.is-peak { fill: var(--glacier); stroke: rgba(240, 240, 238, 0.95); stroke-width: 1.5; }
+.dot.is-town { fill: var(--ink-soft); stroke: rgba(240, 240, 238, 0.95); stroke-width: 1.2; }
+
+.name { fill: var(--ink); font-family: var(--serif-cn); font-size: 24px; letter-spacing: 0.14em; }
+body[data-language="en"] .name { font-family: var(--serif-en); font-size: 22px; letter-spacing: 0.01em; }
+.name.is-origin { fill: var(--seal); font-weight: 600; }
+.name.is-peak { fill: var(--glacier); }
+.note { fill: var(--ink-soft); font-size: 17px; letter-spacing: 0.06em; }
+
+.river { fill: none; stroke: rgba(63, 93, 108, 0.55); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.marks-wide .river { stroke: var(--river); stroke-width: 1.35; opacity: 0.28; transition: opacity 180ms ease, stroke-width 180ms ease, stroke 180ms ease; }
+.marks-wide .river.is-context { opacity: 0.78; stroke-width: 1.8; }
+.marks-wide .river.is-selected { opacity: 1; stroke: var(--seal); stroke-width: 2.15; }
+.marks-wide .dot,
+.marks-wide .dot-halo,
+.marks-wide .name { transition: opacity 180ms ease, fill 180ms ease, stroke 180ms ease; }
+.marks-wide .dot.is-muted { opacity: 0.2; }
+.marks-wide .dot.is-context { fill: var(--seal); stroke: rgba(240, 240, 238, 0.98); stroke-width: 1.8; opacity: 0.92; }
+.marks-wide .dot.is-selected { opacity: 1; }
+.marks-wide .dot-halo.is-context { opacity: 0.38; }
+.marks-wide .dot-halo.is-selected { opacity: 0.72; animation: site-breathe 1.7s ease-out infinite; }
+.marks-wide .name.is-context { fill: var(--ink); }
+.marks-wide .name.is-selected { fill: var(--seal); font-weight: 600; }
+.lake { fill: rgba(111, 150, 168, 0.55); stroke: var(--river); stroke-width: 1; }
+.water-label { fill: var(--river); font-size: 18px; letter-spacing: 0.2em; text-anchor: middle; }
+.water-label.sea { font-size: 20px; letter-spacing: 0.3em; }
+body[data-language="en"] .water-label { font-family: var(--serif-en); font-style: italic; letter-spacing: 0.04em; }
+
+.region-label { fill: var(--glacier); font-family: var(--serif-cn); font-size: 20px; letter-spacing: 0.3em; text-anchor: middle; }
+body[data-language="en"] .region-label { font-family: var(--serif-en); letter-spacing: 0.04em; }
+.region-label.region-desert { fill: #80613b; }
+
+/* night in part one: the lamp in the lodge */
+.lamp-glow { fill: var(--lamp); opacity: 0; filter: blur(4px); transition: opacity 0.6s ease; }
+.terrain-marks.is-night text { stroke: rgba(30, 34, 44, 0.85); }
+.terrain-marks.is-night .name, .terrain-marks.is-night .water-label { fill: #eef0f2; }
+.terrain-marks.is-night .name.is-origin { fill: var(--lamp); }
+.terrain-marks.is-night .note { fill: #c9cfd6; }
+
+.river-label { fill: var(--river); font-family: var(--serif-cn); font-size: 18px; letter-spacing: 0.12em; }
+body[data-language="en"] .river-label { font-family: var(--serif-en); font-style: italic; letter-spacing: 0.02em; }
+.marks-wide .river-label.is-selected { fill: var(--seal); }
+
+@keyframes site-breathe {
+  0% { r: 7px; opacity: 0.7; }
+  75%, 100% { r: 17px; opacity: 0; }
+}
+
+/* Section 2–3 place names are quiet editorial links, not annotations. */
+.map-place-link {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0 0.03em;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, transparent 72%, rgba(157, 61, 49, 0.08) 72%);
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(157, 61, 49, 0.34);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, text-decoration-color 160ms ease;
+}
+.map-place-link:hover,
+.map-place-link:focus-visible,
+.map-place-link.is-selected {
+  color: var(--seal);
+  background-color: rgba(157, 61, 49, 0.07);
+  text-decoration-color: var(--seal);
+}
+.map-place-link:focus-visible { outline: 1px solid rgba(157, 61, 49, 0.58); outline-offset: 3px; }
+
+/* the road to the border, as 沙原隐泉's climb: a dotted trace and footprints */
+.route-trace { fill: none; stroke: rgba(157, 61, 49, 0.28); stroke-width: 1.2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.footprint { fill: rgba(157, 61, 49, 0.75); }
+.gate { fill: rgba(245, 244, 238, 0.95); stroke: var(--seal); stroke-width: 1.4; stroke-linejoin: round; }
+
+/* ---------- north arrow (as in 阳关雪) ---------- */
+
+.compass {
+  position: absolute;
+  z-index: 7;
+  top: 34px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.is-open .compass { opacity: 1; }
+.compass circle { fill: rgba(240, 240, 238, 0.82); stroke: rgba(32, 37, 31, 0.35); stroke-width: 1; }
+.compass-needle { transform: rotate(var(--north, 0deg)); }
+.compass .north { fill: var(--seal); }
+.compass .south { fill: rgba(32, 37, 31, 0.35); }
+.compass text { fill: var(--seal); font: 600 18px var(--sans); }
+
+@media (max-width: 540px) {
+  .name { font-size: 20px; }
+  body[data-language="en"] .name { font-size: 18px; }
+  .note, .river-label, .water-label { font-size: 15px; }
+  .water-label.sea, .region-label { font-size: 17px; }
+  .compass { top: 26px; right: 10px; width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marks-wide .dot-halo.is-selected { animation: none; }
+}

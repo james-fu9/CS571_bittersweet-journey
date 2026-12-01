@@ -1,45 +1,83 @@
-import { useState } from 'react';
-import worldLand from './data/world-land.json';
+import { useEffect, useRef, useState } from 'react';
+import { useJourney } from '../../state/useJourney.js';
 import './guide-map.css';
 
-const project = ([longitude, latitude]) => [(longitude + 180) * 2.5, (90 - latitude) * 2.5];
-const land = worldLand.map(ring => ring.map((point, index) => {
-  const [x, y] = project(point);
-  return `${index ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`;
-}).join('') + 'Z').join('');
-const scales = [650, 230, 90];
+const channel = 'bittersweet:visual';
 
-export default function GuideMap({ chapter, language, section }) {
+/** React owns reading state; original chapter map engines have isolated DOMs. */
+export default function GuideMap({ chapter, language, section, readingAnchor, onNavigate, onMapTerms, focusedPlace }) {
+  const frame = useRef(null);
+  const { setLanguage } = useJourney();
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reload, setReload] = useState(0);
   const [zoom, setZoom] = useState({ section, factor: 1 });
   const factor = zoom.section === section ? zoom.factor : 1;
-  const width = Math.max(35, Math.min(900, scales[section] * factor));
-  const height = width * 0.65;
-  const [x, y] = project(chapter.coordinate);
-  const left = Math.max(0, Math.min(900 - width, x - width / 2));
-  const top = Math.max(-30, Math.min(450 - height + 30, y - height / 2));
-  const radius = width * 0.012;
   const zh = language === 'zh';
-  const title = chapter.title[language];
-  function changeZoom(multiplier) {
-    setZoom({ section, factor: Math.max(35 / scales[section], Math.min(900 / scales[section], factor * multiplier)) });
+  const anchor = readingAnchor || { section, paragraph: 0, progress: 0 };
+  const src = `${import.meta.env.BASE_URL}chapter-visuals/${chapter.folder}/index.html?lang=en&view=${reload}`;
+
+  function send(message) {
+    frame.current?.contentWindow?.postMessage({ channel, ...message }, window.location.origin);
   }
-  return <div className="guide-map">
-    <svg viewBox={`${left} ${top} ${width} ${height}`} role="img" aria-label={zh ? `${title}的地理位置图` : `Location map for ${title}`}>
-      <title>{title}</title>
-      <desc>{zh ? '世界陆地轮廓和当前地点。此图用于文学地理导读。' : 'World land outlines and the selected location, for literary exploration.'}</desc>
-      <path d={land} fill="#c9c8a6" stroke="#7e866b" strokeWidth={width * 0.0008} />
-      <circle cx={x} cy={y} r={radius * 2.2} fill="#893f3220" />
-      <circle cx={x} cy={y} r={radius} fill="#893f32" stroke="#f7efdf" strokeWidth={radius * 0.28} />
-    </svg>
-    <div className="guide-map-caption">
-      <strong>{title}</strong>
-      <span>{chapter.coordinate[1].toFixed(2)}° N · {chapter.coordinate[0].toFixed(2)}° E</span>
-      <small>{zh ? '位置示意 · Natural Earth' : 'Location overview · Natural Earth'}</small>
-    </div>
+
+  useEffect(() => {
+    function receive(event) {
+      if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow || event.data?.channel !== channel) return;
+      if (event.data.type === 'ready') {
+        setReady(true); setFailed(false);
+        frame.current.contentWindow.postMessage({ channel, type: 'state', language,
+          anchor: { section, paragraph: anchor.paragraph, progress: anchor.progress } }, window.location.origin);
+      }
+      if (event.data.type === 'error') setFailed(true);
+      if (event.data.type === 'terms') onMapTerms?.({ language: event.data.language, terms: event.data.terms });
+      if (event.data.type === 'language' && ['en', 'zh'].includes(event.data.language)) setLanguage(event.data.language);
+      if (event.data.type === 'navigate') {
+        const next = event.data.anchor;
+        if (Number.isInteger(next?.section) && next.section >= 0 && next.section < chapter.sectionCount) onNavigate?.(next);
+      }
+    }
+    window.addEventListener('message', receive);
+    return () => window.removeEventListener('message', receive);
+  }, [chapter.sectionCount, onNavigate, onMapTerms, setLanguage, language, section, anchor.paragraph, anchor.progress]);
+
+  useEffect(() => {
+    if (!ready) return;
+    frame.current?.contentWindow?.postMessage({ channel, type: 'state', language,
+      anchor: { section, paragraph: anchor.paragraph, progress: anchor.progress } }, window.location.origin);
+  }, [ready, language, section, anchor.paragraph, anchor.progress]);
+
+  useEffect(() => {
+    if (ready) frame.current?.contentWindow?.postMessage({ channel, type: 'focus', key: focusedPlace ?? null }, window.location.origin);
+  }, [ready, focusedPlace]);
+
+  useEffect(() => {
+    if (ready) return;
+    const timer = setTimeout(() => setFailed(true), 15000);
+    return () => clearTimeout(timer);
+  }, [ready, reload]);
+
+  function changeZoom(direction) {
+    const next = Math.max(1, Math.min(1.8, factor * (direction === 'in' ? 1.2 : 1 / 1.2)));
+    setZoom({ section, factor: next });
+    send({ type: 'zoom', direction });
+  }
+
+  return <div className="guide-map" data-zoom={factor} data-ready={ready}>
     <div className="guide-map-controls" aria-label={zh ? '地图控制' : 'Map controls'}>
-      <button type="button" aria-label={zh ? '放大地点地图' : 'Zoom in on location map'} onClick={() => changeZoom(0.7)}>+</button>
-      <button type="button" aria-label={zh ? '缩小地点地图' : 'Zoom out of location map'} onClick={() => changeZoom(1 / 0.7)}>−</button>
-      <button type="button" onClick={() => setZoom({ section, factor: 1 })}>{zh ? '复位' : 'Reset view'}</button>
+      <span>{zh ? '地图随阅读展开' : 'The map follows your reading'}</span>
+      <button type="button" aria-label={zh ? '放大地点地图' : 'Zoom in on location map'} onClick={() => changeZoom('in')}>+</button>
+      <button type="button" aria-label={zh ? '缩小地点地图' : 'Zoom out of location map'} onClick={() => changeZoom('out')}>−</button>
+      <button type="button" onClick={() => { setZoom({ section, factor: 1 }); send({ type: 'reset' }); }}>{zh ? '复位' : 'Reset view'}</button>
+    </div>
+    <div className="chapter-visual-window">
+      <iframe key={src} ref={frame} className="chapter-visual-frame" src={src}
+        title={zh ? `${chapter.title.zh}互动地图` : `Interactive map for ${chapter.title.en}`}
+        onError={() => setFailed(true)} />
+      {(!ready || failed) && <div className="chapter-visual-status" role="status">
+        <p>{failed ? (zh ? '地图加载未完成，请重试。正文仍可阅读。' : 'The map did not finish loading. You can retry and keep reading.') : (zh ? '正在展开章节地图…' : 'Unfolding the chapter map…')}</p>
+        {failed && <button type="button" onClick={() => { setReady(false); setFailed(false); setReload(value => value + 1); }}>{zh ? '重新加载地图' : 'Reload map'}</button>}
+      </div>}
     </div>
   </div>;
 }

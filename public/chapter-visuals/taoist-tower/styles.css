@@ -1,0 +1,541 @@
+/*
+  道士塔 - chapter-specific styling only: accent, the layered geography map (China close-up, Eurasia, world).
+  Frame, title bar, curtain, reader, rails, bottom bar, notes drawer, map caption and completion screen live in ../_shared/chapter-shell.css.
+*/
+
+:root {
+  --cave: #66513a;
+  --cave-dark: #40342a;
+  --gold: #b18345;
+  --blue: #3c6871;
+  --accent: var(--cave);
+}
+
+/* ---------- map panel (chapter tint, guideline K-3) ---------- */
+
+.map-stage {
+  background:
+    linear-gradient(100deg, rgba(247, 239, 224, 0.56), transparent 58%),
+    var(--paper);
+}
+
+/* ---------- map canvas ---------- */
+
+.story-map {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* one map in one projection: app.js moves .atlas-camera to each section's region */
+.atlas-base path { transition: opacity 0.7s ease; }
+body[data-reading-level="1"] #atlas-land { opacity: 0.55; }
+#china-provinces { opacity: 0; }
+body[data-reading-level="1"] #china-provinces { opacity: 1; }
+
+.world-land,
+.china-provinces {
+  fill: rgba(81, 66, 47, 0.08);
+  fill-rule: evenodd;
+  stroke: rgba(57, 48, 37, 0.34);
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+
+.china-outline {
+  fill: rgba(81, 66, 47, 0.1);
+  fill-rule: evenodd;
+  stroke: rgba(42, 36, 28, 0.68);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.china-inset-frame {
+  fill: rgba(247, 241, 229, 0.38);
+  stroke: rgba(57, 48, 37, 0.34);
+  stroke-width: 0.8;
+}
+
+.china-inset-label {
+  fill: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+}
+
+.china-provinces {
+  fill: transparent;
+  stroke: rgba(57, 48, 37, 0.3);
+  stroke-width: 0.65;
+}
+
+.projection-label {
+  fill: var(--ink-soft);
+  font: 12px var(--sans);
+  letter-spacing: 0.05em;
+}
+
+.china-projection-label {
+  fill: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 520;
+  letter-spacing: 0.045em;
+}
+
+.geo-level {
+  pointer-events: none;
+}
+
+.geo-sheet {
+  fill: rgba(238, 230, 214, 0.88);
+  stroke: rgba(48, 40, 30, 0.25);
+  stroke-width: 1;
+}
+
+.geo-legend {
+  fill: var(--ink-soft);
+  font: 13px var(--sans);
+  letter-spacing: 0.035em;
+}
+
+.province-highlight, .country-highlight {
+  fill: rgba(159, 63, 49, 0.11);
+  fill-rule: evenodd;
+  stroke: rgba(159, 63, 49, 0.58);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.province-highlight.xinjiang {
+  fill: rgba(177, 131, 69, 0.13);
+  stroke: rgba(128, 97, 59, 0.58);
+}
+
+.province-highlight.hubei {
+  fill: rgba(60, 104, 113, 0.12);
+  stroke: rgba(60, 104, 113, 0.62);
+}
+
+.province-label {
+  fill: var(--ink-soft);
+  font: 14px var(--sans);
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+}
+
+.territory-label {
+  fill: rgba(57, 48, 37, 0.68);
+  font: 13px var(--sans);
+  font-weight: 580;
+  letter-spacing: 0.05em;
+  text-anchor: middle;
+}
+
+.territory-label.island-label {
+  font-size: 12px;
+  text-anchor: start;
+}
+
+.country-highlight.britain,
+.country-highlight.germany,
+.country-highlight.hungary,
+.country-highlight.india,
+.country-highlight.france,
+.country-highlight.russia {
+  fill: rgba(177, 131, 69, 0.12);
+  stroke: rgba(128, 97, 59, 0.56);
+}
+
+.country-highlight.contextual {
+  fill: rgba(177, 131, 69, 0.07);
+  stroke-dasharray: 3 5;
+}
+
+.country-highlight.afghanistan {
+  fill: rgba(60, 104, 113, 0.14);
+  stroke: rgba(60, 104, 113, 0.66);
+}
+
+.biography-route,
+.northwest-link,
+.pressure-route,
+.context-link {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.biography-route, .northwest-link {
+  stroke: var(--seal);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+}
+
+.northwest-link.active {
+  stroke-width: 2.8;
+}
+
+.context-link {
+  stroke: var(--blue);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 6;
+}
+
+.pressure-route {
+  stroke: rgba(128, 97, 59, 0.62);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 8;
+}
+
+body[data-reading-level="1"] .biography-route,
+body[data-reading-level="2"] :is(.pressure-route, .northwest-link),
+body[data-reading-level="3"] .northwest-link {
+  stroke-dashoffset: 330;
+  animation: geo-route-draw 1.8s ease forwards;
+}
+
+.route-france {
+  animation-delay: 0.18s !important;
+}
+
+.route-russia {
+  animation-delay: 0.36s !important;
+}
+
+@keyframes geo-route-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.geo-node .node-halo, .meeting-halo {
+  fill: rgba(247, 241, 229, 0.53);
+  stroke: rgba(159, 63, 49, 0.34);
+  stroke-width: 1;
+}
+
+.geo-node .node-dot, .meeting-orbit {
+  fill: var(--seal);
+  stroke: var(--paper-light);
+  stroke-width: 1.5;
+}
+
+.geo-node .power-dot {
+  fill: var(--gold);
+  stroke: var(--paper-light);
+  stroke-width: 1.5;
+}
+
+.context-ring {
+  fill: rgba(60, 104, 113, 0.06);
+  stroke: var(--blue);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.context-dot {
+  fill: var(--blue);
+}
+
+.geo-place {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(238, 230, 214, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.geo-note {
+  fill: var(--ink-soft);
+  font: 12px var(--sans);
+  paint-order: stroke;
+  stroke: rgba(238, 230, 214, 0.92);
+  stroke-width: 2.5px;
+}
+
+.meeting-links {
+  fill: none;
+  stroke: rgba(159, 63, 49, 0.55);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+}
+
+.meeting-orbit.wang {
+  fill: var(--cave);
+}
+
+.meeting-orbit.jiang {
+  fill: var(--blue);
+}
+
+.person-mini {
+  fill: var(--ink);
+  font: 12px var(--sans);
+  paint-order: stroke;
+  stroke: rgba(238, 230, 214, 0.94);
+  stroke-width: 2px;
+}
+
+.geo-level-four .departure-route {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.geo-level-four .departure-route.verified {
+  stroke: var(--seal);
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+}
+
+.geo-level-four .departure-route.contextual {
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 8;
+}
+
+.geo-level-four .northwest-link {
+  stroke: var(--blue);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+}
+
+body[data-reading-level="4"] .geo-level-four :is(.departure-route, .northwest-link) {
+  stroke-dashoffset: 460;
+  animation: geo-route-draw 2s ease forwards;
+}
+
+.geo-level-four .mini-crates rect {
+  fill: rgba(159, 63, 49, 0.18);
+  stroke: var(--seal);
+  stroke-width: 0.8;
+}
+
+.crate-manifest-sheet {
+  fill: rgba(247, 241, 229, 0.9);
+  stroke: rgba(75, 54, 34, 0.3);
+  stroke-width: 1;
+}
+
+.manifest-kicker {
+  fill: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+
+.geo-crate-stack .crate {
+  fill: rgba(113, 79, 43, 0.24);
+  stroke: var(--cave-dark);
+}
+
+.geo-crate-stack .crate-cross {
+  stroke: rgba(75, 54, 34, 0.58);
+}
+
+.geo-level-four .crate-unit {
+  opacity: 0;
+  transform: translateY(-13px);
+}
+
+body[data-reading-level="4"] .geo-level-four .crate-unit {
+  animation: crate-unit-arrive 0.46s cubic-bezier(0.22, 0.75, 0.3, 1) forwards;
+  animation-delay: var(--crate-delay);
+}
+
+@keyframes crate-unit-arrive {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.geo-level-four .crate-count {
+  font-size: 38px;
+}
+
+.geo-level-four .crate-label {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.geo-level-four .archive-count {
+  fill: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 520;
+}
+
+.geo-level-five .grave-connection {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: var(--seal);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.grave-node.geographic > path {
+  fill: rgba(247, 241, 229, 0.62);
+  stroke: var(--cave-dark);
+  stroke-width: 1.4;
+}
+
+.unknown-coordinate {
+  opacity: 0.88;
+}
+.unknown-note-paper { fill: var(--paper); stroke: none; }
+/* a label that gives way to a more important one (app.js resolveCrowding); its symbol stays */
+.is-crowded > text, text.is-crowded { display: none; }
+.atlas-camera :is(.geo-place, .grave-name, .geo-note, .person-mini) {
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.level {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+body[data-reading-level="1"] :is(.geo-level-one),
+body[data-reading-level="2"] :is(.geo-level-two),
+body[data-reading-level="3"] :is(.geo-level-three),
+body[data-reading-level="4"] :is(.geo-level-four),
+body[data-reading-level="5"] :is(.geo-level-five),
+body[data-reading-level="4"] .overlay-four,
+body[data-reading-level="5"] .overlay-five {
+  opacity: 1;
+}
+
+.label-en {
+  font-family: var(--sans);
+}
+
+body[data-language="zh"] .label-en, body[data-language="en"] .label-cn {
+  display: none;
+}
+
+.archive-count {
+  fill: var(--ink-soft);
+  font: 14px var(--sans);
+  letter-spacing: 0.06em;
+}
+
+.departure-route {
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 2.1;
+  stroke-dasharray: 9 9;
+  stroke-dashoffset: 290;
+}
+
+body[data-reading-level="4"] .departure-route {
+  animation: route-leave 2s ease forwards;
+}
+
+@keyframes route-leave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.crate {
+  fill: rgba(113, 79, 43, 0.17);
+  stroke: var(--cave);
+  stroke-width: 1;
+  animation: crate-stack 0.45s ease both;
+}
+
+.crate-cross {
+  fill: none;
+  stroke: rgba(75, 54, 34, 0.46);
+  stroke-width: 0.7;
+}
+
+@keyframes crate-stack {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+.crate-count {
+  fill: var(--seal);
+  font: 700 46px var(--serif-en);
+}
+
+.crate-label {
+  fill: var(--ink);
+  font-size: 14px;
+}
+
+.grave-connection {
+  fill: none;
+  stroke: rgba(159, 63, 49, 0.32);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 10;
+}
+
+.grave-node > path {
+  fill: rgba(247, 241, 229, 0.48);
+  stroke: var(--cave-dark);
+  stroke-width: 1.6;
+}
+
+.grave-halo {
+  fill: none;
+  stroke: rgba(159, 63, 49, 0.29);
+  stroke-width: 1;
+}
+
+.unknown-ring {
+  fill: rgba(247, 241, 229, 0.55);
+  stroke: var(--seal);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+}
+
+.unknown-mark {
+  fill: var(--seal);
+  font: 27px var(--serif-en);
+}
+
+.grave-name {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+/* ---------- stacked layout (below 900px): zoom each level into the wide, short map panel ---------- */
+
+.story-map {
+  transform-origin: 50% 52%;
+  transition: transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+@media (max-width: 900px) {
+  .projection-label { display: none; } /* same words are in the notes drawer */
+}
+
+@media (max-width: 540px) {
+
+  /* the wider levels cannot be zoomed further, so their labels grow instead */
+  body[data-language="zh"]:not([data-reading-level="1"]) .geo-place { font-size: 20px; }
+  body[data-language="zh"]:not([data-reading-level="1"]) .grave-name { font-size: 17px; }
+  body[data-language="en"]:not([data-reading-level="1"]) .geo-place { font-size: 16px; }
+  body[data-language="en"]:not([data-reading-level="1"]) .grave-name { font-size: 14px; }
+  .china-projection-label { display: none; }
+  body:not([data-reading-level="1"]) :is(.geo-note, .person-mini) { font-size: 16px; }
+  body:not([data-reading-level="1"]) :is(.geo-legend, .projection-label) { font-size: 16px; }
+  body:not([data-reading-level="1"]) .crate-label { font-size: 18px; }
+}
+
+/* a small map panel (phones): only "29 只大木箱" and the scroll count, at full size, on a paper halo */
+.overlay-four.is-compact :is(.crate-manifest-sheet, .crate-stack, .manifest-kicker) { display: none; }
+.overlay-four.is-compact text { paint-order: stroke fill; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }

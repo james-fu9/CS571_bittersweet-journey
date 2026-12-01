@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="《文化苦旅》双语阅读地图：莫高窟。从印度、犍陀罗到敦煌，一窟一窟看过千年，再看那些流散到世界的壁画。"
+    />
+    <title>山河显影 · 莫高窟</title>
+
+
+
+    <link rel="stylesheet" href="../_shared/chapter-shell.css?v=bca618d4d0db" />
+    <link rel="stylesheet" href="./styles.css?v=735edcb7d537" />
+
+
+
+
+
+
+
+
+
+
+    <meta name="chapter-landscape" data-position="24%" content="./assets/opening-landscape.jpg">
+
+
+
+
+<link rel="stylesheet" href="../_shared/visual.css">
+<script src="../_shared/visual-bridge.js"></script>
+</head>
+  <body data-language="zh" data-reading-level="1">
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <header class="masthead site-masthead">
+      <a class="wordmark site-wordmark" href="../../index.html" aria-label="山河显影，返回中国总地图">
+        <span data-site-title>山河显影</span>
+      </a>
+      <a class="site-progress" href="../../index.html?stamps=1" aria-label="查看已显影的图章">
+        <span data-site-progress-label>已显影</span>
+        <b><i data-site-progress-count>00</i> / <span data-site-progress-total>8</span></b>
+      </a>
+      <div class="language-switch site-language" role="group" aria-label="Language">
+        <button type="button" data-language="zh" aria-pressed="true">中文</button>
+        <span aria-hidden="true">／</span>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main class="chapter-frame">
+      <section class="map-stage" inert data-aria="map-aria" aria-label="莫高窟与佛教艺术来路的三维地形图">
+        <h1 class="sr-only" data-copy="chapter-title">莫高窟</h1>
+
+        <div class="terrain-viewport" aria-hidden="true">
+          <canvas class="terrain-canvas"></canvas>
+        </div>
+
+        <!-- Labels drawn on real terrain positions every frame (app.js). -->
+        <svg class="terrain-marks" aria-hidden="true"></svg>
+
+        <!-- Parts one and four: one flat world map (Equal Earth, 130°E), its camera moved per stage (world-map.js). -->
+        <svg class="world-flat" aria-hidden="true"></svg>
+
+        <!-- Part four: the lines and names over the world map, drawn by app.js. -->
+        <svg class="world-globe" aria-hidden="true"></svg>
+
+        <!-- Part three: a schematic cliff face (not a map) and the essay's sequence of dynasties. -->
+        <div class="cliff-panel" aria-hidden="true">
+          <p class="cliff-title" data-copy="cliff-title">断崖立面 · 示意</p>
+          <svg class="cliff-elevation"></svg>
+          <div class="dynasty-track"></div>
+        </div>
+
+        <svg class="compass" viewBox="-24 -24 48 48" role="img" aria-label="指北针">
+          <circle r="21" />
+          <g class="compass-needle">
+            <path class="north" d="M0-17L5 0H-5Z" />
+            <path class="south" d="M0 17L5 0H-5Z" />
+            <text x="0" y="-25" text-anchor="middle">北</text>
+          </g>
+        </svg>
+
+      </section>
+
+      <article class="reader-panel" inert data-aria="reader-aria" aria-label="章节正文">
+        <div class="reader-scroll">
+          <div class="reading-copy"></div>
+
+          <div class="reader-end">
+            <span class="seal seal-m seal-image" aria-hidden="true"><img src="./assets/seal-mogao-caves.svg?v=5ff767eecd45" alt="" /></span>
+            <button class="finish-chapter" type="button">
+              <span data-copy="finish">完成本章 · 返回总图</span>
+              <svg viewBox="0 0 44 14" aria-hidden="true">
+                <path d="M1 7H39M34 2L40 7L34 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="section-rail" data-aria="rail-aria" aria-label="章节段落">
+          <span class="rail-caption" data-copy="rail-caption">原文章节</span>
+          <div class="section-buttons"></div>
+          <span class="rail-line" aria-hidden="true"><i></i></span>
+        </nav>
+      </article>
+
+      <div class="opening-curtain" role="dialog" aria-modal="false" aria-labelledby="curtain-title">
+        <p class="curtain-kicker" data-copy="curtain-kicker">第 06 章</p>
+        <p class="curtain-teaser" data-copy="map-teaser">一座山包，半部艺术史。</p>
+        <h1 class="curtain-title" id="curtain-title" data-copy="chapter-title">莫高窟</h1>
+        <p class="curtain-thesis" data-copy="thesis">看活了一千年的生命。</p>
+        <button class="open-book" type="button">
+          <span data-copy="open">走进洞窟</span>
+          <svg viewBox="0 0 56 18" aria-hidden="true">
+            <path d="M1 9H51M44 2L52 9L44 16" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bar-left">
+        <span class="credit" data-copy="source">文本：余秋雨《文化苦旅》</span>
+        <button class="notes-button" type="button" aria-expanded="false" aria-controls="notes-drawer">
+          <span aria-hidden="true">ⓘ</span>
+          <span data-copy="notes-button">地图说明与数据来源</span>
+        </button>
+      </div>
+      <a class="back-atlas" href="../../index.html" data-atlas-link>
+        <span aria-hidden="true">←</span>
+        <span data-copy="back-atlas">总地图</span>
+      </a>
+    </footer>
+
+    <aside class="notes-drawer" id="notes-drawer" aria-hidden="true" aria-labelledby="notes-title">
+      <button class="close-notes" type="button" data-aria="close-aria" aria-label="关闭">×</button>
+      <h2 id="notes-title" data-copy="notes-title">地图说明与数据来源</h2>
+
+      <section>
+        <h3 data-copy="notes-map-title">如何阅读这幅地图</h3>
+        <p><b data-copy="data-views-label">视图</b><span data-copy="data-views"></span></p>
+        <p><b data-copy="data-arrows-label">箭头</b><span data-copy="data-arrows"></span></p>
+        <p><b data-copy="data-caves-label">断崖立面</b><span data-copy="data-caves"></span></p>
+        <p><b data-copy="data-away-label">外流</b><span data-copy="data-away"></span></p>
+        <p><b data-copy="data-text-label">两个版本</b><span data-copy="data-text"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-data-title">数据与投影</h3>
+        <p class="notes-datum">WGS 84 · 2026.09.28</p>
+        <p><b data-copy="data-projection-label">投影</b><span data-copy="data-projection"></span></p>
+        <p><b data-copy="data-terrain-label">地形</b><span data-copy="data-terrain"></span></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-sources-title">数据来源</h3>
+        <ul>
+          <li data-copy="notes-source-1"></li>
+          <li data-copy="notes-source-2"></li>
+          <li data-copy="notes-source-3"></li>
+          <li data-copy="notes-source-4"></li>
+          <li data-copy="notes-source-5"></li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-disclaimer-title">声明</h3>
+        <p data-copy="data-disclaimer"></p>
+      </section>
+
+      <section>
+        <h3 data-copy="notes-keyboard-title">键盘</h3>
+        <p data-copy="notes-keyboard"></p>
+      </section>
+    </aside>
+
+    <div class="chapter-complete-overlay" role="status" aria-live="polite" aria-hidden="true">
+      <span class="complete-ripple"></span>
+      <span class="seal seal-l seal-image" aria-hidden="true"><img src="./assets/seal-mogao-caves.svg?v=5ff767eecd45" alt="" /></span>
+      <p data-copy="complete-kicker">一处山河已经显影</p>
+      <strong data-copy="complete-line">千年不枯的笑容，延伸到整个世界。</strong>
+    </div>
+
+    <script src="./geography-data.js?v=94e5b17cf9f0"></script>
+    <script src="./terrain-data.js?v=14fe20e9b9a2"></script>
+    <script src="./chapter-data.js?v=bba5b40a2af8"></script>
+    <script src="./terrain-3d.js?v=e780f95993bd"></script>
+    <script src="../_shared/chapter-shell.js?v=39ca22117c19"></script>
+    <script src="./world-map-data.js?v=069d7c7a2fb5"></script>
+    <script src="./world-map.js?v=ed49e63084a7"></script>
+    <script src="./app.js?v=66368549c1cb"></script>
+  </body>
+</html>

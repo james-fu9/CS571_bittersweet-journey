@@ -31,7 +31,9 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 }, launchOptions: firefoxLaunchOptions } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
+    // Native terrain renderers share the headless WebKit GPU process. Running
+    // these contexts serially keeps the browser responsive during full tours.
+    { name: 'webkit', workers: 1, use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: remote ? undefined : {
     command: 'npm run preview -- --port 4173 --strictPort',

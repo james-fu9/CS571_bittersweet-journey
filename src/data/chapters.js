@@ -12,7 +12,17 @@ export const chapters = [
   { id: 'fish-tail-lodge', folder: 'fish-tail-lodge', number: 11, title: { en: 'Fish Tail Lodge', zh: '鱼尾山屋' }, coordinate: [83.96404, 28.20095], implemented: true },
 ].map(chapter => ({
   ...chapter,
-  sectionCount: chapter.id === 'my-hometown' ? 5 : 3,
+  sectionCount: {
+    'my-hometown': 5,
+    dujiangyan: 4,
+    'taoist-tower': 5,
+    'mogao-caves': 4,
+    'secret-spring': 4,
+    yangguan: 5,
+    kashgar: 5,
+    chengde: 5,
+    'fish-tail-lodge': 6,
+  }[chapter.id],
   sealPath: `assets/atlas/seals/${chapter.id}.svg`,
 }));
 

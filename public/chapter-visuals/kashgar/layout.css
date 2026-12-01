@@ -1,0 +1,124 @@
+/* Kashgar uses the common reading frame while keeping its geographic renderer. */
+:root { --paper: #ece7db; --page: #f3efe5; --ink: #20251f; --muted: #5b5d53; --line: rgba(32,37,31,.22); --rail: var(--rail-h); --accent: #596b5d; }
+body { overflow: hidden; font-family: var(--serif-cn); }
+body[data-language="en"] { font-family: var(--serif-en); }
+.chapter-layout { position: fixed; inset: var(--site-header-height) 0 var(--bar-bottom); padding: 0; display: grid; grid-template-columns: minmax(0,3fr) minmax(var(--ctx-min),2fr); }
+.map-stage { position: relative; top: auto; height: auto; min-height: 0; border: 0; }
+.map-heading { top: 24px; left: 32px; right: 70px; }
+.map-heading .map-toolbar { margin-top: 0; font-family: var(--sans); }
+.reader-panel { padding: 0; border-left: 1px solid var(--line); background: rgba(242,238,228,.52); }
+.reader-scroll { scroll-padding-top: 12px; }
+body.is-unopened .reader-scroll { overflow: hidden; }
+body:not(.is-unopened) .reader-scroll { overflow-y: auto; }
+:root:not(.reader-ready) .reader-scroll { overflow-y: auto; }
+.reading-section { margin-bottom: 0; scroll-margin-top: 0; }
+.reading-section p { font-size: inherit; line-height: 1.95; letter-spacing: .04em; margin-bottom: 1.45em; scroll-margin-top: 0; }
+body[data-language="en"] .reading-section p { font-family: var(--serif-en); font-size: inherit; line-height: 1.78; letter-spacing: .005em; }
+.section-heading { justify-content: space-between; margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); color: var(--seal); font-size: 20px; letter-spacing: .12em; }
+.section-heading::after { content: none; }
+.section-heading span { font: 14px var(--sans); }
+.reading-rail { position: relative; inset: auto; height: var(--rail-h); z-index: 20; padding: 0 20px; gap: 12px; min-width: 0; font-family: var(--sans); }
+#section-nav { gap: 3px; flex-shrink: 0; }
+#section-nav button { width: 32px; height: 40px; font: 14px var(--sans); }
+.progress-track { min-width: 15px; }
+#anchor-count { display: none; }
+#return-reading { font: 13.5px var(--sans); max-width: 95px; line-height: 1.25; }
+.reader-end .chapter-seal { width: 56px; height: 56px; margin: 0; flex-shrink: 0; }
+.reader-end .finish-chapter { text-align: left; line-height: 1.6; }
+.map-footer { height: auto; bottom: 12px; padding: 0 32px; border: 0; background: none; pointer-events: none; }
+.map-status { left: 32px; bottom: 40px; font-family: var(--sans); }
+.map-controls { bottom: 70px; }
+.bottom-bar .credit { font-family: var(--sans); }
+.map-source-credit { font: 13.5px var(--sans); color: var(--muted); letter-spacing: .06em; }
+#data-dialog { margin: 0; top: auto; right: auto; width: min(480px,calc(100vw - 48px)); max-height: calc(100dvh - var(--site-header-height) - var(--bar-bottom) - 40px); color: var(--ink); text-align: left; }
+#data-dialog:not([open]) { display: none; }
+.place-card { bottom: 78px; }
+@media (max-width: 1079px) and (min-width: 901px) {
+  .chapter-layout { grid-template-columns: minmax(0,56fr) minmax(var(--ctx-min),44fr); }
+  .reading-rail { gap: 8px; padding: 0 14px; }
+  .reading-rail .rail-caption { display: none; }
+}
+@media (max-width: 900px) {
+  .chapter-layout { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,min(46dvh,480px)) minmax(0,1fr); }
+  .map-stage { min-height: 0; height: auto; top: auto; border-bottom: 1px solid var(--line); z-index: 1; }
+  .reader-panel { padding: 0; border-left: 0; }
+  .map-heading { top: 16px; left: 20px; right: 20px; }
+  .map-heading .map-toolbar { gap: 5px 12px; }
+  .context-label { display: none; }
+  .north-arrow { display: none; }
+  .mobile-only { display: block; }
+  .map-expanded .chapter-layout { grid-template-rows: minmax(0,56dvh) minmax(0,1fr); }
+  .map-expanded .map-stage { min-height: 0; }
+  .map-status { left: 20px; bottom: 30px; }
+  .map-footer { padding: 0 20px; bottom: 7px; }
+  #place-directory { position: fixed; top: calc(var(--site-header-height) + 64px); left: 20px; right: 20px; max-height: 30dvh; }
+  .place-card { position: fixed; bottom: calc(var(--bar-bottom) + var(--rail-h) + 8px); left: 13px; right: 13px; width: auto; max-height: 32dvh; z-index: 40; }
+  .reading-section, .reading-section p { scroll-margin-top: 0; }
+  .reading-rail { padding: 0 20px; gap: 10px; }
+  #section-nav button { width: 36px; min-height: 40px; }
+}
+@media (max-height: 550px) and (max-width: 900px) {
+  .chapter-layout { grid-template-rows: minmax(0,36dvh) minmax(0,1fr); }
+  .map-status, .map-footer { display: none; }
+  .map-controls { bottom: 10px; }
+}
+@media (max-width: 540px) {
+  #data-dialog { left: 0; right: 0; width: 100%; max-height: 70dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-complete-overlay .seal,
+  .chapter-complete-overlay p,
+  .chapter-complete-overlay strong { opacity: 1; transform: none; }
+  .complete-ripple { display: none; }
+}
+
+/* ---------- 2026-10-08: aligned with the other chapters ---------- */
+
+/* section heading: number · short title, then the shared rule; no counter */
+.section-heading { display: block; margin: 0; padding: 0; border: 0; font-size: inherit; }
+.section-heading::after { content: none; }
+.reading-section > .reader-rule + p:not(.no-dropcap)::first-letter {
+  float: left;
+  margin: 0.12em 0.13em 0 0;
+  color: var(--accent);
+  font-size: 3.3em;
+  line-height: 0.78;
+}
+
+/* the rail: 01 02 03 with a dot under the current section (the shared .section-button) */
+#section-nav button { width: auto; height: auto; min-width: 32px; min-height: 32px; padding: 0 6px; border: 0; font: 500 14px var(--sans); letter-spacing: .12em; }
+#section-nav button[aria-current=true] { border-color: transparent; color: var(--ink); }
+.reading-rail .rail-line.progress-track { height: 2px; flex: 1 1 40px; min-width: 40px; max-width: none; }
+.reading-rail .rail-line #progress { height: 2px; background: var(--seal); }
+
+/* the shared compass (the Mercator map is always north up) */
+.compass { position: absolute; z-index: 7; top: 34px; right: 18px; width: 52px; height: 52px; overflow: visible; pointer-events: none; }
+.compass circle { fill: rgba(242, 237, 226, 0.85); stroke: rgba(32, 37, 31, 0.35); stroke-width: 1; }
+.compass .north { fill: var(--seal); }
+.compass .south { fill: rgba(32, 37, 31, 0.35); }
+.compass text { fill: var(--seal); font: 600 18px var(--sans); }
+.map-heading { right: 86px; }
+
+/* the terrain is real shaded relief (Copernicus DEM); the generalised mountain and desert shapes are no longer filled */
+.geo-relief { mix-blend-mode: multiply; opacity: .85; pointer-events: none; transition: opacity .3s; }
+.geo-mountain, .geo-desert, .geo-basin { fill: transparent; stroke: none; }
+
+/* map labels at the shared sizes, with round halos */
+.map-label text { font-family: var(--serif-cn); font-size: 24px; letter-spacing: .12em; fill: var(--ink); paint-order: stroke fill; stroke: rgba(240, 237, 228, .94); stroke-width: 4px; stroke-linejoin: round; stroke-linecap: round; }
+body[data-language="en"] .map-label text { font-family: var(--serif-en); font-size: 22px; letter-spacing: .01em; }
+.map-label.region text { font-size: 20px; letter-spacing: .3em; fill: #5d6a59; }
+body[data-language="en"] .map-label.region text { font-size: 20px; letter-spacing: .04em; }
+.map-label.active text { fill: var(--red); }
+
+@media (max-width: 900px) {
+  .compass { display: block; top: 58px; right: 10px; width: 40px; height: 40px; }
+  .map-heading { right: 20px; }
+  .map-label text { font-size: 20px; }
+  body[data-language="en"] .map-label text { font-size: 18px; }
+  .map-label.region text, body[data-language="en"] .map-label.region text { font-size: 17px; }
+}
+
+/* phones: tap targets at least 36 px tall */
+@media (max-width: 900px) {
+  .place-index summary { min-height: 36px; display: inline-flex; align-items: center; }
+}

@@ -6,8 +6,8 @@ The final nine-location journey is available on GitHub Pages.
 
 - React components, Hooks, Context and HashRouter.
 - Six-scene opening and the five-section My Hometown reader.
-- Eight original bilingual project guides with three sections each.
-- Interactive atlas, location maps, reading prompts and source links.
+- Eight additional authorized bilingual chapters with their original 4–6 sections.
+- Original chapter artwork and paragraph-driven SVG/terrain maps, synchronized with React reading.
 - Saved reading places for every chapter and unique chapter seals.
 - Bilingual chapter search, reading-status filters and resume links.
 - Private per-chapter notes and validated JSON backup/restore.

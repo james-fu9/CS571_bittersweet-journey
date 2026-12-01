@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { getChapter } from '../../src/data/chapters.js';
 
 const storageKey = 'bittersweet-journey:v1';
 const cancelledImages = new WeakMap();
@@ -46,6 +47,18 @@ test.afterEach(async ({ page, request, context }) => {
 async function waitForAssets(page) {
   await expect(page.locator('.site-header')).toBeVisible();
   await expect(page.locator('.route-loading')).toHaveCount(0);
+  const visual = page.locator('.guide-map');
+  if (await visual.count()) {
+    // A visible React reader can precede the isolated map's large geography
+    // script. Finish that document before an intentional reload cancels it.
+    await expect(visual).toHaveAttribute('data-ready', 'true');
+    const element = await page.locator('.chapter-visual-frame').elementHandle();
+    const child = await element.contentFrame();
+    await child.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].map(image => image.decode()));
+    });
+  }
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map(image => image.decode()));
@@ -101,6 +114,7 @@ test('first visit, all six prologue scenes, real reader completion, reload and u
 });
 
 test('atlas camera, keyboard pins and all nine available chapter routes', async ({ page }) => {
+  test.setTimeout(90000);
   await page.goto('./#/atlas');
   await expect(page.locator('.physical-atlas')).toHaveCount(1);
   await expect(page.locator('.journey-fog')).toHaveCount(1);
@@ -124,8 +138,8 @@ test('atlas camera, keyboard pins and all nine available chapter routes', async 
   for (const id of ids.slice(1)) {
     await page.goto(`./#/read/${id}`);
     await expect(page.locator('.guide-reader')).toBeVisible();
-    await expect(page.locator('.guide-kind')).toHaveText('Original project guide');
-    await expect(page.locator('.reading-section')).toHaveCount(3);
+    await expect(page.locator('.guide-kind')).toHaveText('Literary text · Yu Qiuyu');
+    await expect(page.locator('.reading-section')).toHaveCount(getChapter(id).sectionCount);
     await expect(page.locator('.guide-sources a').first()).toHaveAttribute('href', /^https:\/\//);
     await expect(page.locator('.finish-chapter')).toBeDisabled();
     await reloadAfterAssets(page);
@@ -152,11 +166,12 @@ test('collecting a seal saves immediately even when leaving during the animation
 });
 
 test('read all nine chapters to earn unique seals and unlock the complete bilingual ending', async ({ page }) => {
+  test.setTimeout(90000);
   await page.goto('./#/ending');
   await expect(page.getByRole('heading', { name: 'Your journey is still unfolding' })).toBeVisible();
   for (const [index, id] of ids.entries()) {
     await page.goto(`./#/read/${id}`);
-    const count = id === 'my-hometown' ? 5 : 3;
+    const count = getChapter(id).sectionCount;
     for (let section = 1; section <= count; section++) {
       await page.getByRole('button', { name: `Section ${section}`, exact: true }).click();
     }
@@ -189,10 +204,10 @@ test('guide mobile resume, language, map controls, immediate completion and acce
   await page.getByRole('button', { name: /Continue reading.*Section 2/ }).click();
   await expect(page.locator('.section-button[aria-current="step"]')).toHaveText('2');
   await expect(page.locator('[data-section-heading="1"]')).toBeInViewport();
-  const map = page.locator('.guide-map svg');
-  const view = await map.getAttribute('viewBox');
+  const map = page.locator('.guide-map');
+  const view = await map.getAttribute('data-zoom');
   await page.getByRole('button', { name: 'Zoom in on location map' }).click();
-  await expect(map).not.toHaveAttribute('viewBox', view);
+  await expect(map).not.toHaveAttribute('data-zoom', view);
   await page.locator('.site-header').getByRole('button', { name: '中文', exact: true }).click();
   await reloadAfterAssets(page);
   await expect(page.getByRole('button', { name: '第 2 节', exact: true })).toHaveAttribute('aria-current', 'step');
@@ -200,7 +215,7 @@ test('guide mobile resume, language, map controls, immediate completion and acce
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(result.violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })) ).toEqual([]);
-  await page.getByRole('button', { name: '第 3 节', exact: true }).click();
+  for (let section = 1; section <= getChapter('dujiangyan').sectionCount; section++) await page.getByRole('button', { name: `第 ${section} 节`, exact: true }).click();
   await page.locator('.reader-scroll').evaluate(pane => { pane.scrollTop = pane.scrollHeight; });
   await page.locator('.finish-chapter').click();
   await page.locator('.site-header').getByRole('link', { name: /我的图章/ }).click();

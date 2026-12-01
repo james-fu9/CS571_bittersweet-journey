@@ -1,0 +1,368 @@
+/*
+  都江堰 — chapter-specific styling only: accent, the map canvas and its labels.
+  Frame, title bar, curtain, reader, rails, bottom bar and completion screen live in ../_shared/chapter-shell.css.
+*/
+
+:root {
+  --water: #345d6e;
+  --water-light: #6e8c95;
+  --moss: #6f7767;
+  --accent: var(--water);
+}
+
+/* ---------- map canvas ---------- */
+
+.story-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ghost-contours {
+  fill: none;
+  stroke: rgba(55, 62, 53, 0.11);
+  stroke-width: .75;
+  stroke-dasharray: 1.5 7;
+}
+
+.ghost-contours .contours-high {
+  stroke: rgba(55, 62, 53, .18);
+  stroke-width: 1;
+}
+
+.terrain-hillshade image {
+  opacity: .29;
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) sepia(.12);
+}
+
+.terrain-label,
+.plain-label,
+.plain-title {
+  fill: var(--ink-soft);
+  stroke: none;
+}
+
+.river-shadow,
+.river-main,
+.canal {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.river-shadow {
+  stroke: rgba(35, 65, 76, 0.14);
+  stroke-width: 34;
+  filter: url("#soft-ink");
+}
+
+.river-main {
+  stroke: url("#river-fade");
+  stroke-width: 18;
+}
+
+.river-shadow.narrow {
+  stroke-width: 24;
+}
+
+.river-main.narrow {
+  stroke-width: 12;
+}
+
+.canal {
+  stroke: rgba(52, 93, 110, 0.68);
+  stroke-width: 11;
+}
+
+.canal.fine {
+  stroke-width: 5;
+}
+
+.canal.hairline {
+  stroke-width: 2;
+  opacity: .55;
+}
+
+.chengdu-plain {
+  pointer-events: none;
+}
+
+.plain-wash {
+  fill: rgba(110, 126, 104, .11);
+  stroke: none;
+  filter: url("#soft-ink");
+}
+
+.field-plane {
+  fill: url("#field-lines");
+  stroke: rgba(92, 108, 91, .22);
+  stroke-width: .8;
+}
+
+.chengdu-mark {
+  fill: var(--seal);
+}
+
+.plain-title {
+  fill: rgba(32, 37, 31, .55);
+  font-size: 17px;
+  letter-spacing: .25em;
+}
+
+.reveal-layer {
+  opacity: 0.035;
+  transition: opacity 1.25s ease;
+}
+
+body.is-open .reveal-layer.is-visible {
+  opacity: 1;
+}
+
+.river-system .reveal-layer path {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body.is-open .river-system .reveal-layer.is-visible path {
+  stroke-dashoffset: 0;
+}
+
+.map-point {
+  cursor: pointer;
+}
+
+.map-point circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.map-point path {
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 1.3;
+}
+
+.map-point text {
+  pointer-events: none;
+}
+
+#qingcheng-point .qingcheng-peaks {
+  fill: var(--paper);
+  stroke: #8b1820;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+#qingcheng-point .qingcheng-ridges {
+  stroke: #8b1820;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+#qingcheng-point text {
+  fill: #8b1820;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.engineering-leader {
+  fill: none;
+  stroke: #8b1820;
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+
+.site-point .site-core {
+  fill: var(--seal);
+  stroke: none;
+}
+
+.site-point text {
+  transition: opacity .35s ease;
+}
+
+body.is-open .site-point text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.engineering-inset > rect {
+  fill: rgba(239, 232, 215, .9);
+  stroke: #8b1820;
+  stroke-width: 1.4;
+}
+
+.inset-kicker {
+  fill: var(--water);
+  font: 13px var(--sans);
+  letter-spacing: .18em;
+}
+
+.inset-title {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-size: 15px;
+  letter-spacing: .14em;
+}
+
+.inset-title.label-en {
+  font-size: 14px;
+}
+
+.core-waterways {
+  fill: none;
+  stroke: rgba(52, 93, 110, .7);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.core-point circle {
+  stroke-width: .8;
+}
+
+.core-point path {
+  stroke-width: 1;
+}
+
+.core-point .label-cn {
+  font-size: 13.5px;
+}
+
+.core-point .label-en {
+  font-size: 14px;
+}
+
+.label-cn,
+.label-en {
+  fill: var(--ink);
+  font-size: 18px;
+  font-family: var(--serif-cn);
+  letter-spacing: 0.12em;
+}
+
+.label-en {
+  fill: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.terrain-label,
+.water-label,
+.plain-label,
+.plain-title {
+  paint-order: stroke fill;
+  stroke: rgba(236, 231, 219, 0.92);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+body[data-language="zh"] .label-en,
+body[data-language="en"] .label-cn {
+  display: none;
+}
+
+.water-label {
+  fill: rgba(32, 37, 31, 0.58);
+  font-size: 16px;
+  letter-spacing: 0.22em;
+}
+
+.water-label.label-en {
+  font-size: 14px;
+}
+
+.map-quote {
+  fill: var(--ink-soft);
+  font-size: 16px;
+  letter-spacing: 0.42em;
+}
+
+body[data-language="en"] .label-en {
+  letter-spacing: .04em;
+}
+
+body[data-language="en"] .inset-kicker {
+  letter-spacing: .06em;
+}
+
+body[data-language="en"] .map-quote {
+  font-family: var(--serif-en);
+  font-size: 17px;
+  letter-spacing: .025em;
+}
+
+/* Phone: crop the empty western margin of the map and enlarge labels so they stay legible. */
+@media (max-width: 540px) {
+  .story-map {
+    right: -20%;
+    left: -22%;
+    width: auto;
+  }
+
+  .label-cn {
+    font-size: 23px;
+  }
+
+  .label-en {
+    font-size: 19px;
+  }
+
+  .core-point .label-cn {
+    font-size: 17px;
+  }
+
+  .core-point .label-en {
+    font-size: 16px;
+  }
+
+  .water-label {
+    font-size: 20px;
+  }
+
+  .water-label.label-en {
+    font-size: 17px;
+  }
+
+  .inset-title {
+    font-size: 18px;
+  }
+
+  .inset-title.label-en {
+    font-size: 16px;
+  }
+
+  .inset-kicker {
+    font-size: 15px;
+  }
+
+  .map-quote {
+    font-size: 19px;
+  }
+}
+
+/* phones (2026-10-08) */
+@media (max-width: 540px) {
+  .map-quote { display: none; }
+  .plain-title { text-anchor: end; }
+  /* the callout map keeps its places and drops its title, which crowded them */
+  .inset-title { display: none; }
+  /* 宝瓶口 sits at the callout's right edge: its name goes under the point */
+  #core-baopingkou text { text-anchor: middle; transform: translate(-12px, 32px); }
+}
+
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  .map-quote { display: none; }
+  .plain-title { text-anchor: end; }
+  .inset-title { display: none; }
+  #core-baopingkou text { text-anchor: middle; transform: translate(-12px, 32px); }
+}

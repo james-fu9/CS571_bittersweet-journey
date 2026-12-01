@@ -1,0 +1,258 @@
+/*
+  山庄背影 - chapter-specific styling only: accent, the flat map (sections 1, 5) and the resort on 3D terrain
+  (sections 2-4), the labels drawn on them, the on-map status caption, and the map legend inside the notes drawer.
+  Frame, title bar, curtain, reader, rails, timeline, bottom bar and completion screen live in ../_shared/chapter-shell.css.
+*/
+
+:root {
+  --lake: #75918f;
+  --cinnabar: var(--seal);
+  --cinnabar-dark: #65342e;
+  --map-halo: #ded8ca;
+  --accent: #46605f;
+}
+
+/* ---------- map panel (chapter tint, guideline K-3) ---------- */
+
+.map-stage {
+  background:
+    radial-gradient(circle at 55% 72%, rgba(215, 223, 217, .62), transparent 25%),
+    linear-gradient(145deg, #cfc8b9, #e6e0d3 56%, #cbc6ba);
+}
+
+/* ---------- the maps: flat (sections 1, 5) and 3D terrain (2-4), above the docked timeline ---------- */
+
+.flat-map,
+.terrain-viewport,
+.terrain-marks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--rail-h));
+}
+
+.flat-map {
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  opacity: 0;
+  background: linear-gradient(100deg, rgba(247, 239, 224, 0.56), transparent 58%), var(--paper);
+  transition: opacity 0.9s ease;
+}
+body.flat-on .flat-map { opacity: 1; }
+.flat-land { fill: rgba(81, 66, 47, 0.08); stroke: none; }
+.flat-relief { mix-blend-mode: multiply; opacity: 0.55; }
+.flat-provinces { fill: none; stroke: rgba(57, 48, 37, 0.24); stroke-width: 0.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flat-outline { fill: none; stroke: rgba(42, 36, 28, 0.6); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+
+.terrain-viewport { z-index: 2; overflow: hidden; opacity: 0; transition: opacity 0.9s ease; }
+body.webgl-ready:not(.flat-on) .terrain-viewport { opacity: 1; }
+.terrain-canvas { display: block; width: 100%; height: 100%; }
+
+.terrain-marks { z-index: 3; overflow: visible; pointer-events: none; font-family: var(--sans); }
+.terrain-marks > g { display: none; }
+.terrain-marks[data-terrain="flat"] .marks-flat,
+.terrain-marks[data-terrain="resort"] .marks-resort { display: inline; }
+
+/* Halos: a paper-coloured stroke with round joins and caps (sizes follow 沙原隐泉, docs/map-guidance.md §4). */
+.terrain-marks text {
+  paint-order: stroke fill;
+  stroke: rgba(240, 237, 228, 0.94);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  text-rendering: geometricPrecision;
+}
+
+.place .symbol { fill: rgba(240, 237, 228, 0.95); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.place .name { fill: var(--ink); font-family: var(--serif-cn); font-size: 24px; letter-spacing: 0.12em; }
+body[data-language="en"] .place .name { font-family: var(--serif-en); font-size: 22px; letter-spacing: 0.01em; }
+.place .note { fill: var(--ink-soft); font-size: 17px; letter-spacing: 0.06em; }
+.place.is-resort .symbol, .place.is-memory .symbol { fill: var(--cinnabar); stroke: rgba(240, 237, 228, 0.95); stroke-width: 2; }
+.place.is-resort .name, .place.is-memory .name { fill: var(--cinnabar-dark); font-weight: 600; }
+.place.is-capital .symbol { fill: var(--ink-soft); stroke: rgba(240, 237, 228, 0.95); }
+.place.is-temple .symbol { fill: var(--cinnabar); stroke: rgba(240, 237, 228, 0.95); stroke-width: 1.2; }
+.place.is-temple .name { font-size: 18px; letter-spacing: 0.06em; }
+body[data-language="en"] .place.is-temple .name { font-size: 17px; }
+.place .symbol.tent, .place .symbol.gate { fill: rgba(240, 237, 228, 0.95); stroke: var(--cinnabar); stroke-width: 1.6; fill-rule: evenodd; }
+.place.is-gate .name { fill: var(--cinnabar-dark); font-weight: 600; }
+
+/* section one: the northern-tour axis */
+.regional-route { fill: none; stroke: var(--cinnabar); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the Great Wall: the conventional wall symbol, a line with battlements */
+.great-wall { fill: none; stroke: #5b4733; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.great-wall-teeth { fill: none; stroke: #5b4733; stroke-width: 2.6; stroke-linecap: butt; }
+.mulan-range { fill: rgba(113, 126, 99, 0.14); stroke: rgba(84, 98, 72, 0.55); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.line-label { fill: #5b4733; font-family: var(--serif-cn); font-size: 18px; letter-spacing: 0.24em; }
+.area-label { fill: #54624a; font-size: 17px; letter-spacing: 0.08em; }
+/* section five: a memory across two cities, not the same place */
+.memory-link { fill: none; stroke: var(--cinnabar); stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; }
+.memory-label { fill: var(--cinnabar-dark); font-size: 17px; letter-spacing: 0.06em; }
+.memory-note { fill: var(--ink-soft); font-size: 15px; letter-spacing: 0.06em; }
+
+/* sections two to four: the resort, from OpenStreetMap, on the terrain */
+.resort-wall { fill: rgba(240, 237, 228, 0.12); stroke: var(--cinnabar-dark); stroke-width: 2; stroke-linejoin: round; }
+.lake { fill: rgba(117, 145, 143, 0.78); stroke: #4d6b69; stroke-width: 0.8; stroke-linejoin: round; }
+.river-area { fill: rgba(117, 145, 143, 0.55); stroke: none; }
+.river-line { fill: none; stroke: #4d6b69; stroke-width: 1.2; stroke-linejoin: round; opacity: 0.7; }
+.temple { fill: rgba(162, 91, 76, 0.42); stroke: var(--cinnabar); stroke-width: 1; stroke-linejoin: round; }
+.temple-link { fill: none; stroke: rgba(162, 91, 76, 0.45); stroke-width: 1; stroke-dasharray: 2 5; }
+.zone-label { fill: var(--ink); font-family: var(--serif-cn); font-size: 20px; letter-spacing: 0.3em; }
+.zone-label.is-lake { fill: #2f4a49; }
+.zone-label.is-temples { fill: var(--cinnabar-dark); font-size: 18px; letter-spacing: 0.12em; }
+.chair-label { fill: var(--ink); font-family: var(--serif-cn); font-size: 22px; letter-spacing: 0.24em; }
+.river-label { fill: #3f5d5c; font-family: var(--serif-cn); font-size: 18px; letter-spacing: 0.16em; }
+body[data-language="en"] :is(.zone-label, .chair-label, .river-label) { font-family: var(--serif-en); letter-spacing: 0.03em; }
+
+/* 1861: the gates close - the terrain dims (terrain-3d.js) and the resort's lines fade */
+body[data-reading-level="4"] :is(.lake, .river-area, .temple) { opacity: 0.55; }
+.marks-resort path { transition: opacity 0.8s ease; }
+
+/* ---------- north arrow and scale bar: follow the camera ---------- */
+
+.compass {
+  position: absolute;
+  z-index: 7;
+  top: 34px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.is-open .compass { opacity: 1; }
+.compass circle { fill: rgba(240, 237, 228, 0.85); stroke: rgba(32, 37, 31, 0.35); stroke-width: 1; }
+.compass-needle { transform: rotate(var(--north, 0deg)); }
+.compass .north { fill: var(--seal); }
+.compass .south { fill: rgba(32, 37, 31, 0.35); }
+.compass text { fill: var(--seal); font: 600 18px var(--sans); }
+
+.scale-bar {
+  position: absolute;
+  z-index: 7;
+  right: 18px;
+  bottom: calc(var(--rail-h) + 14px);
+  height: 34px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.is-open .scale-bar { opacity: 1; }
+.scale-line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.scale-bar text {
+  fill: var(--ink);
+  font: 14px var(--sans);
+  letter-spacing: 0.04em;
+  paint-order: stroke fill;
+  stroke: rgba(240, 237, 228, 0.94);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* ---------- on-map caption: year + state, above the docked timeline ---------- */
+
+.map-status {
+  position: absolute;
+  left: var(--ctx-pad-x);
+  bottom: calc(var(--rail-h) + 16px);
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.status-number {
+  font-family: var(--serif-en);
+  font-size: 30px;
+  color: var(--cinnabar-dark);
+}
+
+body[data-reading-level="1"] .status-number {
+  font-size: 24px;
+  letter-spacing: .08em;
+}
+
+.status-label { font-size: 15px; letter-spacing: .1em; }
+
+/* ---------- notes drawer extras (labelled rows live in the shared shell) ---------- */
+
+.notes-drawer li a {
+  color: var(--cinnabar-dark);
+}
+
+.map-legend {
+  margin: 18px 0 4px;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.map-legend .legend-title {
+  margin: 0 0 8px;
+  color: var(--seal);
+  font: 600 12px/1.4 var(--sans);
+  letter-spacing: .14em;
+}
+
+.map-legend span {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 9px;
+  min-height: 29px;
+}
+
+.map-legend em {
+  font-size: 14px;
+  font-style: normal;
+}
+
+.map-legend i { display: block; position: relative; width: 28px; height: 12px; }
+.legend-point::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--cinnabar);
+  border-radius: 50%;
+}
+.legend-area { border: 1px dashed var(--ink-soft); background: rgba(113, 126, 99, .12); }
+.legend-route { border-top: 1px dashed var(--cinnabar); }
+.legend-literary {
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(34,39,36,.35), transparent 68%);
+}
+
+/* ---------- responsive map tuning (stacked layout below 900px) ---------- */
+
+@media (max-width: 900px) {
+  .map-status { left: 20px; bottom: calc(var(--rail-h) + 10px); }
+  .scale-bar { right: 12px; bottom: calc(var(--rail-h) + 8px); }
+}
+
+@media (max-width: 540px) {
+  .place .name { font-size: 20px; }
+  body[data-language="en"] .place .name { font-size: 18px; }
+  .place .note, .line-label, .area-label, .memory-label, .river-label, .place.is-temple .name { font-size: 15px; }
+  .memory-note { font-size: 14px; }
+  .zone-label, .chair-label { font-size: 17px; }
+  .compass { top: 26px; right: 10px; width: 40px; height: 40px; }
+  .scale-bar { right: auto; left: 12px; top: 14px; bottom: auto; }
+  .status-number { font-size: 22px; }
+  .status-label { font-size: 14px; }
+}
+
+/* README rule for this chapter: regular letterforms only, no italics. */
+body[data-language="en"] .chapter-complete-overlay strong {
+  font: clamp(24px, 3vw, 42px) var(--serif-en);
+  letter-spacing: -.01em;
+}
+
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  .status-label { display: none; }
+}
