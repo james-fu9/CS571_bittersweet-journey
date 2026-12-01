@@ -483,7 +483,7 @@
   function drawWorld(project) {
     const target = worldTargets[stage];
     if (!target) return;
-    const { width, height } = globeSvg.getBoundingClientRect();
+    const width = globeSvg.clientWidth, height = globeSvg.clientHeight;
     if (!width || !height) return;
     globeSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const at = (id) => project(place(id).lon, place(id).lat);
@@ -491,10 +491,8 @@
       node.setAttribute("d", target.arcs.includes(id) ? worldCurve(at(id), at("mogao")) : "");
     });
     const size = { width, height };
-    const origin = globeSvg.getBoundingClientRect();
     const taken = [compass].map((node) => {
-      const b = node.getBoundingClientRect();
-      return { left: b.left - origin.left - 4, right: b.right - origin.left + 4, top: b.top - origin.top - 4, bottom: b.bottom - origin.top + 4 };
+      return window.CHAPTER_VISUAL_BRIDGE.localBounds(node, globeSvg, 4);
     });
     const shownIds = ["mogao", ...target.arcs];
     // a narrow panel has room for the short names only (the notes drawer keeps the full ones)
@@ -513,17 +511,15 @@
 
   function drawMarks(project, nextView) {
     view = nextView;
-    const { width, height } = marks.getBoundingClientRect();
+    const width = marks.clientWidth, height = marks.clientHeight;
     const size = { width, height };
     marks.setAttribute("viewBox", `0 0 ${width} ${height}`);
     marks.dataset.terrain = view.shown ? view.terrain : "none";
     compass.style.setProperty("--north", `${(view.north * 180 / Math.PI).toFixed(1)}deg`);
-    const origin = marks.getBoundingClientRect();
     const furniture = [compass];
     if (level === 3) furniture.push(document.querySelector(".cliff-panel"));
     const taken = furniture.map((node) => {
-      const b = node.getBoundingClientRect();
-      return { left: b.left - origin.left - 4, right: b.right - origin.left + 4, top: b.top - origin.top - 4, bottom: b.bottom - origin.top + 4 };
+      return window.CHAPTER_VISUAL_BRIDGE.localBounds(node, marks, 4);
     });
     if (!view.shown) return;
     if (view.terrain === "wide") drawWide(project, size, taken);

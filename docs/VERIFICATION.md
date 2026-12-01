@@ -16,6 +16,15 @@ To test the published site:
 PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm run test:e2e
 ```
 
+## Reading-map corrections — December 1, 2026
+
+- Viewer zoom is limited to 1–1.8× and scales geographic artwork while keeping map controls, captions and source drawers in the viewport. Section changes and Reset view restore the reading view; controls wait for a ready frame.
+- Terrain labels and flat SVG maps use unscaled local dimensions, so zoom does not change their projection coordinate system. Collision bounds account for the displayed scale. Kashgar's native camera shares the viewer's zoom state and returns to the narrative view as reading advances.
+- Dujiangyan map points now return to the section heading when no paragraph is specified; Kashgar's explicit paragraph targets remain intact. Embedded map HTML and all 84 local script/style references share a version token so updated pages request matching viewer code. A fresh importer run reproduced all 50 generated HTML/JS files and the source manifest.
+- Lint, all 37 unit tests and the production build passed. All 24 new map cases passed across Chromium, Firefox and WebKit. The full 174-case run passed 171 cases, skipped two Chromium-only touch injections in other engines, and exposed one WebKit accessibility-scan timing issue: Reset changed from disabled to enabled during the scan. A trace and isolated probe confirmed the stable enabled button has 13.76:1 contrast and no Axe violations. Waiting for map readiness alone still exposed one stale-style result in five repeats. The mobile test now also waits for the enabled button's painted opacity, retaining every accessibility rule; all six portrait tests passed across the three engines, followed by five successful WebKit repeats. No application changes were needed for this scan correction.
+- In-app-browser checks covered all eight embedded maps in both languages at desktop and 390px portrait sizes: zoom limits, reset, section/language synchronization and reachable source drawers. Hometown land-map zoom, drag and reset, Dujiangyan drawable-point navigation, Kashgar map-card-to-paragraph navigation, and Taoist Tower's annotation at 320px were also exercised. No console errors were recorded. Phone sizes are responsive emulation, not physical-device tests.
+- Deployment verification is pending for this revision.
+
 ## Natural scrolling correction — December 1, 2026
 
 - A user report exposed an input-coverage gap in the earlier checks. The eight guide readers lacked the open-reader class, so a legacy curtain rule applied `overflow: hidden`. Programmatic scroll positioning still worked, which is why the earlier suite missed blocked wheel and touch input.

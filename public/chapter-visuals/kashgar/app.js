@@ -146,7 +146,7 @@
     } finally { drawViewport = null; }
   }
   function moveCamera(target,animate=true){cancelAnimationFrame(animation);if(!state.camera||!animate||reduced()){state.camera=target;drawMap();return;}const from={...state.camera},start=performance.now();function tick(now){const f=Math.min(1,(now-start)/480),q=1-(1-f)**3;state.camera={x:from.x+(target.x-from.x)*q,y:from.y+(target.y-from.y)*q,scale:Math.exp(Math.log(from.scale)+(Math.log(target.scale)-Math.log(from.scale))*q)};drawMap();if(f<1)animation=requestAnimationFrame(tick);}animation=requestAnimationFrame(tick);}
-  function fitPlace(id){const p=places.get(id),ff=byPlace.get(id);if(!ff?.length)return;
+  function fitPlace(id){const p=places.get(id),ff=byPlace.get(id);if(!ff?.length)return;window.CHAPTER_VISUAL_BRIDGE?.resetZoomTracking();
     if(p.local||id==='kashgar'){const c=cameraFor(city);if(!mobile()){const v=viewport(),point=mercator(p.center);c.x=point[0]-(mapSize.w*.73-(mapSize.w+v.left-v.right)/2)/c.scale;}moveCamera(c);return;}
     let b=ff.reduce((b,f)=>[Math.min(b[0],f.bounds[0]),Math.min(b[1],f.bounds[1]),Math.max(b[2],f.bounds[2]),Math.max(b[3],f.bounds[3])],[Infinity,Infinity,-Infinity,-Infinity]);
     if(p.kind==='point'){const [lon,lat]=p.center;b=boundsOf([[lon-1.4,lat-1],[lon+1.4,lat+1]]);}moveCamera(cameraFor(b));
@@ -165,7 +165,7 @@
   function resumeReading(animate=true,move=true){
     state.selected=null;hideCard();setFollow(true);
     document.querySelectorAll('.text-place.is-selected').forEach(el=>el.classList.remove('is-selected'));
-    renderContextPlaces();if(move)moveCamera(sceneCamera(),animate);
+    renderContextPlaces();if(move){window.CHAPTER_VISUAL_BRIDGE?.resetZoomTracking();moveCamera(sceneCamera(),animate);}
   }
   function makePlaceButton(id){
     const p=places.get(id),button=safeText('button',p[state.lang],'place-link');
@@ -261,10 +261,10 @@
     if(changed){state.scene=scene;state.maxScene=Math.max(state.maxScene,scene);save('bittersweet-journey:kashgar:scene',String(scene));renderProgress();}
     // Looking at a place is temporary: text scrolling always regains the narrative camera.
     if(!state.follow&&(paragraphChanged||Math.abs(readerScroll.scrollTop-state.explorationScrollY)>48))resumeReading(true,paragraphChanged);
-    else if(changed&&paragraphChanged&&state.follow)moveCamera(sceneCamera());
+    else if(changed&&paragraphChanged&&state.follow){window.CHAPTER_VISUAL_BRIDGE?.resetZoomTracking();moveCamera(sceneCamera());}
   }
 
-  function resizeMap(animate=false){const rect=$('#map').getBoundingClientRect();mapSize={w:rect.width,h:rect.height};$('#map').setAttribute('viewBox',`0 0 ${mapSize.w} ${mapSize.h}`);if(state.follow||!state.camera)moveCamera(sceneCamera(),animate);else drawMap();}
+  function resizeMap(animate=false){const map=$('#map');mapSize={w:map.clientWidth,h:map.clientHeight};$('#map').setAttribute('viewBox',`0 0 ${mapSize.w} ${mapSize.h}`);if(state.follow||!state.camera){window.CHAPTER_VISUAL_BRIDGE?.resetZoomTracking();moveCamera(sceneCamera(),animate);}else drawMap();}
   function changeLanguage(lang){if(!['zh','en'].includes(lang))return;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url.href);if(lang===state.lang)return;const reading=state.opened?currentReading():null,selected=state.selected;state.lang=lang;save('bittersweet-journey:language',lang);renderLanguage();drawMap();
     if(reading){const target=anchors.find(a=>+a.dataset.scene===reading.scene);if(target){const sceneAnchors=anchors.filter(a=>+a.dataset.scene===reading.scene),oldCount=chapter[lang==='zh'?'en':'zh'].sections[reading.section].paragraphs.length,newCount=chapter[lang].sections[reading.section].paragraphs.length;
       // I–III are manually checked one-to-one; IV and V contain merged paragraphs.
@@ -316,7 +316,14 @@
   $('#close-card').addEventListener('click',()=>{resumeReading();$('#map').focus({preventScroll:true});});
   $('#toggle-map')?.addEventListener('click',()=>{document.body.classList.toggle('map-expanded');updateExpand();});
   $('#return-reading').addEventListener('click',()=>{const ref=state.returnTo;if(!ref)return;state.returnTo=null;$('#return-reading').hidden=true;resumeReading(false);collapseMap();requestAnimationFrame(()=>{const el=$(`#p-${ref.section}-${ref.paragraph}`);if(el){readerScroll.scrollTo({top:readerScroll.scrollTop+el.getBoundingClientRect().top-readingTop()-(ref.offset||0),behavior:reduced()?'instant':'smooth'});}});});
-  function zoom(factor){setFollow(false);const scale=Math.max(250,Math.min(1800000,state.camera.scale*factor));moveCamera({...state.camera,scale});}
+  function zoom(factor,fromBridge=false){
+    if(!fromBridge&&window.CHAPTER_VISUAL_BRIDGE?.zoomBy){window.CHAPTER_VISUAL_BRIDGE.zoomBy(factor);return;}
+    setFollow(false);
+    // Canonical viewer bounds already limit bridge zoom relative to this view.
+    // Apply its ratio atomically so rapid input cannot compound an in-flight frame.
+    const scale=fromBridge?state.camera.scale*factor:Math.max(250,Math.min(1800000,state.camera.scale*factor));
+    moveCamera({...state.camera,scale},!fromBridge);
+  }
   document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>changeLanguage(b.dataset.language)));
   $('#finish').addEventListener('click',completeChapter);
   readerScroll.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);},{passive:true});
@@ -355,7 +362,6 @@
       const line = Math.min(150, readerScroll.clientHeight * .22);
       readerScroll.scrollTop += p.getBoundingClientRect().top - readingTop() - line + Math.min(p.getBoundingClientRect().height - 1, p.getBoundingClientRect().height * next.progress);
       updateScroll();
-      resizeMap(false);
     }
   });
 

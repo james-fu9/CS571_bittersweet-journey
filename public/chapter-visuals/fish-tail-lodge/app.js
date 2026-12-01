@@ -547,17 +547,15 @@
 
   function drawMarks(project, nextView) {
     view = nextView;
-    const { width, height } = marks.getBoundingClientRect();
+    const width = marks.clientWidth, height = marks.clientHeight;
     const size = { width, height };
     marks.setAttribute("viewBox", `0 0 ${width} ${height}`);
     marks.dataset.terrain = view.terrain;
     compass.style.setProperty("--north", `${(view.north * 180 / Math.PI).toFixed(1)}deg`);
     marks.classList.toggle("is-night", view.night > 0.5);
     // The compass is map furniture; labels leave a small safety zone around it.
-    const origin = marks.getBoundingClientRect();
     const taken = [compass].map((node) => {
-      const b = node.getBoundingClientRect();
-      return { left: b.left - origin.left - 4, right: b.right - origin.left + 4, top: b.top - origin.top - 4, bottom: b.bottom - origin.top + 4 };
+      return window.CHAPTER_VISUAL_BRIDGE.localBounds(node, marks, 4);
     });
     if (view.terrain === "pokhara") drawPokhara(project, size, taken);
     if (view.terrain === "wide") drawWide(project, size, taken);

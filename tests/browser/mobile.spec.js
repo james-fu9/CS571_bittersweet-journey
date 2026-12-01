@@ -34,6 +34,14 @@ test.describe('Portrait reading', () => {
       await expect(page.getByRole('button', { name: '第 2 节', exact: true })).toHaveAttribute('aria-current', 'step');
       await expect(page.locator('[data-section-heading="1"]')).toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      // Scan the interactive view, not a frame-load transition that changes
+      // disabled button colors while Axe is collecting style information.
+      if (chapter !== 'my-hometown') {
+        await expect(page.locator('.guide-map')).toHaveAttribute('data-ready', 'true');
+        const reset = page.locator('.guide-map-controls').getByRole('button', { name: '复位', exact: true });
+        await expect(reset).toBeEnabled();
+        await expect(reset).toHaveCSS('opacity', '1');
+      }
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(result.violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) }))).toEqual([]);
       await page.locator('.site-header').getByRole('button', { name: 'EN', exact: true }).tap();

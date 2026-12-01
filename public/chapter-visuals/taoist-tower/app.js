@@ -252,7 +252,7 @@
 
   // The part of the canvas the panel shows: the SVG is letterboxed, and the map runs to its edges.
   function visibleArea() {
-    const box = svg.getBoundingClientRect();
+    const box = { width: svg.clientWidth, height: svg.clientHeight };
     const scale = Math.min(box.width / 1000, box.height / 760) || 1;
     const width = box.width / scale;
     const height = box.height / scale;
@@ -376,11 +376,11 @@
   function resolveCrowding(name) {
     const layer = svg.querySelector(`.geo-level-${name}`);
     const shown = (text) => getComputedStyle(text).display !== "none" && !text.closest(".is-crowded");
-    const rects = (root) => [...(root.matches("text") ? [root] : root.querySelectorAll("text"))].filter(shown).map((text) => text.getBoundingClientRect());
+    const rects = (root) => [...(root.matches("text") ? [root] : root.querySelectorAll("text"))].filter(shown).map((text) => window.CHAPTER_VISUAL_BRIDGE.localBounds(text, svg));
     const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
     const crowded = (unit) => {
       const own = rects(unit);
-      const others = [...layer.querySelectorAll("text")].filter((text) => shown(text) && !unit.contains(text) && text !== unit).map((text) => text.getBoundingClientRect());
+      const others = [...layer.querySelectorAll("text")].filter((text) => shown(text) && !unit.contains(text) && text !== unit).map((text) => window.CHAPTER_VISUAL_BRIDGE.localBounds(text, svg));
       return own.some((a) => others.some((b) => hit(a, b)));
     };
     // province names first, then the country markers added last (Germany, Hungary, India…)

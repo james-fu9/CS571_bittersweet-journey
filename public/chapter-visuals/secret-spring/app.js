@@ -393,16 +393,14 @@
   }
 
   function drawMarks(project, view) {
-    const { width, height } = marks.getBoundingClientRect();
+    const width = marks.clientWidth, height = marks.clientHeight;
     const size = { width, height };
     marks.setAttribute("viewBox", `0 0 ${width} ${height}`);
     marks.dataset.terrain = view.terrain;
     drawFurniture(view);
     // map furniture first (L-7)
-    const origin = marks.getBoundingClientRect();
     const taken = [compass, scaleBar].map((node) => {
-      const b = node.getBoundingClientRect();
-      return { left: b.left - origin.left - 6, right: b.right - origin.left + 6, top: b.top - origin.top - 6, bottom: b.bottom - origin.top + 6 };
+      return window.CHAPTER_VISUAL_BRIDGE.localBounds(node, marks, 6);
     });
     if (view.terrain === "regional") drawRegional(project, size, taken);
     else drawLocal(project, size, taken);

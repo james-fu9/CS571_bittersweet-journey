@@ -25,6 +25,7 @@
   let ready = false;
   let frame = 0;
   let zoom = 1;
+  let resetNativeView = false;
   let state = { language: 'en', section: 0, paragraph: 0, progress: 0 };
   const send = (type, detail = {}) => parent.postMessage({ channel, type, ...detail }, origin);
   const hideSourceReader = () => {
@@ -60,7 +61,11 @@
       if (shell.state.active !== state.section) shell.goToSection(state.section, { instant: true });
       alignReader();
       updateNarrative?.();
-    } else kashgar?.applyAnchor(state);
+    } else if (kashgar) {
+      kashgar.applyAnchor(state);
+      if (resetNativeView) kashgar.reset();
+    }
+    resetNativeView = false;
     hideSourceReader();
     fitDujiangyanMap();
     document.documentElement.lang = state.language === 'zh' ? 'zh-Hans' : 'en';
@@ -124,6 +129,24 @@
     const stage = document.querySelector('.map-stage');
     if (stage) stage.style.setProperty('--visual-zoom', String(zoom));
     document.documentElement.dataset.visualZoom = String(zoom);
+    send('zoom', { factor: zoom, section: state.section });
+  }
+  function zoomBy(factor) {
+    if (!ready || !Number.isFinite(factor) || factor <= 0) return;
+    const next = Math.min(1.8, Math.max(1, zoom * factor));
+    if (next === zoom) return;
+    if (kashgar) kashgar.zoom(next / zoom, true);
+    setZoom(next);
+  }
+  function localBounds(node, host, padding = 0) {
+    const box = node.getBoundingClientRect();
+    const origin = host.getBoundingClientRect();
+    const scaleX = origin.width ? host.clientWidth / origin.width : 1;
+    const scaleY = origin.height ? host.clientHeight / origin.height : 1;
+    return { left: (box.left - origin.left) * scaleX - padding,
+      right: (box.right - origin.left) * scaleX + padding,
+      top: (box.top - origin.top) * scaleY - padding,
+      bottom: (box.bottom - origin.top) * scaleY + padding };
   }
 
   window.CHAPTER_VISUAL_BRIDGE = {
@@ -131,8 +154,12 @@
     connectKashgar(api) { kashgar = api; hideSourceReader(); },
     connectUpdate(update) { updateNarrative = update; },
     connectFocus(focus) { focusPlace = focus; },
+    zoomBy,
+    resetZoomTracking: () => setZoom(1),
+    localBounds,
     navigate(anchor) {
-      if (!applying && Number.isInteger(anchor.section)) send('navigate', { anchor: { section: anchor.section, paragraph: anchor.paragraph ?? 0 } });
+      if (!applying && Number.isInteger(anchor.section)) send('navigate', { anchor: { section: anchor.section,
+        ...(Number.isInteger(anchor.paragraph) ? { paragraph: anchor.paragraph } : {}) } });
     },
     getState: () => ({ ...state, ready, zoom, fallback }),
   };
@@ -143,15 +170,15 @@
     if (message.type === 'state') {
       const next = message.anchor || {};
       if (!['en', 'zh'].includes(message.language) || !Number.isInteger(next.section) || next.section < 0) return;
-      if (next.section !== state.section) setZoom(1);
+      const changedSection = next.section !== state.section;
       state = { language: message.language, section: next.section,
         paragraph: Number.isInteger(next.paragraph) && next.paragraph >= 0 ? next.paragraph : 0,
         progress: Math.max(0, Math.min(.999, Number(next.progress) || 0)) };
+      if (changedSection) { setZoom(1); resetNativeView = true; }
       schedule();
     } else if (message.type === 'zoom') {
-      if (kashgar) kashgar.zoom(message.direction === 'in' ? 1.35 : 1 / 1.35);
-      else setZoom(zoom * (message.direction === 'in' ? 1.2 : 1 / 1.2));
-    } else if (message.type === 'reset') { setZoom(1); kashgar?.reset(); schedule(); }
+      zoomBy(message.direction === 'in' ? 1.2 : 1 / 1.2);
+    } else if (message.type === 'reset') { setZoom(1); resetNativeView = true; schedule(); }
     else if (message.type === 'focus') { focusPlace?.(typeof message.key === 'string' ? message.key : null); }
   });
 
@@ -186,7 +213,7 @@
       document.querySelector('.map-stage').append(button);
     }
     document.documentElement.dataset.visualReady = 'true';
-    applyState(); send('ready');
+    applyState(); setZoom(1); send('ready');
     if (document.body.classList.contains('webgl-fallback')) showFallback();
     document.querySelectorAll('canvas').forEach(canvas => {
       canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); showFallback(); });

@@ -100,7 +100,7 @@
   }
 
   function resize() {
-    const box = svg.getBoundingClientRect();
+    const box = { width: svg.clientWidth, height: svg.clientHeight };
     if (!box.width || !box.height) return false;
     if (box.width !== size.width || box.height !== size.height) {
       size = { width: box.width, height: box.height };

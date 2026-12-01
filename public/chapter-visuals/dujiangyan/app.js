@@ -184,6 +184,12 @@
   });
 
   document.querySelectorAll("[data-section-target]").forEach((point) => {
-    point.addEventListener("click", () => shell.goToSection(Number(point.dataset.sectionTarget)));
+    point.addEventListener("click", () => {
+      const section = Number(point.dataset.sectionTarget);
+      // The shell emits changed sections; a repeated point still returns the
+      // visible React reader to the beginning of its related passage.
+      if (section === shell.state.active) window.CHAPTER_VISUAL_BRIDGE?.navigate({ section });
+      shell.goToSection(section);
+    });
   });
 })();

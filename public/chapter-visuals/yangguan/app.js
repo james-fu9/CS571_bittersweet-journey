@@ -434,7 +434,7 @@
   }
 
   function drawMarks(project, view) {
-    const { width, height } = marks.getBoundingClientRect();
+    const width = marks.clientWidth, height = marks.clientHeight;
     marks.setAttribute("viewBox", `0 0 ${width} ${height}`);
     northAngle = view.north;
     drawCompass();
