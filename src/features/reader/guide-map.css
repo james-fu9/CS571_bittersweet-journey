@@ -10,3 +10,4 @@
 @media (max-width: 700px) { .guide-map-controls { padding: 3px 6px; min-height: 40px; } .guide-map-controls > span { font-size: 11px; max-width: 38%; } }
 @media (max-height: 500px) { .guide-map-controls > span { display: none; } .guide-map-controls { justify-content: flex-start; min-height: 36px; } .guide-map-controls button { min-height: 30px; } }
 @media (max-width: 600px) and (orientation: portrait) { .guide-map-controls > span { display: none; } .guide-map-controls button { min-width: 44px; min-height: 44px; } }
+@media (pointer: coarse), (max-width: 1100px) and (max-height: 600px) { .guide-map-controls button { min-width: 44px; min-height: 44px; } }

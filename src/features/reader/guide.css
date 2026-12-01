@@ -294,10 +294,18 @@
   }
 }
 
+@media (pointer: coarse), (max-width: 1100px) and (max-height: 600px) {
+  .guide-reader .guide-section-controls { flex-basis: 60px; height: 60px; padding: 7px 8px; gap: 4px; }
+  .guide-reader .guide-footer { flex: 0 0 auto; min-height: 48px; }
+  .guide-reader .guide-section-controls .section-button,
+  .guide-reader .guide-footer button { min-width: 44px; min-height: 44px; }
+  .guide-reader .section-buttons { gap: 4px; }
+}
+
 @media (max-width: 600px) and (orientation: portrait) {
   .guide-reader .guide-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(150px, 29%) minmax(0, 1fr);
+    grid-template-rows: minmax(190px, 38%) minmax(0, 1fr);
   }
   .guide-reader .guide-panel { border-top: 1px solid #20251f22; border-left: 0; }
   .guide-reader .guide-scroll { padding: 20px 24px 36px; }

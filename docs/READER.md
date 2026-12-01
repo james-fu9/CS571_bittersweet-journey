@@ -20,6 +20,6 @@ Every chapter saves its current section and visited sections in this browser. Re
 
 A seal requires visiting every section, reaching the end and choosing Collect seal. Completion saves immediately before its animation, so leaving the reader cannot cancel the award. Repeated visits keep one seal per chapter.
 
-Reset clears all bookmarks, journal notes and seals while retaining language. Backup restore replaces the current journey, including its language choice. Blocked storage keeps the interface usable for the current visit. My seals links to the ending after nine unique completions.
+Reset clears all bookmarks, journal notes and seals while retaining language. Backup restore replaces the current journey, including its language choice. Blocked storage keeps the interface usable for the current visit. After nine unique completions, My seals links to the ending. The portrait atlas prompt also offers a direct ending link, so a phone can reach the reward without rotating.
 
 Chapter text and visual assets follow the pinned source repository. Original source labels and edition differences are retained; English and Chinese paragraph counts need not match. Earlier valid bookmarks, reflections and earned seals remain; unfinished chapters require visiting every section in their expanded structure. Credits are in [ATTRIBUTION.md](../ATTRIBUTION.md).

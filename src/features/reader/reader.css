@@ -42,6 +42,15 @@
 @media (max-height: 500px) { .hometown-reader .reader-scroll { padding: 16px 24px 35px; } .hometown-reader .reader-chapter-heading { margin-bottom: 22px; } .hometown-reader .reader-chapter-heading h1 { font-size: 27px; } .hometown-reader .reading-section-body > p, .hometown-reader[data-language='en'] .reading-section-body > p { font-size: 16px; } .hometown-reader .section-rail { flex-basis: 44px; height: 44px; } .hometown-reader .reader-footer { min-height: 30px; padding: 2px 16px; } .hometown-reader .map-reading-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hometown-experience *, .hometown-experience *::before, .hometown-experience *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
+/* Touch controls retain their size when a phone rotates into a short viewport. */
+@media (pointer: coarse), (max-width: 1100px) and (max-height: 600px) {
+  .hometown-reader .section-rail { flex-basis: 60px; height: 60px; padding: 7px; }
+  .hometown-reader .reader-footer { flex: 0 0 auto; min-height: 52px; }
+  .hometown-reader .section-rail .section-button,
+  .hometown-reader .reader-map-tools button,
+  .hometown-reader .reader-footer button { min-width: 44px; min-height: 44px; }
+}
+
 /* A phone keeps the map in view while leaving a full-width reading pane. */
 @media (max-width: 600px) and (orientation: portrait) {
   .hometown-reader .hometown-reading-grid {

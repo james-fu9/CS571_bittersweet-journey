@@ -3,6 +3,8 @@
   'use strict';
   const channel = 'bittersweet:visual';
   const origin = location.origin;
+  const chapter = location.pathname.split('/').at(-2);
+  document.documentElement.dataset.visualChapter = chapter;
   const memory = new Map();
   // Original renderers must never write their legacy keys into the React app's
   // real storage, including in browsers where persistent storage is blocked.
@@ -60,6 +62,7 @@
       updateNarrative?.();
     } else kashgar?.applyAnchor(state);
     hideSourceReader();
+    fitDujiangyanMap();
     document.documentElement.lang = state.language === 'zh' ? 'zh-Hans' : 'en';
     document.documentElement.dataset.visualSection = String(state.section);
     document.documentElement.dataset.visualParagraph = String(state.paragraph);
@@ -68,6 +71,20 @@
     publishTerms();
     if (fallback) showFallback();
     requestAnimationFrame(() => { applying = false; });
+  }
+
+  function fitDujiangyanMap() {
+    if (chapter !== 'dujiangyan') return;
+    const map = document.querySelector('.story-map');
+    if (!map) return;
+    // The original portrait reader had a tall map. In the compact React pane,
+    // show the original geometry for the current passage at a readable scale.
+    // These are camera bounds in the source SVG, not new geographic data.
+    const compact = innerHeight <= 360;
+    const views = ['235 -10 350 310', '635 60 340 240', '635 60 340 240', '300 245 300 170'];
+    if (innerHeight <= 135) views[1] = views[2] = '700 100 210 180';
+    map.setAttribute('viewBox', compact ? views[state.section] || views[0] : '0 0 1000 760');
+    document.documentElement.dataset.visualFraming = compact ? 'passage' : 'regional';
   }
 
   const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(applyState); };

@@ -102,6 +102,7 @@ p { line-height: 1.65; }
 .reset-dialog { background: var(--paper); color: var(--ink); border: 1px solid #716047; border-radius: 6px; width: min(480px,calc(100vw - 40px)); padding: 28px; }
 .reset-dialog::backdrop { background: #21171099; }
 .rotate-gate { display: none; }
+.rotate-ending-link { margin-bottom: 12px; }
 @media (max-width: 720px) {
   :root { --site-header-height: 68px; }
   .site-header { padding: 0 14px; gap: 8px; }

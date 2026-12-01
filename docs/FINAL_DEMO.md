@@ -5,7 +5,7 @@
 ## 录制前准备（不念）
 
 - 提前通过正常阅读流程收藏除 Dujiangyan 以外的八章，确认 My seals 为 8/9；Dujiangyan 尚未完成。
-- 用 Journal → Download backup 保存这份状态，方便重录时恢复。准备空白的 Dujiangyan 手记。
+- 先在 Journal 清空 Dujiangyan 手记，再点 Download backup 保存这份 8/9 状态，方便重录时恢复。每次重录前先恢复这份备份，并确认 Dujiangyan 尚未收藏。
 - 网站打开 Atlas，切到 EN，关闭背景音。另开 GitHub AI.txt 标签页；练习打开 Chrome 手机设备预览并设为 390×844。
 - 先完整练习一次；操作时可短暂停顿。目标约 6 分钟，提交范围为 5–8 分钟。
 
@@ -65,9 +65,9 @@ Dujiangyan shows the river, the waterworks, and the surrounding landscape. Other
 
 Here’s Dujiangyan. I can switch languages and stay in the same section. The map also changes as I move through the text.
 
-## 3:45–4:30 · Yanbing · Seals and ending
+## 3:45–4:45 · Yanbing · Seals and ending
 
-【操作：先点 Section 3，再点 Section 4，正文区域滚到底，展示来源链接；点 Complete chapter · Collect seal。等待回到地图，再点 My seals → Open the ending → Continue。】
+【操作：先点 Section 3，再点 Section 4，正文区域滚到底，展示来源链接；点 Complete chapter · Collect seal。等待回到地图，再点 My seals → Open the ending。依次点击 Continue，五页各停留约 2 秒，最后展示 5/5 和 Return to atlas。】
 
 We finished eight chapters before recording. That lets us show the ending today. Dujiangyan is our last one.
 
@@ -77,7 +77,7 @@ Now we have all nine. The ending is unlocked. It brings together ideas about wat
 
 Reading a chapter again won’t give us a duplicate seal.
 
-## 4:30–5:00 · Yanbing · Phone layout
+## 4:45–5:20 · Yanbing · Phone layout
 
 【操作：点 Chapters，打开 My Hometown 的 Read again。开启 Chrome 手机设备预览，设为 390×844，点 Section 2。展示后关闭设备预览。】
 
@@ -87,7 +87,7 @@ We can read and write notes in portrait mode. The full atlas still uses landscap
 
 We tested the reading flow in both languages across Chromium, Firefox, and WebKit.
 
-## 5:00–6:00 · Yanbing · AI and team contributions
+## 5:20–6:30 · Yanbing · AI and team contributions
 
 【操作：切换到 GitHub 的 AI.txt，展示 AI 用途、约 80% 和两人分工、工时。】
 
