@@ -16,7 +16,15 @@ To test the published site:
 PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm run test:e2e
 ```
 
-## Recording-readiness checks — November 30, 2026
+## Natural scrolling correction — December 1, 2026
+
+- A user report exposed an input-coverage gap in the earlier checks. The eight guide readers lacked the open-reader class, so a legacy curtain rule applied `overflow: hidden`. Programmatic scroll positioning still worked, which is why the earlier suite missed blocked wheel and touch input.
+- The guide readers now declare their open state, consistently with My Hometown. The original text, visual engines and map interaction controls are unchanged.
+- The defect was reproduced in the in-app browser: a wheel gesture left Dujiangyan at scroll position zero. On the corrected local production build, all nine chapters in both languages passed actual in-app-browser wheel and PageDown checks (18 reading views).
+- New regression tests use real wheel and keyboard input in all three browser engines, plus native touch gestures in Chromium for all nine bilingual readers. Wheel/keyboard tests check movement, saved section and map-section synchronization; touch tests check actual swipe movement. The old release failed both real-wheel and touch checks on Dujiangyan. Firefox/WebKit touch cases are explicitly skipped because this gesture injector requires Chromium; they retain the wheel/keyboard checks.
+- The corrected local production build passed lint, all 37 unit tests and all 120 existing browser scenarios. All 28 runnable new input cases were verified (27 in the final input batch and the remaining WebKit case in a focused rerun); two Chromium-only gesture cases are skipped in the other engines. Keyboard tests wait for native scroll completion before sending the next key, while wheel tests assert actual displacement. The same section, bookmark and map synchronization assertions remain in place.
+
+## Earlier checks — November 30, 2026
 
 - Lint, 37 unit tests and the production build passed.
 - The local production run passed all 120 browser tests across Chromium, Firefox and WebKit. All 120 deployed scenarios were also verified: 119 passed in the full live run; the remaining Chromium case completed every UI assertion but reported one transient GitHub Pages 503 for the Fish Tail opening image. The image then returned HTTP 200 with the correct hash on three consecutive fetches. The affected nine-chapter scenario passed nine strict live repeats (three per engine), with HTTP, console and page-error checks retained.

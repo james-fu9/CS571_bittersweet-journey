@@ -191,7 +191,7 @@ export default function GuideReader({
     setCelebrating(true);
   }
 
-  return <section className="hometown-experience guide-reader" data-language={language} aria-label={chapter.title[language]}>
+  return <section className="hometown-experience guide-reader is-open" data-language={language} aria-label={chapter.title[language]}>
     <div className="guide-grid">
       <figure className="guide-geography">
         <GuideMap chapter={chapter} language={language} section={active} readingAnchor={readingAnchor} onNavigate={navigateFromMap} onMapTerms={receiveMapTerms} focusedPlace={pointerPlace ?? keyboardPlace} />

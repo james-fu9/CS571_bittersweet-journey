@@ -55,7 +55,7 @@ James mainly worked on AI-assisted coding and building the site. He set requirem
 
 ## 3:00–3:45 · Yanbing · Content and language
 
-【操作：James 点手记下方 Read Dujiangyan Irrigation System。切换 中文，展示仍在第 2 节，再切回 EN。】
+【操作：James 点手记下方 Read Dujiangyan Irrigation System。切换 中文，展示仍在第 2 节，再切回 EN。把鼠标放在正文内，用滚轮向下读一两屏，展示地图随阅读变化。】
 
 I mainly worked on the content and how it fits the reading experience.
 
