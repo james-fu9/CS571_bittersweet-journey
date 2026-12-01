@@ -57,7 +57,7 @@
 .seals-link b { font-size: 14px; margin-left: 5px; }
 .page-sheet h1 small { font-size: 22px; white-space: nowrap; }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+body { margin: 0; min-width: min(320px, 100%); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; color: inherit; }

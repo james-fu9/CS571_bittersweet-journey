@@ -13,7 +13,7 @@ test('a failed chapter map can be retried from every recording viewport without 
   const status = page.locator('.chapter-visual-status');
   await expect(status.getByRole('button', { name: 'Reload map', exact: true })).toBeVisible({ timeout: 20000 });
 
-  for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1440, 900]]) {
+  for (const [width, height] of [[305, 568], [320, 568], [390, 844], [844, 390], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     for (const language of ['en', 'zh']) {
       await page.locator('.site-header').getByRole('button', { name: language === 'en' ? 'EN' : '中文', exact: true }).click();
