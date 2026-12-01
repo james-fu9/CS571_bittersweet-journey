@@ -6,7 +6,7 @@
 
 - 提前通过正常阅读流程收藏除 Dujiangyan 以外的八章，确认 My seals 为 8/9；Dujiangyan 尚未完成。
 - 先在 Journal 清空 Dujiangyan 手记，再点 Download backup 保存这份 8/9 状态，方便重录时恢复。每次重录前先恢复这份备份，并确认 Dujiangyan 尚未收藏。
-- 网站打开 Atlas，切到 EN，关闭背景音。另开 GitHub AI.txt 标签页；练习打开 Chrome 手机设备预览并设为 390×844。
+- 先用 Command+Shift+R 刷新线上站，再打开 Atlas，切到 EN，关闭背景音。另开 GitHub AI.txt 标签页；练习打开 Chrome 手机设备预览并设为 390×844。
 - 先完整练习一次；操作时可短暂停顿。目标约 6 分钟，提交范围为 5–8 分钟。
 
 ## 0:00–0:40 · Yanbing · Introduction
@@ -71,7 +71,7 @@ Here’s Dujiangyan. I can switch languages and stay in the same section. The ma
 
 We finished eight chapters before recording. That lets us show the ending today. Dujiangyan is our last one.
 
-After visiting every section and reaching the bottom, we can collect the seal.
+After visiting every section and reaching the end of the text, we can collect the seal.
 
 Now we have all nine. The ending is unlocked. It brings together ideas about water, travel, and how we see a place.
 
