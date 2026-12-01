@@ -19,7 +19,8 @@ PLAYWRIGHT_BASE_URL=https://james-fu9.github.io/CS571_bittersweet-journey/ npm r
 ## Original-chapter release — November 30, 2026
 
 - Lint, 37 unit tests and the production build passed.
-- All 102 browser tests passed against the local production build across Chromium, Firefox and WebKit.
+- All 102 browser tests passed against both the local production build and the deployed GitHub Pages website across Chromium, Firefox and WebKit.
+- Application release `49fb007` deployed successfully. All 183 files in a clean production build matched their published copies by SHA-256, including original chapter assets and all 48 fallback images. The public `AI.txt` blob matched the local file.
 - Every English/Chinese paragraph in the nine selected chapters matches source commit `5e54637a490e28b41151c587d6752add62f445ea`; independent source hashes cover native section headings and paragraph arrays. Mogao edition differences remain intact.
 - The eight additional chapters retain their original 4–6 sections, opening artwork, SVG maps, terrain, paragraph scenes and geographic source notes. Tests check actual rendered geometry/pixels and native map state, including Mogao dynasty changes, Kashgar map-to-text navigation and Fish Tail place highlighting.
 - All 48 bilingual static fallback views were rendered from the original maps. Tests disable WebGL and verify real map images, section/language changes and continued reading.
