@@ -51,6 +51,18 @@ for (const slug of chapters) {
     const focus = slug === 'fish-tail-lodge' ? '  window.CHAPTER_VISUAL_BRIDGE?.connectFocus(setPointerFocus);\n' : '';
     writeFileSync(path, app.slice(0, end) + `  window.CHAPTER_VISUAL_BRIDGE?.connectUpdate(${updateName});\n` + focus + app.slice(end));
   }
+  if (slug === 'taoist-tower') {
+    const path = join(target, slug, 'app.js');
+    let app = readFileSync(path, 'utf8');
+    // This annotation has no geographic coordinate. Fit its actual localized
+    // text instead of a fixed half-width that clips the English phone label.
+    app = patch(app, '    svg.querySelector(".overlay-five").setAttribute(', `    const noteRight = Math.max(48, ...[...svg.querySelectorAll(".unknown-coordinate circle, .unknown-coordinate text")]
+      .filter(node => getComputedStyle(node).display !== "none")
+      .map(node => { const box = node.getBBox(); return box.x + box.width + 4; }));
+    svg.querySelector(".overlay-five").setAttribute(`);
+    app = patch(app, 'inset * 0.5 - 48 * grow', 'inset * 0.5 - noteRight * grow');
+    writeFileSync(path, app);
+  }
   if (slug === 'kashgar') {
     let app = readFileSync(join(target, slug, 'app.js'), 'utf8');
     // A projection pass visits ~13,000 coordinates. Reading SVG layout for

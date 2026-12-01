@@ -273,9 +273,12 @@
       "transform",
       `translate(${area.x + inset} ${area.y + area.height - inset}) scale(${grow}) translate(-70 -624)`
     );
+    const noteRight = Math.max(48, ...[...svg.querySelectorAll(".unknown-coordinate circle, .unknown-coordinate text")]
+      .filter(node => getComputedStyle(node).display !== "none")
+      .map(node => { const box = node.getBBox(); return box.x + box.width + 4; }));
     svg.querySelector(".overlay-five").setAttribute(
       "transform",
-      `translate(${area.x + area.width - inset * 0.5 - 48 * grow} ${area.y + area.height - inset * 0.5 - 78 * grow}) scale(${grow})`
+      `translate(${area.x + area.width - inset * 0.5 - noteRight * grow} ${area.y + area.height - inset * 0.5 - 78 * grow}) scale(${grow})`
     );
   }
 
